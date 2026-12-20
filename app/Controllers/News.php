@@ -33,10 +33,34 @@ class News extends BaseController
             'category'     => $category,
             'articles'     => $model->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->paginate(24),
             'pager'        => $model->pager,
+        ] + $this->footerData());
+    }
+
+    /** GET /news/read/{id}/{headline} — one article's page: headline, photo, summary and credit */
+    public function read(int $id)
+    {
+        $article = (new NewsFeedModel())->find($id);
+        if (!$article) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $feed = (new FeedSourceModel())->where('category', $article['category'])->where('is_active', 1)->first();
+
+        return view('front/news_article', [
+            'nav'         => (new NavMenuModel())->getTree(),
+            'article'     => $article,
+            'categoryUrl' => $feed ? FeedSourceModel::categoryUrl($feed) : null,
+            'related'     => (new NewsFeedModel())->where('id !=', $id)->getLatest((string) $article['category'], 6),
+        ] + $this->footerData());
+    }
+
+    private function footerData(): array
+    {
+        return [
             'footer'       => (new FooterMenuModel())->getTree(),
             'footerBrand'  => (new FooterBrandModel())->getSingleton(),
             'footerSocial' => (new FooterSocialModel())->getActive(),
             'footerLegal'  => (new FooterLegalModel())->getActive(),
-        ]);
+        ];
     }
 }

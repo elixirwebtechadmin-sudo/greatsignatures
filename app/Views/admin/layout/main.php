@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $title ?? 'Admin' ?> · Business Times UK Admin</title>
+<title><?= $title ?? 'Admin' ?> · Great Signatures Admin</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   body { background:#f4f6fb; }
@@ -35,7 +35,7 @@
 <body>
 <div class="d-flex">
   <div class="sidebar" id="adminSidebar">
-    <div class="brand">BT UK · Admin</div>
+    <div class="brand">GS · Admin</div>
     <nav class="px-2">
       <a href="<?= base_url('admin') ?>" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
       <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Entrepreneurs</a>

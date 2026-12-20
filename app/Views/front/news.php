@@ -76,15 +76,7 @@
   <div class="section-pad" data-live="news-list">
     <div class="grid3">
       <?php foreach ($articles as $a): ?>
-      <div class="card">
-        <?php if (!empty($a['image_url'])): ?><div class="img-wrap"><img src="<?= esc($a['image_url']) ?>" alt="" loading="lazy"></div><?php endif; ?>
-        <div class="card-body">
-          <div class="meta"><?= esc($a['source']) ?> · <?= esc(date('d M Y', strtotime($a['pub_date']))) ?></div>
-          <h3><?= esc($a['title']) ?></h3>
-          <p><?= esc($a['description']) ?></p>
-          <a class="read-more" target="_blank" rel="noopener" href="<?= esc($a['link']) ?>">Read More</a>
-        </div>
-      </div>
+      <?= view('front/_news_card', ['a' => $a]) ?>
       <?php endforeach; ?>
     </div>
     <?php if (empty($articles)): ?><p style="text-align:center; color:#6b7080;">No news here yet. Please check back soon.</p><?php endif; ?>

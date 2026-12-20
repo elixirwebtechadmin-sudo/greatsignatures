@@ -67,7 +67,7 @@ class NavMenuModel extends Model
             $item = $this->linkToFeed($item, $feeds);
             $item['live'] = 'feed-' . $feed['id'];
             foreach ($news->getLatest($feed['category']) as $article) {
-                $item['children'][] = ['label' => $article['title'], 'link' => $article['link'], 'icon' => '📰', 'external' => true];
+                $item['children'][] = ['label' => $article['title'], 'link' => NewsFeedModel::articlePath($article), 'icon' => '📰'];
             }
             $item['children'][] = ['label' => 'All ' . $feed['category'] . ' news', 'link' => FeedSourceModel::categoryUrl($feed), 'icon' => '→'];
         }
@@ -87,7 +87,7 @@ class NavMenuModel extends Model
 
         $extra = array_values($extra);
         foreach ($news->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->findAll(5) as $article) {
-            $extra[] = ['label' => $article['title'], 'link' => $article['link'], 'icon' => '🆕', 'external' => true];
+            $extra[] = ['label' => $article['title'], 'link' => NewsFeedModel::articlePath($article), 'icon' => '🆕'];
         }
 
         foreach ($tree as &$item) {

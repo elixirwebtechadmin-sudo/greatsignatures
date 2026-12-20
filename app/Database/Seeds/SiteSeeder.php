@@ -83,7 +83,7 @@ class SiteSeeder extends Seeder
                 ['id' => 2, 'slot' => 'retail_expo', 'image' => 'https://placehold.co/1200x220/e8232a/ffffff?text=Retail+Supply+Chain+%2B+Logistics+Expo', 'link_url' => '#', 'alt_text' => 'Retail Supply Chain + Logistics Expo', 'is_active' => 1, 'sort_order' => 1],
                 ['id' => 3, 'slot' => 'directory_left', 'image' => 'https://placehold.co/600x150/1a1a2e/ffffff?text=Business+Directory', 'link_url' => '#', 'alt_text' => 'Business Directory', 'is_active' => 1, 'sort_order' => 1],
                 ['id' => 4, 'slot' => 'directory_right', 'image' => 'https://placehold.co/600x150/2a6f97/ffffff?text=List+Your+Business', 'link_url' => '#', 'alt_text' => 'List Your Business', 'is_active' => 1, 'sort_order' => 1],
-                ['id' => 5, 'slot' => 'awards_2023', 'image' => 'https://placehold.co/1200x220/0b1e4a/f5c400?text=Business+Times+UK+Entrepreneur+Awards+2023', 'link_url' => '#', 'alt_text' => 'Entrepreneur Awards 2023', 'is_active' => 1, 'sort_order' => 1],
+                ['id' => 5, 'slot' => 'awards_2023', 'image' => 'https://placehold.co/1200x220/0b1e4a/f5c400?text=Great+Signatures+Entrepreneur+Awards+2023', 'link_url' => '#', 'alt_text' => 'Entrepreneur Awards 2023', 'is_active' => 1, 'sort_order' => 1],
             ],
             'call_widget' => [
                 ['id' => 1, 'icon' => '📞', 'title' => 'Call Now for Enquiries', 'phone' => '+91 22 6984 9300', 'timing' => 'Timings: 8 am - 11 pm', 'is_active' => 1],

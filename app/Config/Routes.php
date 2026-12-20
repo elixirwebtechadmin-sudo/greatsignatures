@@ -113,6 +113,8 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
 // ---------- News ----------
 $routes->get('news/import', 'NewsImport::importFeeds'); // must stay above news/{category}
 $routes->get('news', 'News::index');
+$routes->get('news/read/(:num)', 'News::read/$1');
+$routes->get('news/read/(:num)/([a-z0-9-]+)', 'News::read/$1');
 $routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
 
 // ---------- Business profiles: greatsignatures.com/sumit ----------

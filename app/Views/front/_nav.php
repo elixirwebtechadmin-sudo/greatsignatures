@@ -15,7 +15,7 @@
           <a class="dd-item small-only" href="<?= esc($link) ?>"><span class="dd-icon">→</span><span class="dd-label">All <?= esc($item['label']) ?></span></a>
         <?php endif; ?>
         <?php foreach ($children as $child): ?>
-          <a class="dd-item" href="<?= esc(page_url($child['link'] ?? null)) ?>"<?= !empty($child['external']) ? ' target="_blank" rel="noopener"' : '' ?>>
+          <a class="dd-item" href="<?= esc(page_url($child['link'] ?? null)) ?>">
             <span class="dd-icon"><?= esc(($child['icon'] ?? '') ?: '•') ?></span>
             <span class="dd-label"><?= esc($child['label']) ?><?php if (!empty($child['badge_text'])): ?><span class="dd-badge"><?= esc($child['badge_text']) ?></span><?php endif; ?></span>
           </a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Times UK</title>
+<title>Great Signatures</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -230,11 +230,11 @@
     <div class="grid3" data-live="home-feeds">
       <?php foreach ($feeds as $ab): ?>
       <div class="card">
-        <div class="img-wrap"><img src="<?= esc($imgOrPlaceholder($ab['image_url'])) ?>" alt=""></div>
+        <a class="img-wrap" style="display:block" href="<?= base_url(\App\Models\NewsFeedModel::articlePath($ab)) ?>" tabindex="-1" aria-hidden="true"><img src="<?= esc($imgOrPlaceholder($ab['image_url'])) ?>" alt=""></a>
         <div class="card-body">
-          <h3><?= esc($ab['title']) ?></h3>
+          <h3><a href="<?= base_url(\App\Models\NewsFeedModel::articlePath($ab)) ?>"><?= esc($ab['title']) ?></a></h3>
           <p><?= esc($ab['description']) ?></p>
-          <a class="read-more" target="_blank" href="<?= esc($ab['link'], 'attr') ?>">Read More</a>
+          <a class="read-more" href="<?= base_url(\App\Models\NewsFeedModel::articlePath($ab)) ?>">Read More</a>
         </div>
       </div>
       <?php endforeach; ?>

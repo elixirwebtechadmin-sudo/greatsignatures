@@ -13,6 +13,15 @@ class NewsFeedModel extends Model
     ];
     protected $useTimestamps    = false;
 
+    /** Address of an article's own page on this site, e.g. /news/read/12/some-headline */
+    public static function articlePath(array $article): string
+    {
+        $slug = strtolower((string) preg_replace('/[^A-Za-z0-9]+/', '-', $article['title']));
+        $slug = trim(substr($slug, 0, 80), '-');
+
+        return '/news/read/' . $article['id'] . ($slug !== '' ? '/' . $slug : '');
+    }
+
     public function guidExists(string $guid): bool
     {
         return $this->where('guid', $guid)->countAllResults() > 0;
