@@ -27,7 +27,7 @@ $routes->post('admin/login', 'Admin\AuthController::attemptLogin');
 $routes->get('admin/logout', 'Admin\AuthController::logout');
 
 // ---------- Admin module (all guarded by the admin-auth filter) ----------
-$routes->group('admin', ['filter' => 'adminauth'], static function ($routes) {
+$routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static function ($routes) {
 
     $routes->get('/', 'Admin\DashboardController::index');
 

@@ -71,7 +71,10 @@
   document.querySelectorAll('.toggle-status-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const id = btn.dataset.id;
-      fetch('<?= parse_url(base_url('admin/hero-banners'), PHP_URL_PATH) ?>/' + id + '/toggle-status', { method: 'POST' })
+      fetch('<?= parse_url(base_url('admin/hero-banners'), PHP_URL_PATH) ?>/' + id + '/toggle-status', {
+        method: 'POST',
+        headers: { '<?= csrf_header() ?>': '<?= csrf_hash() ?>', 'X-Requested-With': 'XMLHttpRequest' }
+      })
         .then(res => res.json())
         .then(data => {
           if (data.success) {

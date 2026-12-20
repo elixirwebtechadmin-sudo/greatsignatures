@@ -34,7 +34,8 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
-         'adminauth' => \App\Filters\AdminAuthFilter::class,
+        'adminauth'     => \App\Filters\AdminAuthFilter::class,
+        'imageuploads'  => \App\Filters\ImageUploadFilter::class,
     ];
 
     /**
@@ -107,5 +108,8 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        // Every form on the site is in the admin panel, including its login page
+        'csrf' => ['before' => ['admin', 'admin/*']],
+    ];
 }

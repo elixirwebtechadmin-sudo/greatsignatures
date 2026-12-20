@@ -11,6 +11,14 @@ Options -Indexes
 	Options +FollowSymlinks
 	RewriteEngine On
 
+	# Never serve hidden files (.env, .git), database dumps or project files
+	RewriteRule (^|/)\.(?!well-known/) - [F]
+	RewriteRule ^[^/]+\.(sql|zip|log|bak)$ - [F,NC]
+	RewriteRule ^(spark|preload\.php|composer\.(json|lock)|phpunit[^/]*)$ - [F,NC]
+
+	# Uploaded files are images only: never run or serve a script from there
+	RewriteRule ^(public/)?uploads/.*\.(php[0-9]?|phtml|phar|phps|cgi|pl|py|sh|s?html?|svg)([./]|$) - [F,NC]
+
 	# If you installed CodeIgniter in a subfolder, you will need to
 	# change the following line to match the subfolder you need.
 	# http://httpd.apache.org/docs/current/mod/mod_rewrite.html#rewritebase
