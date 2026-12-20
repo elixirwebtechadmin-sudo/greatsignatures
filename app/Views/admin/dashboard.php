@@ -37,11 +37,11 @@
 <div class="card-box mt-4">
   <h6 class="mb-3">Quick links</h6>
   <div class="d-flex flex-wrap gap-2">
-    <a href="/admin/entrepreneurs/create" class="btn btn-outline-primary btn-sm">+ Add Entrepreneur</a>
-    <a href="/admin/home-articles/create" class="btn btn-outline-primary btn-sm">+ Add Home Article</a>
-    <a href="/admin/banners/create" class="btn btn-outline-primary btn-sm">+ Add Banner</a>
-    <a href="/admin/nav-menu/create" class="btn btn-outline-primary btn-sm">+ Add Nav Item</a>
-    <a href="/admin/feeds/create" class="btn btn-outline-primary btn-sm">+ Add RSS Feed</a>
+    <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Entrepreneur</a>
+    <a href="<?= base_url('admin/home-articles/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Home Article</a>
+    <a href="<?= base_url('admin/banners/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Banner</a>
+    <a href="<?= base_url('admin/nav-menu/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Nav Item</a>
+    <a href="<?= base_url('admin/feeds/create') ?>" class="btn btn-outline-primary btn-sm">+ Add RSS Feed</a>
   </div>
 </div>
 

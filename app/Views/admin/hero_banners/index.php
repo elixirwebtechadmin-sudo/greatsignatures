@@ -6,7 +6,7 @@
     <h5 class="m-0">Hero Banners (Homepage Carousel)</h5>
     <p class="text-muted small mb-0">These rotate at the top of the homepage, right below the nav. Drag order isn't supported — use "Sort Order" (lower shows first).</p>
   </div>
-  <a href="/admin/hero-banners/create" class="btn btn-primary btn-sm">+ Add Hero Slide</a>
+  <a href="<?= base_url('admin/hero-banners/create') ?>" class="btn btn-primary btn-sm">+ Add Hero Slide</a>
 </div>
 
 <div class="card-box">
@@ -14,7 +14,7 @@
     <div class="text-center text-muted py-5">
       <div style="font-size:40px;">🖼️</div>
       <p class="mt-2 mb-3">No hero slides yet.</p>
-      <a href="/admin/hero-banners/create" class="btn btn-primary">Add Your First Slide</a>
+      <a href="<?= base_url('admin/hero-banners/create') ?>" class="btn btn-primary">Add Your First Slide</a>
     </div>
   <?php else: ?>
     <table class="table align-middle">
@@ -51,8 +51,8 @@
               </button>
             </td>
             <td class="text-end">
-              <a href="/admin/hero-banners/<?= $b['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-              <form action="/admin/hero-banners/<?= $b['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this hero slide?');">
+              <a href="<?= base_url('admin/hero-banners/' . $b['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+              <form action="<?= base_url('admin/hero-banners/' . $b['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this hero slide?');">
                 <?= csrf_field() ?>
                 <button class="btn btn-sm btn-outline-danger">Delete</button>
               </form>
@@ -71,7 +71,7 @@
   document.querySelectorAll('.toggle-status-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const id = btn.dataset.id;
-      fetch('/admin/hero-banners/' + id + '/toggle-status', { method: 'POST' })
+      fetch('<?= parse_url(base_url('admin/hero-banners'), PHP_URL_PATH) ?>/' + id + '/toggle-status', { method: 'POST' })
         .then(res => res.json())
         .then(data => {
           if (data.success) {

@@ -18,7 +18,7 @@
       <div class="alert alert-danger py-2"><?= esc(session()->getFlashdata('error')) ?></div>
     <?php endif; ?>
 
-    <form method="post" action="/admin/login">
+    <form method="post" action="<?= base_url('admin/login') ?>">
       <?= csrf_field() ?>
       <div class="mb-3">
         <label class="form-label">Email</label>

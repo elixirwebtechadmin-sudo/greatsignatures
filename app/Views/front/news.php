@@ -158,7 +158,7 @@
   <!-- ============ NAVBAR ============ -->
   <div class="navbar">
     <div class="nav-left">
-      <a href="/" style="display:flex; align-items:center; gap:14px;">
+      <a href="<?= base_url() ?>" style="display:flex; align-items:center; gap:14px;">
          <div class="logo-badge">GS</div>
       <div class="logo-text">Great  <span>Signatures</span> </div>
       </a>

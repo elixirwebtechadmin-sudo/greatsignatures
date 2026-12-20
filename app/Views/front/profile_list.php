@@ -57,7 +57,7 @@
 <body>
 
   <div class="navbar">
-    <a href="/" style="display:flex; align-items:center; gap:14px;">
+    <a href="<?= base_url() ?>" style="display:flex; align-items:center; gap:14px;">
       <div class="logo-badge">GS</div>
       <div class="logo-text">Great <span>Signatures</span></div>
     </a>
@@ -71,7 +71,7 @@
   <div class="wrap">
     <div class="grid">
       <?php foreach ($entrepreneurs as $e): ?>
-      <a class="p-card" href="/<?= esc($e['slug']) ?>">
+      <a class="p-card" href="<?= esc(base_url($e['slug'])) ?>">
         <img src="<?= esc($e['photo'] ? (strpos($e['photo'],'http')===0 ? $e['photo'] : base_url($e['photo'])) : 'https://placehold.co/220x220?text=Photo') ?>" alt="">
         <h3><?= esc($e['name']) ?></h3>
         <p><?= esc($e['designation']) ?></p>

@@ -4,8 +4,8 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h5 class="m-0">Footer Menu</h5>
   <div>
-    <a href="/admin/footer-menu/groups/create" class="btn btn-outline-primary btn-sm">+ Add Column</a>
-    <a href="/admin/footer-menu/items/create" class="btn btn-primary btn-sm">+ Add Link</a>
+    <a href="<?= base_url('admin/footer-menu/groups/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Column</a>
+    <a href="<?= base_url('admin/footer-menu/items/create') ?>" class="btn btn-primary btn-sm">+ Add Link</a>
   </div>
 </div>
 
@@ -19,8 +19,8 @@
         <td><?= esc($g['title']) ?></td>
         <td><?= (int) $g['sort_order'] ?></td>
         <td class="text-end">
-          <a href="/admin/footer-menu/groups/<?= $g['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/footer-menu/groups/<?= $g['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this column and all its links?');">
+          <a href="<?= base_url('admin/footer-menu/groups/' . $g['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/footer-menu/groups/' . $g['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this column and all its links?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>
@@ -45,8 +45,8 @@
         <td><?= (int) $i['sort_order'] ?></td>
         <td><?= $i['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
-          <a href="/admin/footer-menu/items/<?= $i['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/footer-menu/items/<?= $i['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this footer link?');">
+          <a href="<?= base_url('admin/footer-menu/items/' . $i['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/footer-menu/items/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this footer link?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

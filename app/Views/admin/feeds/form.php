@@ -8,7 +8,7 @@ $action = $isEdit ? '/admin/feeds/' . $feed['id'] . '/update' : '/admin/feeds/st
 
 <h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> RSS Feed Source</h5>
 
-<form action="<?= $action ?>" method="post">
+<form action="<?= base_url($action) ?>" method="post">
   <?= csrf_field() ?>
   <div class="card-box">
     <div class="row g-3">
@@ -38,7 +38,7 @@ $action = $isEdit ? '/admin/feeds/' . $feed['id'] . '/update' : '/admin/feeds/st
   </div>
   <div class="mt-3">
     <button class="btn btn-primary">Save Feed</button>
-    <a href="/admin/feeds" class="btn btn-outline-secondary">Cancel</a>
+    <a href="<?= base_url('admin/feeds') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>
 

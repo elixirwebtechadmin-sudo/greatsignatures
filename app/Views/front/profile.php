@@ -211,7 +211,7 @@
   <!-- ============ NAVBAR ============ -->
   <div class="navbar">
     <div class="nav-left">
-      <a href="/" style="display:flex; align-items:center; gap:14px;">
+      <a href="<?= base_url() ?>" style="display:flex; align-items:center; gap:14px;">
          <div class="logo-badge">GS</div>
       <div class="logo-text">Great  <span>Signatures</span> </div>
       </a>
@@ -225,7 +225,7 @@
   </div>
 
   <div class="breadcrumb">
-    <a href="/">Home</a> &nbsp;/&nbsp; <a href="/entrepreneurs">Entrepreneurs</a> &nbsp;/&nbsp; <?= esc($entrepreneur['name']) ?>
+    <a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('entrepreneurs') ?>">Entrepreneurs</a> &nbsp;/&nbsp; <?= esc($entrepreneur['name']) ?>
   </div>
 
   <!-- Profile Hero -->

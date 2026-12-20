@@ -15,8 +15,11 @@ class App extends BaseConfig
      * WITH a trailing slash:
      *
      * E.g., http://example.com/
+     *
+     * app.baseURL in .env overrides this. On a local computer the address is
+     * detected automatically (see the constructor).
      */
-    public string $baseURL = 'http://localhost:8080/';
+    public string $baseURL = 'https://greatsignatures.com/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
@@ -29,7 +32,7 @@ class App extends BaseConfig
      *
      * @var list<string>
      */
-    public array $allowedHostnames = [];
+    public array $allowedHostnames = ['www.greatsignatures.com'];
 
     /**
      * --------------------------------------------------------------------------
@@ -199,4 +202,20 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        // Local development: use the address in the browser, including a port or
+        // subfolder such as http://localhost/greatsignatures/. Only local names are
+        // trusted here, because a visitor can fake the Host header.
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        if (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host)) {
+            $script = $_SERVER['SCRIPT_NAME'] ?? '';
+            $folder = basename($script) === 'index.php' ? rtrim(str_replace('\\', '/', dirname($script)), '/') : '';
+            $scheme = ($_SERVER['HTTPS'] ?? 'off') !== 'off' ? 'https' : 'http';
+            $this->baseURL = "{$scheme}://{$host}{$folder}/";
+        }
+
+        parent::__construct(); // applies .env, which wins over the above
+    }
 }

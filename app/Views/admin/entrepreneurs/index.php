@@ -3,7 +3,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h5 class="m-0">Entrepreneurs</h5>
-  <a href="/admin/entrepreneurs/create" class="btn btn-primary btn-sm">+ Add Entrepreneur</a>
+  <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-primary btn-sm">+ Add Entrepreneur</a>
 </div>
 
 <div class="card-box">
@@ -20,9 +20,9 @@
         <td><code><?= esc($e['slug']) ?></code></td>
         <td><?= $e['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
-          <a href="/<?= esc($e['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
-          <a href="/admin/entrepreneurs/<?= $e['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/entrepreneurs/<?= $e['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this profile? This cannot be undone.');">
+          <a href="<?= esc(base_url($e['slug'])) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
+          <a href="<?= base_url('admin/entrepreneurs/' . $e['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/entrepreneurs/' . $e['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this profile? This cannot be undone.');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

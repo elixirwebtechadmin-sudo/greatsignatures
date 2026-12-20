@@ -13,3 +13,24 @@
  *
  * @see: https://codeigniter.com/user_guide/extending/common.html
  */
+
+if (! function_exists('page_url')) {
+    /**
+     * Full address for a link typed in the admin panel (menus, banners, footer).
+     * "/entrepreneurs" gets the site's base URL in front; "#", complete
+     * addresses, mailto: and tel: links stay as they are.
+     */
+    function page_url(?string $link): string
+    {
+        $link = trim((string) $link);
+
+        if ($link === '') {
+            return '#';
+        }
+        if (preg_match('~^(#|//|[a-z][a-z0-9+.-]*:)~i', $link)) {
+            return $link;
+        }
+
+        return base_url($link);
+    }
+}

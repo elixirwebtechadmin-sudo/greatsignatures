@@ -3,7 +3,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h5 class="m-0">Nav Menu</h5>
-  <a href="/admin/nav-menu/create" class="btn btn-primary btn-sm">+ Add Menu Item</a>
+  <a href="<?= base_url('admin/nav-menu/create') ?>" class="btn btn-primary btn-sm">+ Add Menu Item</a>
 </div>
 
 <div class="card-box">
@@ -19,8 +19,8 @@
         <td><?= (int)$i['sort_order'] ?></td>
         <td><?= $i['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
-          <a href="/admin/nav-menu/<?= $i['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/nav-menu/<?= $i['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this menu item?');">
+          <a href="<?= base_url('admin/nav-menu/' . $i['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/nav-menu/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this menu item?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

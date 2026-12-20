@@ -237,7 +237,7 @@
   <!-- ============ NAVBAR ============ -->
   <div class="navbar">
     <div class="nav-left">
-      <a href="/" style="display:flex; align-items:center; gap:14px;">
+      <a href="<?= base_url() ?>" style="display:flex; align-items:center; gap:14px;">
         <div class="logo-badge">GS</div>
         <div class="logo-text">Great  <span>Signatures</span> </div>
       </a>
@@ -256,7 +256,7 @@
     <span class="promo-icon"><?= esc($promo['icon'] ?? '📢') ?></span>
     <span class="promo-text"><?= esc($promo['text'] ?? '') ?></span>
     <?php if (!empty($promo['button_text'])): ?>
-      <button class="promo-btn" onclick="window.location='<?= esc($promo['button_link'] ?: '#', 'attr') ?>'"><?= esc($promo['button_text']) ?></button>
+      <button class="promo-btn" onclick="window.location='<?= esc(page_url($promo['button_link']), 'attr') ?>'"><?= esc($promo['button_text']) ?></button>
     <?php endif; ?>
     <button class="promo-close">✕</button>
   </div>
@@ -283,7 +283,7 @@
             <?php endif; ?>
             <div class="hero-cta-row">
               <?php if (!empty($hero['cta_text'])): ?>
-                <button class="hero-know-btn" onclick="window.location='<?= esc($hero['cta_link'] ?: '#', 'attr') ?>'"><?= esc($hero['cta_text']) ?></button>
+                <button class="hero-know-btn" onclick="window.location='<?= esc(page_url($hero['cta_link']), 'attr') ?>'"><?= esc($hero['cta_text']) ?></button>
               <?php endif; ?>
               <?php if (!empty($hero['hashtag'])): ?><span class="hero-hashtag"><?= esc($hero['hashtag']) ?></span><?php endif; ?>
             </div>
@@ -348,7 +348,7 @@
         <div class="card-body">
           <h3><?= esc($a['title']) ?></h3>
           <p><?= esc($a['description']) ?></p>
-          <a class="read-more" href="<?= esc($a['link_url'], 'attr') ?>"><?= esc($a['link_text']) ?></a>
+          <a class="read-more" href="<?= esc(page_url($a['link_url']), 'attr') ?>"><?= esc($a['link_text']) ?></a>
         </div>
       </div>
       <?php endforeach; ?>
@@ -357,7 +357,7 @@
 
   <?php if ($wtmBanner): ?>
   <div class="banner-full">
-    <a href="<?= esc($wtmBanner['link_url'], 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($wtmBanner['image'])) ?>" alt="<?= esc($wtmBanner['alt_text']) ?>"></a>
+    <a href="<?= esc(page_url($wtmBanner['link_url']), 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($wtmBanner['image'])) ?>" alt="<?= esc($wtmBanner['alt_text']) ?>"></a>
   </div>
   <?php endif; ?>
 
@@ -370,7 +370,7 @@
         <div class="card-body">
           <h3><?= esc($a['title']) ?></h3>
           <p><?= esc($a['description']) ?></p>
-          <a class="read-more" href="<?= esc($a['link_url'], 'attr') ?>"><?= esc($a['link_text']) ?></a>
+          <a class="read-more" href="<?= esc(page_url($a['link_url']), 'attr') ?>"><?= esc($a['link_text']) ?></a>
         </div>
       </div>
       <?php endforeach; ?>
@@ -379,7 +379,7 @@
 
   <?php if ($retailBanner): ?>
   <div class="banner-full">
-    <a href="<?= esc($retailBanner['link_url'], 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($retailBanner['image'])) ?>" alt="<?= esc($retailBanner['alt_text']) ?>"></a>
+    <a href="<?= esc(page_url($retailBanner['link_url']), 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($retailBanner['image'])) ?>" alt="<?= esc($retailBanner['alt_text']) ?>"></a>
   </div>
   <?php endif; ?>
 
@@ -401,14 +401,14 @@
 
   <?php if ($dirLeftBanner || $dirRightBanner): ?>
   <div class="double-banner">
-    <?php if ($dirLeftBanner): ?><a href="<?= esc($dirLeftBanner['link_url'], 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($dirLeftBanner['image'])) ?>" alt="<?= esc($dirLeftBanner['alt_text']) ?>"></a><?php endif; ?>
-    <?php if ($dirRightBanner): ?><a href="<?= esc($dirRightBanner['link_url'], 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($dirRightBanner['image'])) ?>" alt="<?= esc($dirRightBanner['alt_text']) ?>"></a><?php endif; ?>
+    <?php if ($dirLeftBanner): ?><a href="<?= esc(page_url($dirLeftBanner['link_url']), 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($dirLeftBanner['image'])) ?>" alt="<?= esc($dirLeftBanner['alt_text']) ?>"></a><?php endif; ?>
+    <?php if ($dirRightBanner): ?><a href="<?= esc(page_url($dirRightBanner['link_url']), 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($dirRightBanner['image'])) ?>" alt="<?= esc($dirRightBanner['alt_text']) ?>"></a><?php endif; ?>
   </div>
   <?php endif; ?>
 
   <?php if ($awardsBanner): ?>
   <div class="banner-full">
-    <a href="<?= esc($awardsBanner['link_url'], 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($awardsBanner['image'])) ?>" alt="<?= esc($awardsBanner['alt_text']) ?>"></a>
+    <a href="<?= esc(page_url($awardsBanner['link_url']), 'attr') ?>"><img src="<?= esc($imgOrPlaceholder($awardsBanner['image'])) ?>" alt="<?= esc($awardsBanner['alt_text']) ?>"></a>
   </div>
   <?php endif; ?>
 

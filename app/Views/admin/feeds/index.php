@@ -3,7 +3,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h5 class="m-0">RSS Feed Sources</h5>
-  <a href="/admin/feeds/create" class="btn btn-primary btn-sm">+ Add Feed</a>
+  <a href="<?= base_url('admin/feeds/create') ?>" class="btn btn-primary btn-sm">+ Add Feed</a>
 </div>
 
 <p class="text-muted small">These feeds are used by <code>NewsImport::importFeeds()</code> to pull articles. Renaming a category here also updates any nav menu item linked to it.</p>
@@ -20,8 +20,8 @@
         <td><?= (int)$f['sort_order'] ?></td>
         <td><?= $f['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Off</span>' ?></td>
         <td class="text-end">
-          <a href="/admin/feeds/<?= $f['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/feeds/<?= $f['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this feed source?');">
+          <a href="<?= base_url('admin/feeds/' . $f['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/feeds/' . $f['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this feed source?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

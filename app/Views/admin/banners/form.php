@@ -9,7 +9,7 @@ $imgUrl = $isEdit && $banner['image'] ? (strpos($banner['image'],'http')===0 ? $
 
 <h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Banner</h5>
 
-<form action="<?= $action ?>" method="post" enctype="multipart/form-data">
+<form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
   <div class="card-box">
     <div class="row g-3">
@@ -50,7 +50,7 @@ $imgUrl = $isEdit && $banner['image'] ? (strpos($banner['image'],'http')===0 ? $
   </div>
   <div class="mt-3">
     <button class="btn btn-primary">Save Banner</button>
-    <a href="/admin/banners" class="btn btn-outline-secondary">Cancel</a>
+    <a href="<?= base_url('admin/banners') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>
 

@@ -24,18 +24,18 @@
   <div class="sidebar" style="width:230px; flex-shrink:0;">
     <div class="brand">BT UK · Admin</div>
     <nav class="px-2">
-      <a href="/admin" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
-      <a href="/admin/entrepreneurs" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Entrepreneurs</a>
-      <a href="/admin/home-articles" class="<?= ($activeMenu ?? '') === 'home_articles' ? 'active' : '' ?>">📰 Home Articles</a>
-      <a href="/admin/banners" class="<?= ($activeMenu ?? '') === 'banners' ? 'active' : '' ?>">🖼️ Banners</a>
-      <a href="/admin/hero-banners" class="<?= ($activeMenu ?? '') === 'hero_banners' ? 'active' : '' ?>">🎬 Hero Banners</a>
-      <a href="/admin/settings/promo" class="<?= ($activeMenu ?? '') === 'settings' ? 'active' : '' ?>">⚙️ Homepage Settings</a>
-      <a href="/admin/nav-menu" class="<?= ($activeMenu ?? '') === 'nav_menu' ? 'active' : '' ?>">🧭 Nav Menu</a>
-      <a href="/admin/footer-menu" class="<?= ($activeMenu ?? '') === 'footer_menu' ? 'active' : '' ?>">🦶 Footer Menu</a>
-      <a href="/admin/feeds" class="<?= ($activeMenu ?? '') === 'feeds' ? 'active' : '' ?>">📡 RSS Feeds</a>
+      <a href="<?= base_url('admin') ?>" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
+      <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Entrepreneurs</a>
+      <a href="<?= base_url('admin/home-articles') ?>" class="<?= ($activeMenu ?? '') === 'home_articles' ? 'active' : '' ?>">📰 Home Articles</a>
+      <a href="<?= base_url('admin/banners') ?>" class="<?= ($activeMenu ?? '') === 'banners' ? 'active' : '' ?>">🖼️ Banners</a>
+      <a href="<?= base_url('admin/hero-banners') ?>" class="<?= ($activeMenu ?? '') === 'hero_banners' ? 'active' : '' ?>">🎬 Hero Banners</a>
+      <a href="<?= base_url('admin/settings/promo') ?>" class="<?= ($activeMenu ?? '') === 'settings' ? 'active' : '' ?>">⚙️ Homepage Settings</a>
+      <a href="<?= base_url('admin/nav-menu') ?>" class="<?= ($activeMenu ?? '') === 'nav_menu' ? 'active' : '' ?>">🧭 Nav Menu</a>
+      <a href="<?= base_url('admin/footer-menu') ?>" class="<?= ($activeMenu ?? '') === 'footer_menu' ? 'active' : '' ?>">🦶 Footer Menu</a>
+      <a href="<?= base_url('admin/feeds') ?>" class="<?= ($activeMenu ?? '') === 'feeds' ? 'active' : '' ?>">📡 RSS Feeds</a>
       <hr style="border-color:#243069;">
-      <a href="/" target="_blank">🌐 View Site</a>
-      <a href="/admin/logout">🚪 Logout</a>
+      <a href="<?= base_url() ?>" target="_blank">🌐 View Site</a>
+      <a href="<?= base_url('admin/logout') ?>">🚪 Logout</a>
     </nav>
   </div>
 

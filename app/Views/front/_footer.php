@@ -17,7 +17,7 @@
     <?php if (!empty($footerSocial)): ?>
     <div class="footer-social-row">
       <?php foreach ($footerSocial as $social): ?>
-        <a class="icon-btn" href="<?= esc($social['link'] ?: '#', 'attr') ?>" title="<?= esc($social['label'] ?? '') ?>" target="_blank" rel="noopener">
+        <a class="icon-btn" href="<?= esc(page_url($social['link']), 'attr') ?>" title="<?= esc($social['label'] ?? '') ?>" target="_blank" rel="noopener">
           <?= esc($social['short'] ?? '•') ?>
         </a>
       <?php endforeach; ?>
@@ -38,7 +38,7 @@
         <div class="footer-group-card">
           <div class="footer-group-title"><?= esc($group['title'] ?? '') ?></div>
           <?php foreach ($group['items'] ?? [] as $item): ?>
-            <a class="footer-dd-item" href="<?= esc($item['link'] ?: '#', 'attr') ?>">
+            <a class="footer-dd-item" href="<?= esc(page_url($item['link']), 'attr') ?>">
               <span class="footer-dd-icon"><?= esc($item['icon'] ?: '•') ?></span>
               <?= esc($item['label']) ?>
             </a>
@@ -57,7 +57,7 @@
     <?php if (!empty($footerLegal)): ?>
     <div class="footer-legal-links">
       <?php foreach ($footerLegal as $legal): ?>
-        <a href="<?= esc($legal['link'] ?: '#', 'attr') ?>"><?= esc($legal['label']) ?></a>
+        <a href="<?= esc(page_url($legal['link']), 'attr') ?>"><?= esc($legal['label']) ?></a>
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
@@ -69,7 +69,7 @@
   // Once the page is shown, ask the server to check the RSS feeds. If new items
   // were saved, put them on this page without a reload.
   window.addEventListener('load', function () {
-    fetch('/news/import', { cache: 'no-store' })
+    fetch('<?= parse_url(base_url('news/import'), PHP_URL_PATH) ?>', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (result) {
         if (!result.inserted || !document.querySelector('[data-live]')) return;

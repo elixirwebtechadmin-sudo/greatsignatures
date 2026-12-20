@@ -2,14 +2,14 @@
 <?= $this->section('content') ?>
 
 <ul class="nav nav-tabs mb-3">
-  <li class="nav-item"><a class="nav-link" href="/admin/hero-banners">Hero Banners</a></li>
-  <li class="nav-item"><a class="nav-link" href="/admin/settings/promo">Promo Strip</a></li>
-  <li class="nav-item"><a class="nav-link" href="/admin/settings/call-widget">Call Widget</a></li>
-  <li class="nav-item"><a class="nav-link active" href="/admin/settings/footer-brand">Footer Brand</a></li>
+  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/hero-banners') ?>">Hero Banners</a></li>
+  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/promo') ?>">Promo Strip</a></li>
+  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/call-widget') ?>">Call Widget</a></li>
+  <li class="nav-item"><a class="nav-link active" href="<?= base_url('admin/settings/footer-brand') ?>">Footer Brand</a></li>
 </ul>
 
 <!-- Brand block -->
-<form action="/admin/settings/footer-brand/update" method="post">
+<form action="<?= base_url('admin/settings/footer-brand/update') ?>" method="post">
   <?= csrf_field() ?>
   <div class="card-box mb-4">
     <h6 class="mb-3">Footer Brand Block</h6>
@@ -48,7 +48,7 @@
       <?php foreach ($social as $s): ?>
       <tr>
         <td>
-          <form id="social-<?= $s['id'] ?>" action="/admin/settings/footer-brand/social/<?= $s['id'] ?>/update" method="post">
+          <form id="social-<?= $s['id'] ?>" action="<?= base_url('admin/settings/footer-brand/social/' . $s['id'] . '/update') ?>" method="post">
             <?= csrf_field() ?>
             <input type="text" name="label" form="social-<?= $s['id'] ?>" class="form-control form-control-sm" value="<?= esc($s['label']) ?>">
           </form>
@@ -63,7 +63,7 @@
         </td>
         <td class="text-end">
           <button type="submit" form="social-<?= $s['id'] ?>" class="btn btn-sm btn-outline-primary">Save</button>
-          <form action="/admin/settings/footer-brand/social/<?= $s['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this social link?');">
+          <form action="<?= base_url('admin/settings/footer-brand/social/' . $s['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this social link?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>
@@ -76,7 +76,7 @@
 
   <hr>
   <h6 class="mb-3">Add Social Link</h6>
-  <form action="/admin/settings/footer-brand/social/store" method="post">
+  <form action="<?= base_url('admin/settings/footer-brand/social/store') ?>" method="post">
     <?= csrf_field() ?>
     <div class="row g-3">
       <div class="col-md-3"><input type="text" name="label" class="form-control" placeholder="Label e.g. Facebook"></div>
@@ -101,7 +101,7 @@
     <tbody>
       <?php foreach ($legal as $l): ?>
       <tr>
-        <form action="/admin/settings/footer-brand/legal/<?= $l['id'] ?>/update" method="post">
+        <form action="<?= base_url('admin/settings/footer-brand/legal/' . $l['id'] . '/update') ?>" method="post">
           <?= csrf_field() ?>
           <td><input type="text" name="label" class="form-control form-control-sm" value="<?= esc($l['label']) ?>"></td>
           <td><input type="text" name="link" class="form-control form-control-sm" value="<?= esc($l['link']) ?>"></td>
@@ -114,7 +114,7 @@
           <td class="text-end">
             <button class="btn btn-sm btn-outline-primary">Save</button>
         </form>
-            <form action="/admin/settings/footer-brand/legal/<?= $l['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this legal link?');">
+            <form action="<?= base_url('admin/settings/footer-brand/legal/' . $l['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this legal link?');">
               <?= csrf_field() ?>
               <button class="btn btn-sm btn-outline-danger">Delete</button>
             </form>
@@ -127,7 +127,7 @@
 
   <hr>
   <h6 class="mb-3">Add Legal Link</h6>
-  <form action="/admin/settings/footer-brand/legal/store" method="post">
+  <form action="<?= base_url('admin/settings/footer-brand/legal/store') ?>" method="post">
     <?= csrf_field() ?>
     <div class="row g-3">
       <div class="col-md-4"><input type="text" name="label" class="form-control" placeholder="e.g. Privacy Policy"></div>

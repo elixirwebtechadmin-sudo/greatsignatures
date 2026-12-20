@@ -9,7 +9,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
 
 <h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Entrepreneur</h5>
 
-<form action="<?= $action ?>" method="post" enctype="multipart/form-data">
+<form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
 
   <div class="card-box mb-3">
@@ -233,7 +233,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
 
   <div class="mb-5">
     <button type="submit" class="btn btn-primary">Save Profile</button>
-    <a href="/admin/entrepreneurs" class="btn btn-outline-secondary">Cancel</a>
+    <a href="<?= base_url('admin/entrepreneurs') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>
 

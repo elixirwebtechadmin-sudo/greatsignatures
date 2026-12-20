@@ -10,7 +10,7 @@ $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')
 
 <h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Hero Slide</h5>
 
-<form action="<?= $action ?>" method="post" enctype="multipart/form-data">
+<form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
 
   <div class="row g-3">
@@ -115,7 +115,7 @@ $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')
 
   <div class="mt-3">
     <button class="btn btn-primary"><?= $isEdit ? 'Update' : 'Save' ?> Hero Slide</button>
-    <a href="/admin/hero-banners" class="btn btn-outline-secondary">Cancel</a>
+    <a href="<?= base_url('admin/hero-banners') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>
 

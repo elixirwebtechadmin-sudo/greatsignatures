@@ -8,11 +8,11 @@
 <nav class="nav-menu" id="navMenu">
   <?php foreach ($nav as $item): ?>
     <div class="nav-item">
-      <a href="<?= esc($item['link']) ?>"><?= esc($item['label']) ?></a>
+      <a href="<?= esc(page_url($item['link'] ?? null)) ?>"><?= esc($item['label']) ?></a>
       <?php if (!empty($item['children'])): ?>
       <div class="dropdown-panel"<?= !empty($item['live']) ? ' data-live="' . esc($item['live'], 'attr') . '"' : '' ?>>
         <?php foreach ($item['children'] as $child): ?>
-          <a class="dd-item" href="<?= esc(($child['link'] ?? '') ?: '#') ?>"<?= !empty($child['external']) ? ' target="_blank" rel="noopener"' : '' ?>>
+          <a class="dd-item" href="<?= esc(page_url($child['link'] ?? null)) ?>"<?= !empty($child['external']) ? ' target="_blank" rel="noopener"' : '' ?>>
             <div class="dd-icon"><?= esc(($child['icon'] ?? '') ?: '•') ?></div>
             <div class="dd-label">
               <?= esc($child['label']) ?>

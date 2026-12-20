@@ -8,7 +8,7 @@ $action = $isEdit ? '/admin/footer-menu/items/' . $item['id'] . '/update' : '/ad
 
 <h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Footer Link</h5>
 
-<form action="<?= $action ?>" method="post">
+<form action="<?= base_url($action) ?>" method="post">
   <?= csrf_field() ?>
   <div class="card-box">
     <div class="row g-3">
@@ -47,7 +47,7 @@ $action = $isEdit ? '/admin/footer-menu/items/' . $item['id'] . '/update' : '/ad
   </div>
   <div class="mt-3">
     <button class="btn btn-primary">Save Link</button>
-    <a href="/admin/footer-menu" class="btn btn-outline-secondary">Cancel</a>
+    <a href="<?= base_url('admin/footer-menu') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>
 

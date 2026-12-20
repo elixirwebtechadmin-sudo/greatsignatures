@@ -3,7 +3,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h5 class="m-0">Home Page Articles</h5>
-  <a href="/admin/home-articles/create" class="btn btn-primary btn-sm">+ Add Article</a>
+  <a href="<?= base_url('admin/home-articles/create') ?>" class="btn btn-primary btn-sm">+ Add Article</a>
 </div>
 
 <div class="card-box">
@@ -18,8 +18,8 @@
         <td><?= (int)$a['sort_order'] ?></td>
         <td><?= $a['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
-          <a href="/admin/home-articles/<?= $a['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="/admin/home-articles/<?= $a['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this article?');">
+          <a href="<?= base_url('admin/home-articles/' . $a['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="<?= base_url('admin/home-articles/' . $a['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this article?');">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>
