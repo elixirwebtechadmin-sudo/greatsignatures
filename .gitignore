@@ -1,0 +1,61 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Composer
+/vendor/
+composer.phar
+
+# CodeIgniter writable (folders rahenge, andar ka data nahi)
+writable/cache/*
+!writable/cache/index.html
+writable/logs/*
+!writable/logs/index.html
+writable/session/*
+!writable/session/index.html
+writable/debugbar/*
+!writable/debugbar/index.html
+writable/uploads/*
+!writable/uploads/index.html
+
+# Student / staff ki uploaded files
+/uploads/*
+!/uploads/index.html
+/public/uploads/*
+!/public/uploads/index.html
+
+# Database dump aur backup
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+*.zip
+*.tar.gz
+*.rar
+*.bak
+
+# Logs
+*.log
+error_log
+
+# Tests
+.phpunit.cache/
+.phpunit.result.cache
+/build/
+/phpunit.xml
+
+# Node
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
