@@ -39,6 +39,11 @@
     </tbody>
   </table>
 </div>
+<form action="<?= base_url('admin/pages/restore') ?>" method="post" class="mt-3">
+  <?= csrf_field() ?>
+  <button class="btn btn-sm btn-outline-secondary">Add missing starting pages</button>
+  <span class="text-muted small ms-2">Privacy Policy, Terms, Media Inquiries, About Us and Contact Us. Pages you have are not changed.</span>
+</form>
 <?php endif; ?>
 
 <?= $this->endSection() ?>

@@ -51,6 +51,7 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->get('pages', 'Admin\PageController::index');
     $routes->get('pages/create', 'Admin\PageController::create');
     $routes->post('pages/store', 'Admin\PageController::store');
+    $routes->post('pages/restore', 'Admin\PageController::restore');
     $routes->get('pages/(:num)/edit', 'Admin\PageController::edit/$1');
     $routes->post('pages/(:num)/update', 'Admin\PageController::update/$1');
     $routes->post('pages/(:num)/delete', 'Admin\PageController::delete/$1');

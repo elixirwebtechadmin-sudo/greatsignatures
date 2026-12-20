@@ -44,6 +44,24 @@ class PageModel extends Model
         }
     }
 
+    /** Adds any starting page that is missing and links them in the footer. Existing pages are not changed. */
+    public function installDefaults(): int
+    {
+        $added = 0;
+        foreach (self::defaults() as $page) {
+            if (! $this->slugTaken($page['slug'])) {
+                $this->insert($page + ['is_active' => 1]);
+                $added++;
+            }
+        }
+
+        // Only links that were never set
+        foreach (['About Us' => '/about-us', 'Contact Us' => '/contact-us'] as $label => $link) {
+            (new FooterMenuModel())->where('label', $label)->whereIn('link', ['', '#'])->set(['link' => $link])->update();
+        }
+        return $added;
+    }
+
     /** The page to show to visitors, or null. Before the table exists, the starting text is used. */
     public function findPublic(string $slug): ?array
     {

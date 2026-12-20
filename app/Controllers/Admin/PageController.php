@@ -54,6 +54,16 @@ class PageController extends AdminBaseController
         return redirect()->to('/admin/pages')->with('success', 'Page deleted.');
     }
 
+    public function restore()
+    {
+        $model = new PageModel();
+        if ($model->ready()) {
+            $added = $model->installDefaults();
+            return redirect()->to('/admin/pages')->with('success', $added ? "{$added} starting page(s) added." : 'All starting pages are already here.');
+        }
+        return redirect()->to('/admin/pages');
+    }
+
     private function form(?array $page)
     {
         if (!(new PageModel())->ready()) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Starting text of the legal pages. Used until the pages are edited in
+ * Starting text of the footer pages. Used until the pages are edited in
  * Admin > Pages; after that the text in the database is shown instead.
  */
 return [
@@ -113,6 +113,47 @@ Please ask us before republishing our articles, photos or logo. News items credi
 
 ## Corrections
 If something we published is wrong, send us the address of the page and the correct information, and we will review it.
+TEXT,
+    ],
+    [
+        'slug'    => 'about-us',
+        'title'   => 'About Us',
+        'content' => <<<'TEXT'
+Great Signatures is a website about business and the people behind it. Our motto is "Trusted names. Timeless stories."
+
+## What you will find here
+- Entrepreneur profiles: the story of each business leader, including their career, company, achievements, awards and special moments
+- News: national, world, business and sports headlines, with a link to the original publisher for the full story
+- Our own articles, written for Great Signatures
+
+## How we handle news
+When a news item comes from another publisher, we name that publisher and link to its website. Articles of our own carry the name of their author or Great Signatures.
+
+## Corrections
+We want our profiles and articles to be right. If you notice a mistake, write to info@greatsignatures.com and tell us which page it is on.
+
+## Get in touch
+To suggest an entrepreneur, ask about your own profile or talk about advertising, write to info@greatsignatures.com.
+TEXT,
+    ],
+    [
+        'slug'    => 'contact-us',
+        'title'   => 'Contact Us',
+        'content' => <<<'TEXT'
+The best way to reach Great Signatures is by email: info@greatsignatures.com
+
+Please use one of these subjects, so that your message gets to the right person.
+- "Profile": suggest an entrepreneur, or ask us to correct, update or remove a profile
+- "News": send a story idea, or report a mistake in an article
+- "Advertising": ask about banners and other ways to advertise
+- "Media inquiry": questions from journalists and event organisers
+- "Privacy": questions or requests about your personal information
+
+## What to include
+Tell us your name and how we can reach you. If your message is about something on this website, please include the address of the page.
+
+## Stay safe
+Never send passwords, card numbers or bank details by email. We will not ask you for them.
 TEXT,
     ],
 ];
