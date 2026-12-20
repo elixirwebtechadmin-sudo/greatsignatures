@@ -34,7 +34,8 @@ class AdminUpload
         $name = $file->getClientName();
         if (in_array($file->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || $file->getSize() > self::MAX_BYTES) {
             // The server's own PHP limit may be lower than ours
-            $limit = round(min(self::MAX_BYTES, UploadedFile::getMaxFilesize()) / 1024 / 1024, 1);
+            $server = ini_parse_quantity((string) ini_get('upload_max_filesize')) ?: self::MAX_BYTES;
+            $limit  = round(min(self::MAX_BYTES, $server) / 1024 / 1024, 1);
             return "\"{$name}\" is too large. Please use an image under {$limit} MB.";
         }
         if (!$file->isValid()) {
