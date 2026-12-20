@@ -132,5 +132,8 @@
     .bg-alt { padding:20px 14px !important; }
     .card-box { padding:18px 16px; }
     .gallery-grid .g-item { height:130px; }
+    .badge-grid, .people-grid, .gallery-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+    .badge-card { padding:18px 10px; }
+    .people-card img { width:84px; height:84px; }
   }
 </style>
