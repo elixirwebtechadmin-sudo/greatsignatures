@@ -20,7 +20,13 @@ class NewsFeedModel extends Model
     
     public function getAll()
     {
-        return $this->orderBy('id', 'DESC')->findAll(12);
+        return $this->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->findAll(12);
+    }
+
+    /** Newest headlines of one category, for the nav menu */
+    public function getLatest(string $category, int $limit = 5): array
+    {
+        return $this->where('category', $category)->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->findAll($limit);
     }
     
 }

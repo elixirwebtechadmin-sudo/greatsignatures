@@ -20,7 +20,7 @@
         <td><code><?= esc($e['slug']) ?></code></td>
         <td><?= $e['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
-          <a href="/entrepreneur/<?= esc($e['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
+          <a href="/<?= esc($e['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
           <a href="/admin/entrepreneurs/<?= $e['id'] ?>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
           <form action="/admin/entrepreneurs/<?= $e['id'] ?>/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this profile? This cannot be undone.');">
             <?= csrf_field() ?>

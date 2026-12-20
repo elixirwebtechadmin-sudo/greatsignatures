@@ -40,7 +40,77 @@ class NavMenuModel extends Model
             return $items;
         };
 
-        return $build(0);
+        return $this->addFeeds($build(0), $feeds, array_column($all, 'feed_source_id'));
+    }
+
+    /**
+     * Connects the menu to the news feeds:
+     *  - an item linked to a feed opens that feed's page, and if it is a
+     *    top-level item its dropdown shows the latest headlines
+     *  - active feeds that are not in the menu yet are listed under "News",
+     *    followed by the latest headlines
+     */
+    private function addFeeds(array $tree, array $feeds, array $linkedIds): array
+    {
+        $news = new NewsFeedModel();
+
+        foreach ($tree as &$item) {
+            foreach ($item['children'] as &$child) {
+                $child = $this->linkToFeed($child, $feeds);
+            }
+            unset($child);
+
+            $feed = $feeds[$item['feed_source_id'] ?? 0] ?? null;
+            if (!$feed || !$feed['is_active']) {
+                continue;
+            }
+            $item = $this->linkToFeed($item, $feeds);
+            $item['live'] = 'feed-' . $feed['id'];
+            foreach ($news->getLatest($feed['category']) as $article) {
+                $item['children'][] = ['label' => $article['title'], 'link' => $article['link'], 'icon' => '📰', 'external' => true];
+            }
+            $item['children'][] = ['label' => 'All ' . $feed['category'] . ' news', 'link' => FeedSourceModel::categoryUrl($feed), 'icon' => '→'];
+        }
+        unset($item);
+
+        $extra = [];
+        foreach ($feeds as $feed) {
+            if ($feed['is_active'] && !in_array($feed['id'], $linkedIds)) {
+                // keyed by URL: two feeds of the same category share one entry
+                $url = FeedSourceModel::categoryUrl($feed);
+                $extra[$url] = ['label' => $feed['category'], 'link' => $url, 'icon' => '📰'];
+            }
+        }
+        if ($extra === []) {
+            return $tree;
+        }
+
+        $extra = array_values($extra);
+        foreach ($news->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->findAll(5) as $article) {
+            $extra[] = ['label' => $article['title'], 'link' => $article['link'], 'icon' => '🆕', 'external' => true];
+        }
+
+        foreach ($tree as &$item) {
+            if (strcasecmp(trim((string) $item['label']), 'News') === 0) {
+                $item['children'] = array_merge($item['children'], $extra);
+                $item['live'] = 'news';
+                return $tree;
+            }
+        }
+        unset($item);
+
+        $tree[] = ['label' => 'News', 'link' => '/news', 'live' => 'news', 'children' => $extra];
+        return $tree;
+    }
+
+    /** A link typed by the admin wins; an empty one or "#" becomes the feed's page */
+    private function linkToFeed(array $item, array $feeds): array
+    {
+        $feed = $feeds[$item['feed_source_id'] ?? 0] ?? null;
+        if ($feed && $feed['is_active'] && in_array($item['link'] ?? '', ['', '#'], true)) {
+            $item['link'] = FeedSourceModel::categoryUrl($feed);
+        }
+        return $item;
     }
 
     /** Top-level items only, for populating the "Parent" dropdown in the admin form */

@@ -20,8 +20,9 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
         <input type="text" name="name" class="form-control" required value="<?= esc($entrepreneur['name'] ?? '') ?>">
       </div>
       <div class="col-md-6">
-        <label class="form-label">Slug (URL) — leave blank to auto-generate</label>
-        <input type="text" name="slug" class="form-control" value="<?= esc($entrepreneur['slug'] ?? '') ?>" placeholder="e.g. jane-doe">
+        <label class="form-label">Profile link — leave blank to auto-generate</label>
+        <input type="text" name="slug" class="form-control" value="<?= esc($entrepreneur['slug'] ?? '') ?>" placeholder="e.g. sumit">
+        <div class="form-text">Opens at <?= esc(base_url()) ?><b><?= esc($entrepreneur['slug'] ?? 'sumit') ?></b></div>
       </div>
       <div class="col-md-6">
         <label class="form-label">Designation</label>

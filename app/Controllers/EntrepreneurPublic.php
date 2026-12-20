@@ -31,7 +31,13 @@ class EntrepreneurPublic extends BaseController
         return view('front/profile_list', $data);
     }
 
-    /** GET /entrepreneur/{slug} — individual profile page */
+    /** GET /entrepreneur/{slug} — old address, forwards to the short one */
+    public function oldUrl(string $slug)
+    {
+        return redirect()->to('/' . $slug, 301);
+    }
+
+    /** GET /{slug} — individual profile page, e.g. /sumit */
     public function view(string $slug)
     {
         $entrepreneur = (new EntrepreneurModel())->getFullProfile($slug);

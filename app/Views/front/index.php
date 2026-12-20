@@ -325,7 +325,7 @@
   
       <!-- ============ ARTICLE GRID 1 ============ -->
   <div class="section-pad">
-    <div class="grid3">
+    <div class="grid3" data-live="home-feeds">
       <?php foreach ($feeds as $ab): ?>
       <div class="card">
         <div class="img-wrap"><img src="<?= esc($imgOrPlaceholder($ab['image_url'])) ?>" alt=""></div>

@@ -20,8 +20,7 @@ $routes->setAutoRoute(false); // keep this false — we define every route expli
 // ---------- Public front-end ----------
 $routes->get('/', 'Home::index');
 $routes->get('entrepreneurs', 'EntrepreneurPublic::list');
-$routes->get('entrepreneur/(:segment)', 'EntrepreneurPublic::view/$1');
-//$routes->get('/(:num)', 'EntrepreneurPublic::view/$1');
+$routes->get('entrepreneur/([a-zA-Z0-9_-]+)', 'EntrepreneurPublic::oldUrl/$1');
 // ---------- Admin auth ----------
 $routes->get('admin/login', 'Admin\AuthController::login');
 $routes->post('admin/login', 'Admin\AuthController::attemptLogin');
@@ -111,6 +110,12 @@ $routes->group('admin', ['filter' => 'adminauth'], static function ($routes) {
     $routes->post('feeds/(:num)/delete', 'Admin\FeedController::delete/$1');
 });
 
-// ---------- Existing RSS import endpoint (unchanged path, now DB-driven) ----------
-$routes->get('news/import', 'NewsImport::importFeeds');
+// ---------- News ----------
+$routes->get('news/import', 'NewsImport::importFeeds'); // must stay above news/{category}
+$routes->get('news', 'News::index');
+$routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
+
+// ---------- Business profiles: greatsignatures.com/sumit ----------
+// KEEP THIS LAST. It matches any single word, so every other page must be defined above it.
+$routes->get('([a-zA-Z0-9_-]+)', 'EntrepreneurPublic::view/$1');
 

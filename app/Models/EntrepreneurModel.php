@@ -19,6 +19,16 @@ class EntrepreneurModel extends Model
         'slug' => 'required|alpha_dash|max_length[191]',
     ];
 
+    /**
+     * Profiles open at /{slug}, so a slug must never equal a real page or
+     * folder of the site. Add to this list when you add a new top-level page.
+     */
+    private const RESERVED_SLUGS = [
+        'admin', 'news', 'entrepreneur', 'entrepreneurs', 'index', 'home',
+        'app', 'public', 'system', 'tests', 'uploads', 'vendor', 'writable',
+        'assets', 'spark', 'login', 'logout', 'about', 'contact', 'privacy', 'privacy-policy', 'terms', 'media-inquiries',
+    ];
+
     /** Generates a unique slug from the name, avoiding collisions */
     public function makeUniqueSlug(string $name, ?int $ignoreId = null): string
     {
@@ -26,6 +36,10 @@ class EntrepreneurModel extends Model
         $slug = $base;
         $i = 1;
         while (true) {
+            if (in_array($slug, self::RESERVED_SLUGS, true)) {
+                $slug = $base . '-' . ++$i;
+                continue;
+            }
             $builder = $this->where('slug', $slug);
             if ($ignoreId) {
                 $builder->where('id !=', $ignoreId);

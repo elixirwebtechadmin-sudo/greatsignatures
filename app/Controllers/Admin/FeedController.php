@@ -2,6 +2,7 @@
 
 namespace App\Controllers\Admin;
 
+use App\Libraries\FeedImporter;
 use App\Models\FeedSourceModel;
 
 class FeedController extends AdminBaseController
@@ -59,6 +60,8 @@ class FeedController extends AdminBaseController
         } else {
             $model->insert($data);
         }
+
+        FeedImporter::markDue(); // fetch it on the next visit instead of waiting
 
         // Note: this feed's category name is automatically reflected anywhere
         // in the nav menu that links to it (see NavMenuModel::getTree()).

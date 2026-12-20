@@ -64,3 +64,25 @@
   </div>
 
 </footer>
+
+<script>
+  // Once the page is shown, ask the server to check the RSS feeds. If new items
+  // were saved, put them on this page without a reload.
+  window.addEventListener('load', function () {
+    fetch('/news/import', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (result) {
+        if (!result.inserted || !document.querySelector('[data-live]')) return;
+        return fetch(location.href, { cache: 'no-store' })
+          .then(function (r) { return r.text(); })
+          .then(function (html) {
+            var fresh = new DOMParser().parseFromString(html, 'text/html');
+            document.querySelectorAll('[data-live]').forEach(function (el) {
+              var updated = fresh.querySelector('[data-live="' + el.dataset.live + '"]');
+              if (updated) el.innerHTML = updated.innerHTML;
+            });
+          });
+      })
+      .catch(function () {});
+  });
+</script>
