@@ -22,7 +22,12 @@ class ImageUploadFilter implements FilterInterface
         });
 
         if ($error !== null) {
-            return redirect()->back()->withInput()->with('error', $error);
+            // .../store came from .../create, and .../5/update came from .../5/edit
+            $path = $request->getPath();
+            $form = preg_replace(['~/store$~', '~/update$~'], ['/create', '/edit'], $path);
+            $back = $form !== $path && ! str_contains($path, 'settings') ? redirect()->to('/' . ltrim($form, '/')) : redirect()->back();
+
+            return $back->withInput()->with('error', $error);
         }
     }
 

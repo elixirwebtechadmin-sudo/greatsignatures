@@ -126,8 +126,7 @@ class FeedImporter
     /** Decodes &amp; etc. and drops emoji, which the news_feed table (utf8) cannot store */
     private function plainText(string $text): string
     {
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        return trim((string) preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $text));
+        return NewsFeedModel::withoutEmoji(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
     /** Image from <media:content>, <media:thumbnail> or <enclosure> */

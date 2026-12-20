@@ -39,6 +39,14 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('entrepreneurs/(:num)/update', 'Admin\EntrepreneurController::update/$1');
     $routes->post('entrepreneurs/(:num)/delete', 'Admin\EntrepreneurController::delete/$1');
 
+    // News articles written by the team
+    $routes->get('my-news', 'Admin\OwnNewsController::index');
+    $routes->get('my-news/create', 'Admin\OwnNewsController::create');
+    $routes->post('my-news/store', 'Admin\OwnNewsController::store');
+    $routes->get('my-news/(:num)/edit', 'Admin\OwnNewsController::edit/$1');
+    $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
+    $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
+
     // Home page articles
     $routes->get('home-articles', 'Admin\HomeArticleController::index');
     $routes->get('home-articles/create', 'Admin\HomeArticleController::create');

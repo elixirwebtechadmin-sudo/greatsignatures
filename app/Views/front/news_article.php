@@ -6,7 +6,7 @@
 <title><?= esc($article['title']) ?> - Great Signatures</title>
 <meta name="description" content="<?= esc(mb_substr((string) $article['description'], 0, 160), 'attr') ?>">
 <meta property="og:title" content="<?= esc($article['title'], 'attr') ?>">
-<?php if (!empty($article['image_url'])): ?><meta property="og:image" content="<?= esc($article['image_url'], 'attr') ?>"><?php endif; ?>
+<?php if (!empty($article['image_url'])): ?><meta property="og:image" content="<?= esc(page_url($article['image_url']), 'attr') ?>"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,9 @@
   .article .meta { font-size:14px; margin-bottom:22px; }
   .article-img { width:100%; max-height:460px; object-fit:cover; border-radius:12px; margin-bottom:24px; }
   .article-text { font-size:18px; line-height:1.75; color:#33384d; margin-bottom:26px; }
+  .article-body { font-size:17px; line-height:1.8; color:#33384d; }
+  .article-body p { margin-bottom:20px; }
+  .article-body h2 { font-size:24px; line-height:1.35; color:var(--navy); margin:32px 0 12px; }
   .article-source { background:var(--bg-soft); border-radius:12px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:14.5px; line-height:1.5; }
   .article-source a { background:var(--navy); color:#fff; padding:12px 20px; border-radius:24px; font-weight:700; font-size:14px; }
   .more-title { font-size:24px; color:var(--navy); border-left:5px solid var(--red); padding-left:14px; margin-bottom:26px; }
@@ -85,12 +88,16 @@
   <article class="article">
     <h1><?= esc($article['title']) ?></h1>
     <div class="meta"><?= esc($article['source']) ?> · <?= esc(date('d M Y', strtotime($article['pub_date']))) ?></div>
-    <?php if (!empty($article['image_url'])): ?><img class="article-img" src="<?= esc($article['image_url']) ?>" alt=""><?php endif; ?>
-    <?php if (!empty($article['description'])): ?><p class="article-text"><?= nl2br(esc($article['description'])) ?></p><?php endif; ?>
+    <?php if (!empty($article['image_url'])): ?><img class="article-img" src="<?= esc(page_url($article['image_url'])) ?>" alt=""><?php endif; ?>
+    <?php if (!empty($article['description'])): ?><p class="article-text"<?= !empty($article['content']) ? ' style="font-weight:600"' : '' ?>><?= nl2br(esc($article['description'])) ?></p><?php endif; ?>
+    <?php if (!empty($article['content'])): ?>
+    <div class="article-body"><?= \App\Models\NewsFeedModel::contentHtml($article['content']) ?></div>
+    <?php else: ?>
     <div class="article-source">
       <span><?= !empty($article['description']) ? 'This is a summary. ' : '' ?>The full story was published by <b><?= esc($article['source']) ?></b>.</span>
       <a href="<?= esc($article['link']) ?>" target="_blank" rel="noopener">Full story at <?= esc($article['source']) ?> ↗</a>
     </div>
+    <?php endif; ?>
   </article>
 
   <?php if ($related): ?>
