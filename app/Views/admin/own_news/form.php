@@ -44,7 +44,7 @@ $chosen = old('category', $article['category'] ?? '', false);
       <div class="col-12">
         <label class="form-label" for="content">Full article *</label>
         <textarea id="content" name="content" class="form-control" rows="16" required><?= $value('content') ?></textarea>
-        <div class="form-text">Leave an empty line between paragraphs. Start a line with ## to make it a heading.</div>
+        <div class="form-text">Leave an empty line between paragraphs. Start a line with ## for a heading, or with a dash and a space for a bullet point.</div>
       </div>
     </div>
   </div>

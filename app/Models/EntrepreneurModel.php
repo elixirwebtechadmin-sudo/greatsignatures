@@ -23,10 +23,16 @@ class EntrepreneurModel extends Model
      * Profiles open at /{slug}, so a slug must never equal a real page or
      * folder of the site. Add to this list when you add a new top-level page.
      */
-    private const RESERVED_SLUGS = [
+    public const SYSTEM_SLUGS = [
         'admin', 'news', 'entrepreneur', 'entrepreneurs', 'index', 'home',
         'app', 'public', 'system', 'tests', 'uploads', 'vendor', 'writable',
-        'assets', 'spark', 'login', 'logout', 'about', 'contact', 'privacy', 'privacy-policy', 'terms', 'media-inquiries',
+        'assets', 'spark', 'login', 'logout',
+    ];
+
+    /** Kept free for pages made in Admin > Pages */
+    private const PAGE_SLUGS = [
+        'about', 'about-us', 'contact', 'contact-us', 'privacy', 'privacy-policy', 'terms', 'media-inquiries',
+        'advertise', 'advertise-with-us', 'career', 'careers',
     ];
 
     /** Generates a unique slug from the name, avoiding collisions */
@@ -36,7 +42,7 @@ class EntrepreneurModel extends Model
         $slug = $base;
         $i = 1;
         while (true) {
-            if (in_array($slug, self::RESERVED_SLUGS, true)) {
+            if (in_array($slug, [...self::SYSTEM_SLUGS, ...self::PAGE_SLUGS], true) || (new PageModel())->slugTaken($slug)) {
                 $slug = $base . '-' . ++$i;
                 continue;
             }

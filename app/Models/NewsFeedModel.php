@@ -28,20 +28,6 @@ class NewsFeedModel extends Model
         return trim((string) preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $text));
     }
 
-    /** Article text as safe HTML: an empty line starts a paragraph, "## " a heading */
-    public static function contentHtml(string $text): string
-    {
-        $html = '';
-        $text = preg_replace('/^(##\s+.+)$/m', "\n$1\n", str_replace("\r\n", "\n", $text));
-        foreach (preg_split('/\n\s*\n/', trim($text), -1, PREG_SPLIT_NO_EMPTY) as $block) {
-            $block = trim($block);
-            $html .= preg_match('/^##\s+(.+)$/', $block, $m)
-                ? '<h2>' . esc($m[1]) . "</h2>\n"
-                : '<p>' . nl2br(esc($block)) . "</p>\n";
-        }
-        return $html;
-    }
-
     public function guidExists(string $guid): bool
     {
         return $this->where('guid', $guid)->countAllResults() > 0;

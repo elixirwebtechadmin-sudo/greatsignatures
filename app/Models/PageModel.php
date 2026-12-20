@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+/** Simple text pages (privacy policy, about us...) that open at /{slug} */
+class PageModel extends Model
+{
+    protected $table         = 'pages';
+    protected $primaryKey    = 'id';
+    protected $useTimestamps = true;
+    protected $allowedFields = ['slug', 'title', 'content', 'is_active'];
+
+    /** Also shown in the admin panel, for sites where the migration cannot be run */
+    public const CREATE_SQL = 'CREATE TABLE IF NOT EXISTS `pages` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `slug` varchar(191) NOT NULL UNIQUE,
+  `title` varchar(191) NOT NULL,
+  `content` mediumtext NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+    private static function defaults(): array
+    {
+        return require APPPATH . 'Database/default_pages.php';
+    }
+
+    /** False until the pages table has been created */
+    public function ready(): bool
+    {
+        return $this->db->tableExists($this->table);
+    }
+
+    /** Fills an empty table with the starting pages */
+    public function addDefaults(): void
+    {
+        if ($this->countAllResults() === 0) {
+            foreach (self::defaults() as $page) {
+                $this->insert($page + ['is_active' => 1]);
+            }
+        }
+    }
+
+    /** The page to show to visitors, or null. Before the table exists, the starting text is used. */
+    public function findPublic(string $slug): ?array
+    {
+        if ($this->ready()) {
+            return $this->where('slug', $slug)->where('is_active', 1)->first();
+        }
+        foreach (self::defaults() as $page) {
+            if ($page['slug'] === strtolower($slug)) {
+                return $page;
+            }
+        }
+        return null;
+    }
+
+    /** Is this address used by any page, including hidden ones? */
+    public function slugTaken(string $slug, ?int $ignoreId = null): bool
+    {
+        if (! $this->ready()) {
+            return in_array($slug, array_column(self::defaults(), 'slug'), true);
+        }
+        $query = $this->where('slug', $slug);
+        if ($ignoreId) {
+            $query->where('id !=', $ignoreId);
+        }
+        return $query->countAllResults() > 0;
+    }
+}

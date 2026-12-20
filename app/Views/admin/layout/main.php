@@ -41,6 +41,7 @@
       <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Entrepreneurs</a>
       <a href="<?= base_url('admin/my-news') ?>" class="<?= ($activeMenu ?? '') === 'own_news' ? 'active' : '' ?>">✍️ My News</a>
       <a href="<?= base_url('admin/home-articles') ?>" class="<?= ($activeMenu ?? '') === 'home_articles' ? 'active' : '' ?>">📰 Home Articles</a>
+      <a href="<?= base_url('admin/pages') ?>" class="<?= ($activeMenu ?? '') === 'pages' ? 'active' : '' ?>">📄 Pages</a>
       <a href="<?= base_url('admin/banners') ?>" class="<?= ($activeMenu ?? '') === 'banners' ? 'active' : '' ?>">🖼️ Banners</a>
       <a href="<?= base_url('admin/hero-banners') ?>" class="<?= ($activeMenu ?? '') === 'hero_banners' ? 'active' : '' ?>">🎬 Hero Banners</a>
       <a href="<?= base_url('admin/settings/promo') ?>" class="<?= ($activeMenu ?? '') === 'settings' ? 'active' : '' ?>">⚙️ Homepage Settings</a>

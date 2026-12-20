@@ -47,6 +47,14 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
     $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
 
+    // Text pages (privacy policy, terms, about us...)
+    $routes->get('pages', 'Admin\PageController::index');
+    $routes->get('pages/create', 'Admin\PageController::create');
+    $routes->post('pages/store', 'Admin\PageController::store');
+    $routes->get('pages/(:num)/edit', 'Admin\PageController::edit/$1');
+    $routes->post('pages/(:num)/update', 'Admin\PageController::update/$1');
+    $routes->post('pages/(:num)/delete', 'Admin\PageController::delete/$1');
+
     // Home page articles
     $routes->get('home-articles', 'Admin\HomeArticleController::index');
     $routes->get('home-articles/create', 'Admin\HomeArticleController::create');
@@ -125,7 +133,7 @@ $routes->get('news/read/(:num)', 'News::read/$1');
 $routes->get('news/read/(:num)/([a-z0-9-]+)', 'News::read/$1');
 $routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
 
-// ---------- Business profiles: greatsignatures.com/sumit ----------
+// ---------- Business profiles and text pages: greatsignatures.com/sumit, /privacy-policy ----------
 // KEEP THIS LAST. It matches any single word, so every other page must be defined above it.
 $routes->get('([a-zA-Z0-9_-]+)', 'EntrepreneurPublic::view/$1');
 

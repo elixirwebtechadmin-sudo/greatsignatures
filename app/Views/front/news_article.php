@@ -70,6 +70,8 @@
   .article-text { font-size:18px; line-height:1.75; color:#33384d; margin-bottom:26px; }
   .article-body { font-size:17px; line-height:1.8; color:#33384d; }
   .article-body p { margin-bottom:20px; }
+  .article-body ul { margin:0 0 20px 22px; }
+  .article-body a { color:var(--red-dark); text-decoration:underline; }
   .article-body h2 { font-size:24px; line-height:1.35; color:var(--navy); margin:32px 0 12px; }
   .article-source { background:var(--bg-soft); border-radius:12px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:14.5px; line-height:1.5; }
   .article-source a { background:var(--navy); color:#fff; padding:12px 20px; border-radius:24px; font-weight:700; font-size:14px; }
@@ -91,7 +93,7 @@
     <?php if (!empty($article['image_url'])): ?><img class="article-img" src="<?= esc(page_url($article['image_url'])) ?>" alt=""><?php endif; ?>
     <?php if (!empty($article['description'])): ?><p class="article-text"<?= !empty($article['content']) ? ' style="font-weight:600"' : '' ?>><?= nl2br(esc($article['description'])) ?></p><?php endif; ?>
     <?php if (!empty($article['content'])): ?>
-    <div class="article-body"><?= \App\Models\NewsFeedModel::contentHtml($article['content']) ?></div>
+    <div class="article-body"><?= \App\Libraries\TextFormat::toHtml($article['content']) ?></div>
     <?php else: ?>
     <div class="article-source">
       <span><?= !empty($article['description']) ? 'This is a summary. ' : '' ?>The full story was published by <b><?= esc($article['source']) ?></b>.</span>

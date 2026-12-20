@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\NavMenuModel;
 use App\Models\EntrepreneurModel;
+use App\Models\PageModel;
 use App\Models\FooterMenuModel;
 use App\Models\FooterBrandModel;
 use App\Models\FooterSocialModel;
@@ -37,9 +38,14 @@ class EntrepreneurPublic extends BaseController
         return redirect()->to('/' . $slug, 301);
     }
 
-    /** GET /{slug} — individual profile page, e.g. /sumit */
+    /** GET /{slug} — a text page such as /privacy-policy, or a profile such as /sumit */
     public function view(string $slug)
     {
+        $page = (new PageModel())->findPublic($slug);
+        if ($page) {
+            return view('front/page', ['nav' => (new NavMenuModel())->getTree(), 'page' => $page] + $this->footerData());
+        }
+
         $entrepreneur = (new EntrepreneurModel())->getFullProfile($slug);
         if (!$entrepreneur) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
