@@ -17,11 +17,24 @@
   .repeat-remove { position:absolute; top:8px; right:8px; }
   table.table thead { background:#f4f6fb; }
   .thumb { width:44px; height:44px; object-fit:cover; border-radius:6px; }
+  .sidebar { width:230px; flex-shrink:0; }
+  .admin-main { flex:1; min-width:0; }
+  .admin-main img { max-width:100%; }
+  .admin-menu-btn { display:none; }
+  @media (max-width:991px) {
+    .sidebar { position:fixed; inset:0 auto 0 0; z-index:1040; min-height:0; overflow-y:auto; visibility:hidden; transform:translateX(-100%); transition:transform .2s, visibility .2s; }
+    .admin-menu-open .sidebar { visibility:visible; transform:none; box-shadow:0 0 0 100vmax rgba(5,10,35,.5); }
+    .admin-menu-btn { display:inline-block; }
+    .topbar { padding:10px 16px; }
+    .card-box { padding:16px; overflow-x:auto; }
+    .card-box > table { min-width:620px; }
+    .nav-tabs, .nav-pills { flex-wrap:wrap; }
+  }
 </style>
 </head>
 <body>
 <div class="d-flex">
-  <div class="sidebar" style="width:230px; flex-shrink:0;">
+  <div class="sidebar" id="adminSidebar">
     <div class="brand">BT UK · Admin</div>
     <nav class="px-2">
       <a href="<?= base_url('admin') ?>" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
@@ -39,8 +52,9 @@
     </nav>
   </div>
 
-  <div class="flex-grow-1">
+  <div class="admin-main">
     <div class="topbar">
+      <button class="btn btn-outline-secondary btn-sm admin-menu-btn" id="adminMenuBtn" type="button" aria-controls="adminSidebar" aria-expanded="false">☰ Menu</button>
       <h5 class="m-0"><?= $title ?? '' ?></h5>
       <div class="text-muted small"><?= esc(session()->get('admin_name') ?? '') ?></div>
     </div>
@@ -67,6 +81,18 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function () {
+    var button = document.getElementById('adminMenuBtn');
+    function setOpen(open) {
+      document.body.classList.toggle('admin-menu-open', open);
+      button.setAttribute('aria-expanded', open);
+    }
+    button.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!document.body.classList.contains('admin-menu-open')); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('#adminSidebar')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  })();
+</script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

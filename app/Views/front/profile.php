@@ -24,39 +24,6 @@
   h1,h2,h3 { font-family:'Playfair Display', serif; }
   .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
 
-  /* ===== Navbar (same as home) ===== */
-  .navbar { display:flex; align-items:center; justify-content:space-between; padding:14px 32px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.06); position:relative; z-index:50; }
-  .nav-left { display:flex; align-items:center; gap:14px; }
-  .logo-badge { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--navy),var(--navy-light)); display:flex; align-items:center; justify-content:center; color:var(--gold); font-weight:800; font-size:16px; flex-shrink:0; }
-  .logo-text { font-weight:800; font-size:19px; color:var(--navy); letter-spacing:.2px; white-space:nowrap; }
-  .logo-text span { color:var(--red-dark); }
-
-  .nav-menu { display:flex; align-items:center; gap:30px; margin-left:26px; }
-  .nav-item { position:relative; }
-  .nav-item > a { display:flex; align-items:center; gap:5px; font-size:14.5px; font-weight:600; color:#2b2f45; padding:8px 0; }
-  .nav-item > a::after { content:'▾'; font-size:10px; color:#888; transition:transform .2s; }
-  .nav-item:hover > a { color:var(--red-dark); }
-  .nav-item:hover > a::after { transform:rotate(180deg); color:var(--red-dark); }
-
-  .dropdown-panel { position:absolute; top:100%; left:0; margin-top:14px; background:#fff; border-radius:14px; box-shadow:0 16px 40px rgba(20,25,60,.16); padding:14px; width:290px; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease, visibility .2s; z-index:80; }
-  .nav-item:hover .dropdown-panel { opacity:1; visibility:visible; transform:translateY(0); }
-  .dropdown-panel::before { content:''; position:absolute; top:-7px; left:28px; width:14px; height:14px; background:#fff; transform:rotate(45deg); }
-  .dd-item { display:flex; align-items:center; gap:14px; padding:11px 10px; border-radius:9px; transition:background .15s; }
-  .dd-item:hover { background:var(--bg-soft); }
-  .dd-icon { width:36px; height:36px; border-radius:50%; background:#fdeaec; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
-  .dd-label { font-size:13.5px; font-weight:600; color:#2b2f45; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .dd-badge { background:#fdeaec; color:var(--red-dark); font-size:9.5px; font-weight:800; padding:3px 8px; border-radius:10px; border:1px solid #f3c3c6; letter-spacing:.3px; }
-
-  .nav-right { display:flex; align-items:center; gap:18px; }
-  .btn-solid { background:var(--red-dark); color:#fff; border:none; padding:11px 22px; border-radius:24px; font-weight:700; font-size:14px; transition:background .2s; cursor:pointer; font-family:inherit; }
-  .btn-solid:hover { background:var(--red); }
-  .btn-outline { background:#fff; color:var(--red-dark); border:1.5px solid var(--red-dark); padding:10px 20px; border-radius:24px; font-weight:700; font-size:14px; transition:.2s; cursor:pointer; font-family:inherit; }
-  .btn-outline:hover { background:#fdeaec; }
-  .icon-btn { width:22px; height:22px; display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:17px; background:none; border:none; cursor:pointer; }
-  .nav-icons { display:flex; align-items:center; gap:16px; }
-  .hamburger-icon { display:flex; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; }
-  .hamburger-icon span { width:22px; height:2.5px; background:var(--navy); border-radius:2px; }
-
   /* ===== Promo strip ===== */
   .promo-strip { display:flex; align-items:center; gap:14px; background:#fdeaec; padding:13px 32px; }
   .promo-icon { font-size:16px; flex-shrink:0; }
@@ -66,19 +33,7 @@
 
   .breadcrumb { font-size:13px; color:#777; padding:12px 24px; background:#fff; border-bottom:1px solid #eee; }
   .breadcrumb a { color:var(--red-dark); font-weight:700; }
-
-  @media (max-width: 1100px) {
-    .nav-menu { display:none; }
-    .nav-menu.mobile-open { display:flex; flex-direction:column; align-items:flex-start; position:absolute; top:64px; left:0; right:0; background:#fff; padding:16px 24px; box-shadow:0 8px 20px rgba(0,0,0,.1); gap:6px; margin-left:0; z-index:90; max-height:75vh; overflow-y:auto; }
-    .nav-menu.mobile-open .nav-item { width:100%; }
-    .nav-menu.mobile-open .dropdown-panel { position:static; opacity:1; visibility:visible; transform:none; box-shadow:none; width:100%; margin-top:4px; display:none; }
-    .nav-menu.mobile-open .dropdown-panel::before { display:none; }
-    .nav-menu.mobile-open .nav-item.open .dropdown-panel { display:block; }
-  }
   @media (max-width: 700px) {
-    .navbar { padding:12px 16px; }
-    .logo-text { font-size:15px; }
-    .nav-right .btn-outline { display:none; }
     .promo-strip { padding:10px 16px; flex-wrap:wrap; }
     .promo-text { font-size:12.5px; }
   }
@@ -138,34 +93,7 @@
   .moment-card .caption { padding:14px 16px; font-size:13.5px; color:#4a4f63; }
 
   .bg-alt { background:var(--bg-soft); border-radius:16px; }
-
-  /* ===== Footer (same as home) ===== */
-  footer { background:linear-gradient(160deg, var(--navy) 0%, #060c30 100%); color:#c7ceec; padding:50px 24px 24px; margin-top:20px; }
-  /* ===== Footer — matches navbar/dropdown design ===== */
-  footer { background:#fff; border-top:1px solid #f0f0f3; margin-top:30px; }
-  .footer-brand-row { display:flex; align-items:center; justify-content:space-between; padding:28px 32px; max-width:1240px; margin:0 auto; flex-wrap:wrap; gap:20px; }
-  .footer-brand-left { display:flex; align-items:center; gap:14px; }
-  .footer-tagline { font-size:12.5px; color:#999; margin-top:2px; }
-  .footer-social-row { display:flex; align-items:center; gap:10px; }
-  .footer-social-row .icon-btn { width:38px; height:38px; border-radius:50%; background:var(--bg-soft); font-size:15px; color:var(--navy); display:flex; align-items:center; justify-content:center; transition:.2s; }
-  .footer-social-row .icon-btn:hover { background:var(--promo-bg); color:var(--red-dark); transform:translateY(-2px); }
-  .footer-divider-strip { background:var(--promo-bg); padding:13px 32px; text-align:center; font-size:13px; color:#5a2027; font-weight:600; }
-  .footer-links-wrap { max-width:1240px; margin:0 auto; padding:38px 32px 10px; }
-  .footer-groups { display:grid; grid-template-columns:repeat(5, 1fr); gap:24px; }
-  .footer-group-card { background:var(--bg-soft); border-radius:14px; padding:18px; }
-  .footer-group-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--navy); margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #e6e7ef; }
-  .footer-dd-item { display:flex; align-items:center; gap:12px; padding:8px 6px; border-radius:9px; font-size:13px; font-weight:600; color:#2b2f45; transition:background .15s; }
-  .footer-dd-item:hover { background:#fff; color:var(--red-dark); }
-  .footer-dd-icon { width:28px; height:28px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
-  .footer-bottom-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; max-width:1240px; margin:20px auto 0; padding:20px 32px; border-top:1px solid #f0f0f3; }
-  .footer-copyright { font-size:12.5px; color:#888; }
-  .footer-copyright b { color:var(--navy); }
-  .footer-legal-links { display:flex; gap:18px; font-size:12.5px; color:#888; }
-  .footer-legal-links a:hover { color:var(--red-dark); }
-  @media (max-width:1100px) { .footer-groups { grid-template-columns:repeat(3,1fr); } }
-  @media (max-width:700px) { .footer-groups { grid-template-columns:1fr 1fr; } .footer-brand-row { justify-content:center; text-align:center; } .footer-bottom-bar { flex-direction:column; text-align:center; } }
-  @media (max-width:460px) { .footer-groups { grid-template-columns:1fr; } }
-
+      
   /* ================= RESPONSIVE ================= */
   @media (max-width: 960px) {
     .two-col, .badge-grid, .people-grid, .moments-grid { grid-template-columns:repeat(2,1fr); }
@@ -175,10 +103,6 @@
   }
 
   @media (max-width: 700px) {
-    .menu-toggle { display:flex; }
-    .cat-nav { display:none; flex-direction:column; text-align:center; gap:14px; padding:18px; }
-    .cat-nav.open { display:flex; }
-    .region-nav a { min-width:33.3%; font-size:11.5px; padding:9px 2px; }
     .profile-hero-inner { flex-direction:column; text-align:center; }
     .contact-chips { justify-content:center; }
     .motto { margin-left:auto; margin-right:auto; border-left:none; border-top:3px solid var(--red); padding-left:0; padding-top:12px; }
@@ -186,9 +110,6 @@
     .field-row { flex-direction:column; gap:2px; }
     .field-label { width:auto; }
     .section-pad, .section { padding:30px 0; }
-    .logo-text { font-size:16px; padding:7px 14px; }
-    .footer-groups { grid-template-columns:1fr 1fr; }
-    .top-strip { flex-direction:column; align-items:flex-start; gap:3px; font-size:11px; }
   }
 
   @media (max-width: 480px) {
@@ -198,6 +119,7 @@
     .profile-hero h1 { font-size:26px; }
   }
 </style>
+<?= view('front/_site_css') ?>
 </head>
 <body>
 
@@ -208,21 +130,7 @@
   };
 ?>
 
-  <!-- ============ NAVBAR ============ -->
-  <div class="navbar">
-    <div class="nav-left">
-      <a href="<?= base_url() ?>" style="display:flex; align-items:center; gap:14px;">
-         <div class="logo-badge">GS</div>
-      <div class="logo-text">Great  <span>Signatures</span> </div>
-      </a>
-      <?= view('front/_nav', ['nav' => $nav]) ?>
-    </div>
-    <div class="nav-right">
-      <div class="nav-icons">
-        <button class="hamburger-icon" id="menuToggle"><span></span><span></span><span></span></button>
-      </div>
-    </div>
-  </div>
+  <?= view('front/_header', ['nav' => $nav]) ?>
 
   <div class="breadcrumb">
     <a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('entrepreneurs') ?>">Entrepreneurs</a> &nbsp;/&nbsp; <?= esc($entrepreneur['name']) ?>
@@ -250,7 +158,7 @@
   <!-- About / Basic Details -->
   <div class="wrap section">
     <h2 class="section-title">Profile Overview</h2>
-    <div class="two-colx">
+    <div class="profile-cols">
       <div class="card-box">
         <div class="field-row"><div class="field-label">Name</div><div class="field-value"><?= esc($entrepreneur['name']) ?></div></div>
         <?php if (!empty($entrepreneur['education'])): ?><div class="field-row"><div class="field-label">Education</div><div class="field-value"><?= esc($entrepreneur['education']) ?></div></div><?php endif; ?>
@@ -358,22 +266,6 @@
       'footerSocial' => $footerSocial ?? [],
       'footerLegal'  => $footerLegal ?? [],
   ]) ?>
-
-  <script>
-    document.getElementById('menuToggle').addEventListener('click', function(){
-      document.getElementById('navMenu').classList.toggle('mobile-open');
-    });
-    document.querySelectorAll('.nav-item > a').forEach(function(link){
-      link.addEventListener('click', function(e){
-        if (window.innerWidth <= 1100) {
-          e.preventDefault();
-          const item = link.parentElement;
-          document.querySelectorAll('.nav-item').forEach(function(i){ if(i !== item) i.classList.remove('open'); });
-          item.classList.toggle('open');
-        }
-      });
-    });
-  </script>
 
 </body>
 </html>

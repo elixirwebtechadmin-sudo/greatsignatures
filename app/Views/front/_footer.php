@@ -1,69 +1,96 @@
 <?php // Shared footer partial. Expects $footer (tree from FooterMenuModel::getTree()),
      // $footerBrand (singleton from FooterBrandModel::getSingleton()),
-     // $footerSocial (from FooterSocialModel::getActive()), $footerLegal (from FooterLegalModel::getActive()) ?>
-<footer>
-
-  <div class="footer-brand-row">
-    <div class="footer-brand-left">
-      <div class="logo-badge"><?= esc(mb_substr($footerBrand['name'] ?? 'B', 0, 1)) ?></div>
-      <div>
-        <div class="logo-text"><?= esc($footerBrand['name'] ?? '') ?> <span><?= esc($footerBrand['highlight'] ?? '') ?></span></div>
-        <?php if (!empty($footerBrand['tagline'])): ?>
-          <div class="footer-tagline"><?= esc($footerBrand['tagline']) ?></div>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <?php if (!empty($footerSocial)): ?>
-    <div class="footer-social-row">
-      <?php foreach ($footerSocial as $social): ?>
-        <a class="icon-btn" href="<?= esc(page_url($social['link']), 'attr') ?>" title="<?= esc($social['label'] ?? '') ?>" target="_blank" rel="noopener">
-          <?= esc($social['short'] ?? '•') ?>
-        </a>
-      <?php endforeach; ?>
-    </div>
-    <?php endif; ?>
-  </div>
+     // $footerSocial (from FooterSocialModel::getActive()), $footerLegal (from FooterLegalModel::getActive())
+     //
+     // A link still set to "#" in the admin panel has no page yet, so it is shown without being clickable.
+$href  = static fn ($link) => page_url($link) === '#' ? '' : ' href="' . esc(page_url($link), 'attr') . '"';
+$email = $footerBrand['email'] ?? '';
+?>
+<footer class="site-footer" id="siteFooter">
 
   <?php if (!empty($footerBrand['newsletter_text'])): ?>
-  <div class="footer-divider-strip">
-    <?= esc($footerBrand['newsletter_text']) ?>
+  <div class="footer-news">
+    <div class="footer-news-in">
+      <span><?= esc($footerBrand['newsletter_text']) ?></span>
+      <?php if ($email): ?><a href="mailto:<?= esc($email, 'attr') ?>?subject=Newsletter%20subscription">Subscribe by email</a><?php endif; ?>
+    </div>
   </div>
   <?php endif; ?>
 
-  <?php if (!empty($footer)): ?>
-  <div class="footer-links-wrap">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="logo-link" href="<?= base_url() ?>">
+        <span class="logo-badge" aria-hidden="true">GS</span>
+        <span class="logo-text"><?= esc($footerBrand['name'] ?? '') ?> <span><?= esc($footerBrand['highlight'] ?? '') ?></span></span>
+      </a>
+      <?php if (!empty($footerBrand['tagline'])): ?><p class="footer-tagline"><?= esc($footerBrand['tagline']) ?></p><?php endif; ?>
+      <?php if ($email): ?><a class="footer-mail" href="mailto:<?= esc($email, 'attr') ?>"><?= esc($email) ?></a><?php endif; ?>
+      <?php if (!empty($footerSocial)): ?>
+      <div class="footer-social">
+        <?php foreach ($footerSocial as $social): ?>
+          <a<?= $href($social['link']) ?> target="_blank" rel="noopener"><?= esc($social['label'] ?: $social['short']) ?></a>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
+    </div>
+
+    <?php if (!empty($footer)): ?>
     <div class="footer-groups">
-      <?php foreach ($footer as $group): ?>
-        <div class="footer-group-card">
-          <div class="footer-group-title"><?= esc($group['title'] ?? '') ?></div>
-          <?php foreach ($group['items'] ?? [] as $item): ?>
-            <a class="footer-dd-item" href="<?= esc(page_url($item['link']), 'attr') ?>">
-              <span class="footer-dd-icon"><?= esc($item['icon'] ?: '•') ?></span>
-              <?= esc($item['label']) ?>
-            </a>
-          <?php endforeach; ?>
+      <?php foreach ($footer as $i => $group): ?>
+        <div class="footer-group">
+          <button class="footer-toggle" type="button" aria-controls="footerGroup<?= $i ?>"><?= esc($group['title'] ?? '') ?></button>
+          <ul id="footerGroup<?= $i ?>">
+            <?php foreach ($group['items'] ?? [] as $item): ?>
+              <li><a<?= $href($item['link']) ?>><?= esc($item['label']) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
         </div>
       <?php endforeach; ?>
     </div>
-  </div>
-  <?php endif; ?>
-
-  <div class="footer-bottom-bar">
-    <div class="footer-copyright">
-      © <?= date('Y') ?> <b><?= esc(trim(($footerBrand['name'] ?? '') . ' ' . ($footerBrand['highlight'] ?? ''))) ?></b>
-      <?php if (!empty($footerBrand['email'])): ?> · <?= esc($footerBrand['email']) ?><?php endif; ?>
-    </div>
-    <?php if (!empty($footerLegal)): ?>
-    <div class="footer-legal-links">
-      <?php foreach ($footerLegal as $legal): ?>
-        <a href="<?= esc(page_url($legal['link']), 'attr') ?>"><?= esc($legal['label']) ?></a>
-      <?php endforeach; ?>
-    </div>
     <?php endif; ?>
   </div>
 
+  <div class="footer-bottom">
+    <div class="footer-bottom-in">
+      <span>© <?= date('Y') ?> <?= esc(trim(($footerBrand['name'] ?? '') . ' ' . ($footerBrand['highlight'] ?? ''))) ?></span>
+      <nav aria-label="Legal">
+        <?php foreach ($footerLegal ?? [] as $legal): ?>
+          <a<?= $href($legal['link']) ?>><?= esc($legal['label']) ?></a>
+        <?php endforeach; ?>
+        <a href="#" id="backToTop">Back to top ↑</a>
+      </nav>
+    </div>
+  </div>
+
 </footer>
+
+<script>
+  // Phones: footer sections open and close on tap. Larger screens show them all.
+  (function () {
+    var footer = document.getElementById('siteFooter');
+    var phone  = window.matchMedia('(max-width:700px)');
+    var toggles = footer.querySelectorAll('.footer-toggle');
+    footer.classList.add('js-footer');
+
+    function sync() {
+      toggles.forEach(function (t) {
+        t.disabled = !phone.matches;
+        if (phone.matches) t.setAttribute('aria-expanded', t.parentElement.classList.contains('open'));
+        else t.removeAttribute('aria-expanded');
+      });
+    }
+    toggles.forEach(function (t) {
+      t.addEventListener('click', function () { t.parentElement.classList.toggle('open'); sync(); });
+    });
+    phone.addEventListener('change', sync);
+    sync();
+
+    document.getElementById('backToTop').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
 
 <script>
   // Once the page is shown, ask the server to check the RSS feeds. If new items
