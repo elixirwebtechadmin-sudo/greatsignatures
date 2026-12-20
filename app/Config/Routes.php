@@ -19,7 +19,8 @@ $routes->setAutoRoute(false); // keep this false — we define every route expli
 
 // ---------- Public front-end ----------
 $routes->get('/', 'Home::index');
-$routes->get('entrepreneurs', 'EntrepreneurPublic::list');
+$routes->get('business-profiles', 'EntrepreneurPublic::list');
+$routes->get('entrepreneurs', 'EntrepreneurPublic::oldList');
 $routes->get('entrepreneur/([a-zA-Z0-9_-]+)', 'EntrepreneurPublic::oldUrl/$1');
 // ---------- Admin auth ----------
 $routes->get('admin/login', 'Admin\AuthController::login');
@@ -31,7 +32,7 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
 
     $routes->get('/', 'Admin\DashboardController::index');
 
-    // Entrepreneurs
+    // Business profiles
     $routes->get('entrepreneurs', 'Admin\EntrepreneurController::index');
     $routes->get('entrepreneurs/create', 'Admin\EntrepreneurController::create');
     $routes->post('entrepreneurs/store', 'Admin\EntrepreneurController::store');

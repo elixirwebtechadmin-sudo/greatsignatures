@@ -1,264 +1,294 @@
+<?php
+$e     = $entrepreneur;
+$image = static fn ($path) => page_url($path);
+
+// Buttons only for details that really work as a link
+$phoneDigits = preg_replace('/[^\d+]/', '', (string) $e['phone']);
+$phoneLink   = preg_match('/^\+?\d{6,15}$/', $phoneDigits) ? 'tel:' . $phoneDigits : null;
+$emailLink   = filter_var($e['email'], FILTER_VALIDATE_EMAIL) ? 'mailto:' . $e['email'] : null;
+$website     = trim((string) $e['company_website']);
+$siteLink    = preg_match('~^(https?://)?([\w-]+\.)+[a-z]{2,}([/?#]\S*)?$~i', $website)
+    ? (stripos($website, 'http') === 0 ? $website : 'https://' . $website) : null;
+
+$personFacts = array_filter([
+    'Education' => $e['education'],
+    'Location'  => $e['address'],
+    'Phone'     => $e['phone'],
+    'Email'     => $e['email'],
+]);
+$companyFacts = array_filter([
+    'Company'      => $e['company_name'],
+    'Industry'     => $e['company_industry'],
+    'Founded'      => $e['company_founded'],
+    'Headquarters' => $e['company_hq'],
+    'Website'      => $website,
+]);
+$factLinks = ['Phone' => $phoneLink, 'Email' => $emailLink, 'Website' => $siteLink];
+
+$initials = implode('', array_map(static fn ($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($e['name'])), 0, 2)));
+$summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'] ?: $e['designation']))), 0, 160);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= esc($entrepreneur['name']) ?> - Great Signatures</title>
+<title><?= esc($e['name']) ?> - Great Signatures</title>
+<meta name="description" content="<?= esc($summary, 'attr') ?>">
+<meta property="og:title" content="<?= esc($e['name'], 'attr') ?>">
+<?php if ($e['photo']): ?><meta property="og:image" content="<?= esc($image($e['photo']), 'attr') ?>"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy:#0b1440;
-    --navy-light:#152363;
-    --red:#e8232a;
-    --red-dark:#c81212;
-    --gold:#f5c400;
-    --gray-text:#5a6072;
-    --bg-soft:#f0f2f8;
-  }
+  :root { --navy:#0b1440; --navy-light:#152363; --red:#e8232a; --red-dark:#c81212; --gold:#f5c400; --gray-text:#555b6e; --bg-soft:#f0f2f8; --line:#dfe3ee; --photo:340px; --gap:64px; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
   body { font-family:'Inter', Arial, sans-serif; color:#22263a; background:#fff; }
   a { text-decoration:none; color:inherit; }
   img { max-width:100%; display:block; }
-  h1,h2,h3 { font-family:'Playfair Display', serif; }
-  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  h1, h2, h3 { font-family:'Playfair Display', Georgia, serif; color:var(--navy); }
 
-  /* ===== Promo strip ===== */
-  .promo-strip { display:flex; align-items:center; gap:14px; background:#fdeaec; padding:13px 32px; }
-  .promo-icon { font-size:16px; flex-shrink:0; }
-  .promo-text { flex:1; font-size:14px; color:#5a2027; font-weight:500; }
-  .promo-btn { background:var(--navy); color:#fff; border:none; padding:9px 18px; border-radius:20px; font-size:12.5px; font-weight:700; letter-spacing:.4px; white-space:nowrap; flex-shrink:0; cursor:pointer; font-family:inherit; }
-  .promo-close { background:none; border:none; font-size:16px; color:#8a5a60; flex-shrink:0; cursor:pointer; }
+  .p-grid { max-width:1180px; margin:0 auto; padding:0 var(--side); display:grid; grid-template-columns:var(--photo) minmax(0,1fr); column-gap:var(--gap); }
 
-  .breadcrumb { font-size:13px; color:#777; padding:12px 24px; background:#fff; border-bottom:1px solid #eee; }
-  .breadcrumb a { color:var(--red-dark); font-weight:700; }
-  @media (max-width: 700px) {
-    .promo-strip { padding:10px 16px; flex-wrap:wrap; }
-    .promo-text { font-size:12.5px; }
-  }
+  /* Opening: portrait and name. The portrait hangs over the edge into the page below. */
+  .p-hero { background:var(--navy); color:#fff; }
+  .p-crumbs { max-width:1180px; margin:0 auto; padding:18px var(--side) 0; font-size:14px; color:#b9c1e4; }
+  .p-crumbs a { display:inline-block; padding:6px 0; text-decoration:underline; text-underline-offset:3px; }
+  .p-crumbs a:hover { color:#fff; }
+  .p-portrait { aspect-ratio:4/5; width:100%; margin:26px 0 -96px; align-self:end; position:relative; z-index:1; border-bottom:6px solid var(--gold); background:var(--navy-light); overflow:hidden; }
+  .p-portrait img { width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+  .p-initials { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font:700 104px/1 'Playfair Display', Georgia, serif; color:var(--gold); }
+  .p-title { align-self:end; padding:34px 0 44px; min-width:0; }
+  .p-title h1 { color:#fff; font-size:clamp(38px, 6.2vw, 76px); line-height:1.05; font-weight:700; overflow-wrap:break-word; }
+  .p-role { font-size:19px; line-height:1.5; color:var(--gold); font-weight:600; margin-top:16px; max-width:34em; }
+  .p-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .p-actions a, .p-actions button { font:700 15px/1 'Inter', Arial, sans-serif; padding:15px 22px; border-radius:4px; border:1px solid #6f7bb0; background:transparent; color:#fff; cursor:pointer; }
+  .p-actions a:hover, .p-actions button:hover { border-color:#fff; background:var(--navy-light); }
+  .p-actions .p-main-action { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .p-actions .p-main-action:hover { background:#ffd633; border-color:#ffd633; }
 
-  /* ===== Profile Hero ===== */
-  .profile-hero { background:linear-gradient(135deg, var(--navy) 0%, #060c30 100%); color:#fff; padding:60px 24px; position:relative; overflow:hidden; }
-  .profile-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(245,196,0,.18), transparent 70%); }
-  .profile-hero-inner { max-width:1240px; margin:0 auto; display:flex; gap:44px; align-items:center; flex-wrap:wrap; position:relative; z-index:1; }
-  .profile-pic-wrap { flex-shrink:0; }
-  .profile-pic { width:200px; height:200px; border-radius:50%; object-fit:cover; border:6px solid var(--gold); box-shadow:0 10px 30px rgba(0,0,0,.35); }
-  .profile-hero h1 { font-size:38px; margin-bottom:8px; font-weight:800; }
-  .designation { color:var(--gold); font-size:18px; font-weight:700; margin-bottom:16px; }
-  .motto { font-style:italic; font-size:16px; color:#cfd6f0; border-left:3px solid var(--red); padding-left:14px; margin-top:14px; max-width:620px; line-height:1.6; }
-  .contact-chips { display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; font-size:13px; }
-  .contact-chips span { background:rgba(255,255,255,0.1); backdrop-filter:blur(4px); padding:7px 16px; border-radius:20px; border:1px solid rgba(255,255,255,.15); }
+  /* Below: facts beside the story */
+  .p-body { grid-template-areas:"facts intro" "facts rest"; grid-template-rows:auto 1fr; padding-bottom:40px; }
+  .p-facts { grid-area:facts; padding-top:134px; }
+  .p-intro { grid-area:intro; padding-top:56px; }
+  .p-rest { grid-area:rest; min-width:0; }
 
-  /* ===== Sections ===== */
-  .section { padding:46px 0; }
-  .section-title { font-size:24px; color:var(--navy); border-left:5px solid var(--red); padding-left:14px; margin-bottom:26px; font-weight:800; }
-  .card-box { background:#fff; border:1px solid #eee; border-radius:12px; padding:26px; box-shadow:0 3px 16px rgba(20,25,60,.05); transition:box-shadow .25s; }
-  .card-box:hover { box-shadow:0 10px 28px rgba(20,25,60,.10); }
+  .p-facts h2 { font-size:21px; padding-bottom:12px; border-bottom:2px solid var(--navy); }
+  .p-facts dl { margin-bottom:38px; }
+  .p-facts dl > div { padding:13px 0; border-bottom:1px solid var(--line); }
+  .p-facts dt { font-size:13.5px; color:var(--gray-text); margin-bottom:3px; }
+  .p-facts dd { font-size:16px; font-weight:600; line-height:1.45; color:var(--navy); overflow-wrap:anywhere; }
+  .p-facts dd a { text-decoration:underline; text-underline-offset:3px; }
+  .p-facts dd a:hover { color:var(--red-dark); }
 
-  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .field-row { display:flex; padding:11px 0; border-bottom:1px solid #f2f2f5; font-size:14px; }
-  .field-row:last-child { border-bottom:none; }
-  .field-label { width:150px; color:#999; font-weight:700; flex-shrink:0; }
-  .field-value { color:#222; font-weight:500; }
+  /* The signed statement */
+  .p-quote blockquote { font:600 clamp(24px, 3.1vw, 36px)/1.4 'Playfair Display', Georgia, serif; color:var(--navy); text-wrap:balance; }
+  .p-signature { display:inline-block; max-width:100%; margin-top:14px; padding:0 34px 0 16px; font:400 clamp(62px, 8vw, 96px)/1.05 'Herr Von Muellerhoff', 'Playfair Display', cursive; color:var(--navy); border-bottom:2px solid var(--red); overflow-wrap:break-word; }
+  .p-bio { font-size:18px; line-height:1.8; color:#33384d; max-width:40em; }
+  .p-quote + .p-bio { margin-top:46px; }
+  .p-bio p + p { margin-top:18px; }
 
-  .desc-text { font-size:14.5px; line-height:1.85; color:#4a4f63; }
-  .card-box h3 { font-size:17px; margin-bottom:12px; color:var(--navy); font-weight:700; }
+  .p-section { margin-top:64px; }
+  .p-section > h2 { font-size:clamp(26px, 3.2vw, 34px); line-height:1.2; margin-bottom:22px; }
 
-  .badge-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .badge-card { background:#fff; border:1px solid #eee; border-radius:12px; padding:24px; text-align:center; transition:transform .25s, box-shadow .25s; box-shadow:0 3px 14px rgba(20,25,60,.04); }
-  .badge-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(20,25,60,.12); }
-  .badge-icon { width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg,var(--gold),#e8a900); color:var(--navy); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-weight:800; font-size:20px; }
-  .badge-card h4 { font-size:14.5px; margin-bottom:6px; color:var(--navy); }
-  .badge-card p { font-size:12.5px; color:#888; }
+  .p-achievements { list-style:none; border-top:2px solid var(--navy); }
+  .p-achievements li { display:grid; grid-template-columns:88px minmax(0,1fr); gap:20px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--line); }
+  .p-mark { font:700 34px/1 'Playfair Display', Georgia, serif; color:var(--red-dark); overflow-wrap:anywhere; }
+  .p-achievements h3 { font-size:21px; line-height:1.3; }
+  .p-achievements p { margin-top:6px; font-size:16px; line-height:1.6; color:var(--gray-text); }
 
-  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .gallery-grid .g-item { overflow:hidden; border-radius:10px; height:160px; }
-  .gallery-grid img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-  .gallery-grid .g-item:hover img { transform:scale(1.1); }
+  .p-awards { list-style:none; background:var(--navy); color:#fff; padding:14px 34px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); column-gap:40px; }
+  .p-awards li { display:flex; gap:18px; align-items:center; padding:22px 0; }
+  .p-award-icon { font-size:36px; line-height:1; flex-shrink:0; }
+  .p-awards h3 { color:#fff; font-size:19px; line-height:1.35; }
+  .p-awards p { font-size:15px; color:#c3cae8; margin-top:4px; line-height:1.45; }
 
-  .people-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-  .people-card { text-align:center; background:#fff; border:1px solid #eee; border-radius:12px; padding:20px 12px; transition:transform .25s; }
-  .people-card:hover { transform:translateY(-4px); }
-  .people-card img { width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 12px; border:3px solid var(--gold); }
-  .people-card h5 { font-size:13.5px; color:var(--navy); }
-  .people-card span { font-size:12px; color:#888; }
+  .p-photo { display:block; width:100%; padding:0; border:0; background:var(--bg-soft); cursor:zoom-in; overflow:hidden; }
+  .p-photo img { width:100%; height:100%; object-fit:cover; }
+  .p-photo:hover img { filter:brightness(1.08); }
+  .p-gallery { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; }
+  .p-gallery .p-photo { grid-column:span 2; aspect-ratio:4/3; }
+  .p-gallery .p-photo:first-child { grid-column:span 6; aspect-ratio:16/9; }
+  .p-gallery.is-even .p-photo:first-child, .p-gallery.is-even .p-photo:nth-child(2) { grid-column:span 3; aspect-ratio:4/3; }
+  .p-gallery.is-threes .p-photo:first-child { grid-column:span 2; aspect-ratio:4/3; }
 
-  .moments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .moment-card { background:#fff; border:1px solid #eee; border-radius:12px; overflow:hidden; transition:transform .25s, box-shadow .25s; box-shadow:0 3px 14px rgba(20,25,60,.04); }
-  .moment-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(20,25,60,.12); }
-  .moment-card .img-wrap { overflow:hidden; height:180px; }
-  .moment-card img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-  .moment-card:hover img { transform:scale(1.08); }
-  .moment-card .caption { padding:14px 16px; font-size:13.5px; color:#4a4f63; }
+  .p-moments { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:30px 24px; }
+  .p-moments figcaption { padding-top:12px; font-size:16px; line-height:1.55; color:#33384d; }
+  .p-moments .p-photo { aspect-ratio:16/9; }
 
-  .bg-alt { background:var(--bg-soft); border-radius:16px; }
-      
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 960px) {
-    .two-col, .badge-grid, .people-grid, .moments-grid { grid-template-columns:repeat(2,1fr); }
-    .gallery-grid { grid-template-columns:repeat(3,1fr); }
-    .profile-hero-inner { gap:30px; }
-    .profile-hero h1 { font-size:32px; }
-  }
+  .p-family { list-style:none; display:flex; flex-wrap:wrap; gap:26px 40px; }
+  .p-family li { display:flex; align-items:center; gap:16px; }
+  .p-family img, .p-family .p-noimg { width:76px; height:76px; border-radius:50%; object-fit:cover; background:var(--bg-soft); flex-shrink:0; }
+  .p-family .p-noimg { display:flex; align-items:center; justify-content:center; font:700 28px/1 'Playfair Display', Georgia, serif; color:var(--navy); }
+  .p-family b { display:block; font-size:17px; color:var(--navy); }
+  .p-family span { font-size:15px; color:var(--gray-text); }
 
-  @media (max-width: 700px) {
-    .profile-hero-inner { flex-direction:column; text-align:center; }
-    .contact-chips { justify-content:center; }
-    .motto { margin-left:auto; margin-right:auto; border-left:none; border-top:3px solid var(--red); padding-left:0; padding-top:12px; }
-    .two-col, .badge-grid, .gallery-grid, .people-grid, .moments-grid { grid-template-columns:repeat(2,1fr); }
-    .field-row { flex-direction:column; gap:2px; }
-    .field-label { width:auto; }
-    .section-pad, .section { padding:30px 0; }
-  }
+  /* Full-screen photo viewer */
+  .p-viewer { margin:auto; border:0; background:transparent; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; color:#fff; }
+  .p-viewer::backdrop { background:rgba(5,9,32,.94); }
+  .p-viewer[open] { display:grid; grid-template-rows:minmax(0,1fr) auto; }
+  .p-viewer img { margin:auto; max-width:min(1200px, 94vw); max-height:100%; padding-top:24px; object-fit:contain; }
+  .p-viewer-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:16px; }
+  .p-viewer-bar p { flex:1 1 100%; text-align:center; font-size:16px; line-height:1.5; }
+  .p-viewer-bar button { font:600 15px/1 'Inter', Arial, sans-serif; padding:14px 20px; border-radius:4px; border:1px solid #6f7bb0; background:var(--navy); color:#fff; cursor:pointer; }
 
-  @media (max-width: 480px) {
-    .gallery-grid, .people-grid, .moments-grid, .badge-grid { grid-template-columns:1fr 1fr; }
-    .moments-grid { grid-template-columns:1fr; }
-    .profile-pic { width:150px; height:150px; }
-    .profile-hero h1 { font-size:26px; }
+  /* Tall screens: the facts stay in view beside a long story */
+  @media (min-width:761px) and (min-height:880px) { .p-facts { align-self:start; position:sticky; top:-100px; } }
+  @media (max-width:1000px) { :root { --photo:250px; --gap:40px; } }
+  @media (max-width:760px) {
+    .p-grid { grid-template-columns:minmax(0,1fr); }
+    .p-hero .p-portrait { margin:18px 0 0; max-width:420px; aspect-ratio:1/1; }
+    .p-title { padding:26px 0 34px; }
+    .p-role { font-size:17px; margin-top:12px; }
+    .p-actions a, .p-actions button { flex:1 1 auto; text-align:center; }
+    .p-body { grid-template-areas:"intro" "facts" "rest"; grid-template-rows:none; }
+    .p-intro { padding-top:38px; }
+    .p-facts { padding-top:48px; }
+    .p-facts dl { margin-bottom:30px; }
+    .p-rest > .p-section:first-child { margin-top:26px; }
+    .p-section { margin-top:50px; }
+    .p-bio { font-size:17px; }
+    .p-achievements li { grid-template-columns:56px minmax(0,1fr); gap:14px; }
+    .p-mark { font-size:27px; }
+    .p-awards { padding:8px 20px; }
+    .p-gallery .p-photo:nth-child(n) { grid-column:span 3; aspect-ratio:1/1; }
+    .p-gallery .p-photo:last-child:nth-child(odd) { grid-column:span 6; aspect-ratio:16/9; }
   }
 </style>
 <?= view('front/_site_css') ?>
 </head>
 <body>
 
-<?php
-  $imgOrPlaceholder = function ($path, $fallback = 'https://placehold.co/220x220?text=Photo') {
-      if (!$path) return $fallback;
-      return strpos($path, 'http') === 0 ? $path : base_url($path);
-  };
-?>
-
   <?= view('front/_header', ['nav' => $nav]) ?>
 
-  <div class="breadcrumb">
-    <a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('entrepreneurs') ?>">Entrepreneurs</a> &nbsp;/&nbsp; <?= esc($entrepreneur['name']) ?>
-  </div>
-
-  <!-- Profile Hero -->
-  <div class="profile-hero">
-    <div class="profile-hero-inner">
-      <div class="profile-pic-wrap">
-        <img class="profile-pic" src="<?= esc($imgOrPlaceholder($entrepreneur['photo'], 'https://placehold.co/220x220/f5c400/0b1440?text=Photo')) ?>" alt="Profile Picture">
-      </div>
-      <div>
-        <h1><?= esc($entrepreneur['name']) ?></h1>
-        <?php if (!empty($entrepreneur['designation'])): ?><div class="designation"><?= esc($entrepreneur['designation']) ?></div><?php endif; ?>
-        <div class="contact-chips">
-          <?php if (!empty($entrepreneur['address'])): ?><span>📍 <?= esc($entrepreneur['address']) ?></span><?php endif; ?>
-          <?php if (!empty($entrepreneur['phone'])): ?><span>📞 <?= esc($entrepreneur['phone']) ?></span><?php endif; ?>
-          <?php if (!empty($entrepreneur['email'])): ?><span>✉ <?= esc($entrepreneur['email']) ?></span><?php endif; ?>
+  <main>
+    <section class="p-hero">
+      <div class="p-crumbs"><a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('business-profiles') ?>">Business Profiles</a></div>
+      <div class="p-grid">
+        <div class="p-portrait">
+          <?php if ($e['photo']): ?>
+            <img src="<?= esc($image($e['photo'])) ?>" alt="Portrait of <?= esc($e['name'], 'attr') ?>">
+          <?php else: ?>
+            <div class="p-initials" aria-hidden="true"><?= esc($initials) ?></div>
+          <?php endif; ?>
         </div>
-        <?php if (!empty($entrepreneur['motto'])): ?><div class="motto">"<?= esc($entrepreneur['motto']) ?>"</div><?php endif; ?>
-      </div>
-    </div>
-  </div>
-
-  <!-- About / Basic Details -->
-  <div class="wrap section">
-    <h2 class="section-title">Profile Overview</h2>
-    <div class="profile-cols">
-      <div class="card-box">
-        <div class="field-row"><div class="field-label">Name</div><div class="field-value"><?= esc($entrepreneur['name']) ?></div></div>
-        <?php if (!empty($entrepreneur['education'])): ?><div class="field-row"><div class="field-label">Education</div><div class="field-value"><?= esc($entrepreneur['education']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['designation'])): ?><div class="field-row"><div class="field-label">Designation</div><div class="field-value"><?= esc($entrepreneur['designation']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['address'])): ?><div class="field-row"><div class="field-label">Address</div><div class="field-value"><?= esc($entrepreneur['address']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['phone'])): ?><div class="field-row"><div class="field-label">Tel</div><div class="field-value"><?= esc($entrepreneur['phone']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['email'])): ?><div class="field-row"><div class="field-label">Email</div><div class="field-value"><?= esc($entrepreneur['email']) ?></div></div><?php endif; ?>
-      </div>
-      <div class="card-box">
-        <h3>Profile Description</h3>
-        <p class="desc-text"><?= nl2br(esc($entrepreneur['description'] ?? '')) ?></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Company Details -->
-  <?php if (!empty($entrepreneur['company_name']) || !empty($entrepreneur['company_industry'])): ?>
-  <div class="wrap section">
-    <div class="bg-alt" style="padding:36px;">
-      <h2 class="section-title">Company Details</h2>
-      <div class="card-box">
-        <?php if (!empty($entrepreneur['company_name'])): ?><div class="field-row"><div class="field-label">Company Name</div><div class="field-value"><?= esc($entrepreneur['company_name']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['company_industry'])): ?><div class="field-row"><div class="field-label">Industry</div><div class="field-value"><?= esc($entrepreneur['company_industry']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['company_founded'])): ?><div class="field-row"><div class="field-label">Founded</div><div class="field-value"><?= esc($entrepreneur['company_founded']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['company_hq'])): ?><div class="field-row"><div class="field-label">Headquarters</div><div class="field-value"><?= esc($entrepreneur['company_hq']) ?></div></div><?php endif; ?>
-        <?php if (!empty($entrepreneur['company_website'])): ?><div class="field-row"><div class="field-label">Website</div><div class="field-value"><?= esc($entrepreneur['company_website']) ?></div></div><?php endif; ?>
-      </div>
-    </div>
-  </div>
-  <?php endif; ?>
-
-  <!-- Achievements -->
-  <?php if (!empty($entrepreneur['achievements'])): ?>
-  <div class="wrap section">
-    <h2 class="section-title">Achievements</h2>
-    <div class="badge-grid">
-      <?php foreach ($entrepreneur['achievements'] as $a): ?>
-      <div class="badge-card"><div class="badge-icon"><?= esc($a['badge_label'] ?: '★') ?></div><h4><?= esc($a['title']) ?></h4><p><?= esc($a['description']) ?></p></div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-  <?php endif; ?>
-
-  <!-- Awards Received -->
-  <?php if (!empty($entrepreneur['awards'])): ?>
-  <div class="wrap section">
-    <div class="bg-alt" style="padding:36px;">
-      <h2 class="section-title">Awards Received</h2>
-      <div class="badge-grid">
-        <?php foreach ($entrepreneur['awards'] as $a): ?>
-        <div class="badge-card"><div class="badge-icon"><?= esc($a['icon'] ?: '🏆') ?></div><h4><?= esc($a['name']) ?></h4><p><?= esc($a['organization']) ?></p></div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </div>
-  <?php endif; ?>
-
-  <!-- Photo Gallery -->
-  <?php if (!empty($entrepreneur['gallery'])): ?>
-  <div class="wrap section">
-    <h2 class="section-title">Photo Gallery</h2>
-    <div class="gallery-grid">
-      <?php foreach ($entrepreneur['gallery'] as $g): ?>
-      <div class="g-item"><img src="<?= esc($imgOrPlaceholder($g['image'])) ?>" alt=""></div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-  <?php endif; ?>
-
-  <!-- Family -->
-  <?php if (!empty($entrepreneur['family'])): ?>
-  <div class="wrap section">
-    <div class="bg-alt" style="padding:36px;">
-      <h2 class="section-title">Family</h2>
-      <div class="people-grid">
-        <?php foreach ($entrepreneur['family'] as $f): ?>
-        <div class="people-card">
-          <img src="<?= esc($imgOrPlaceholder($f['photo'], 'https://placehold.co/100x100?text=Photo')) ?>" alt="">
-          <h5><?= esc($f['name']) ?></h5><span><?= esc($f['relation']) ?></span>
+        <div class="p-title">
+          <h1><?= esc($e['name']) ?></h1>
+          <?php if ($e['designation']): ?><p class="p-role"><?= esc($e['designation']) ?></p><?php endif; ?>
+          <div class="p-actions">
+            <?php if ($emailLink): ?><a class="p-main-action" href="<?= esc($emailLink) ?>">Send email</a><?php endif; ?>
+            <?php if ($phoneLink): ?><a href="<?= esc($phoneLink) ?>">Call</a><?php endif; ?>
+            <?php if ($siteLink): ?><a href="<?= esc($siteLink) ?>" target="_blank" rel="noopener">Visit website</a><?php endif; ?>
+            <button type="button" id="shareProfile">Share profile</button>
+          </div>
         </div>
-        <?php endforeach; ?>
       </div>
-    </div>
-  </div>
-  <?php endif; ?>
+    </section>
 
-  <!-- Special Moments -->
-  <?php if (!empty($entrepreneur['moments'])): ?>
-  <div class="wrap section">
-    <h2 class="section-title">Special Moments</h2>
-    <div class="moments-grid">
-      <?php foreach ($entrepreneur['moments'] as $m): ?>
-      <div class="moment-card">
-        <div class="img-wrap"><img src="<?= esc($imgOrPlaceholder($m['image'])) ?>" alt=""></div>
-        <div class="caption"><?= esc($m['caption']) ?></div>
+    <div class="p-grid p-body">
+      <aside class="p-facts" aria-label="Key facts">
+        <?php foreach (['Personal details' => $personFacts, 'Company details' => $companyFacts] as $heading => $facts): ?>
+          <?php if ($facts): ?>
+          <h2><?= $heading ?></h2>
+          <dl>
+            <?php foreach ($facts as $label => $value): ?>
+            <div><dt><?= $label ?></dt><dd><?php if (!empty($factLinks[$label])): ?><a href="<?= esc($factLinks[$label]) ?>"<?= $label === 'Website' ? ' target="_blank" rel="noopener"' : '' ?>><?= esc($value) ?></a><?php else: ?><?= esc($value) ?><?php endif; ?></dd></div>
+            <?php endforeach; ?>
+          </dl>
+          <?php endif; ?>
+        <?php endforeach; ?>
+      </aside>
+
+      <div class="p-intro">
+        <?php if ($e['motto']): ?>
+        <figure class="p-quote">
+          <blockquote>“<?= esc(trim($e['motto'], " \"“”")) ?>”</blockquote>
+          <figcaption class="p-signature"><?= esc($e['name']) ?></figcaption>
+        </figure>
+        <?php endif; ?>
+        <?php if (trim((string) $e['description']) !== ''): ?>
+        <div class="p-bio"><?= \App\Libraries\TextFormat::toHtml($e['description']) ?></div>
+        <?php endif; ?>
       </div>
-      <?php endforeach; ?>
+
+      <div class="p-rest">
+        <?php if ($e['achievements']): ?>
+        <section class="p-section">
+          <h2>Achievements</h2>
+          <ul class="p-achievements">
+            <?php foreach ($e['achievements'] as $a): ?>
+            <li><span class="p-mark"><?= esc($a['badge_label'] ?: '★') ?></span><div><h3><?= esc($a['title']) ?></h3><?php if ($a['description']): ?><p><?= esc($a['description']) ?></p><?php endif; ?></div></li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($e['awards']): ?>
+        <section class="p-section">
+          <h2>Awards</h2>
+          <ul class="p-awards">
+            <?php foreach ($e['awards'] as $a): ?>
+            <li><span class="p-award-icon" aria-hidden="true"><?= esc($a['icon'] ?: '🏆') ?></span><div><h3><?= esc($a['name']) ?></h3><?php if ($a['organization']): ?><p><?= esc($a['organization']) ?></p><?php endif; ?></div></li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($e['gallery']): ?>
+        <?php
+          // Fill whole rows whatever the number of photos
+          $count  = count($e['gallery']);
+          $layout = [0 => 'is-threes', 1 => '', 2 => 'is-even'][$count % 3];
+        ?>
+        <section class="p-section">
+          <h2>Photos</h2>
+          <div class="p-gallery <?= $layout ?>">
+            <?php foreach ($e['gallery'] as $i => $g): ?>
+            <button class="p-photo" type="button" aria-label="Open photo <?= $i + 1 ?> of <?= $count ?>"><img src="<?= esc($image($g['image'])) ?>" alt="" loading="lazy"></button>
+            <?php endforeach; ?>
+          </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($e['moments']): ?>
+        <section class="p-section">
+          <h2>Special moments</h2>
+          <div class="p-moments">
+            <?php foreach ($e['moments'] as $m): ?>
+            <figure>
+              <button class="p-photo" type="button" aria-label="Open photo" data-caption="<?= esc($m['caption'] ?? '', 'attr') ?>"><img src="<?= esc($image($m['image'])) ?>" alt="" loading="lazy"></button>
+              <?php if ($m['caption']): ?><figcaption><?= esc($m['caption']) ?></figcaption><?php endif; ?>
+            </figure>
+            <?php endforeach; ?>
+          </div>
+        </section>
+        <?php endif; ?>
+
+        <?php if ($e['family']): ?>
+        <section class="p-section">
+          <h2>Family</h2>
+          <ul class="p-family">
+            <?php foreach ($e['family'] as $f): ?>
+            <li>
+              <?php if ($f['photo']): ?><img src="<?= esc($image($f['photo'])) ?>" alt="" loading="lazy"><?php else: ?><span class="p-noimg" aria-hidden="true"><?= esc(mb_substr($f['name'], 0, 1)) ?></span><?php endif; ?>
+              <div><b><?= esc($f['name']) ?></b><span><?= esc($f['relation']) ?></span></div>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+        <?php endif; ?>
+      </div>
     </div>
-  </div>
-  <?php endif; ?>
+  </main>
+
+  <dialog class="p-viewer" id="photoViewer" aria-label="Photo viewer">
+    <img src="data:," alt="">
+    <div class="p-viewer-bar">
+      <p></p>
+      <button type="button" data-step="-1">Previous</button>
+      <button type="button" data-step="1">Next</button>
+      <button type="button" data-close>Close</button>
+    </div>
+  </dialog>
 
   <?= view('front/_footer', [
       'footer'       => $footer ?? [],
@@ -266,6 +296,40 @@
       'footerSocial' => $footerSocial ?? [],
       'footerLegal'  => $footerLegal ?? [],
   ]) ?>
+
+  <script>
+    (function () {
+      // Share: the phone's own share sheet where there is one, otherwise copy the link
+      var share = document.getElementById('shareProfile');
+      share.addEventListener('click', function () {
+        var url = location.href.split('#')[0];
+        function say(text) { share.textContent = text; setTimeout(function () { share.textContent = 'Share profile'; }, 2500); }
+        if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+        if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, function () { window.prompt('Copy this link', url); }); return; }
+        window.prompt('Copy this link', url);
+      });
+
+      var viewer = document.getElementById('photoViewer'), photos = [].slice.call(document.querySelectorAll('.p-photo')), now = 0;
+      if (!viewer.showModal) return;
+      function show(i) {
+        now = (i + photos.length) % photos.length;
+        viewer.querySelector('img').src = photos[now].querySelector('img').src;
+        viewer.querySelector('p').textContent = photos[now].dataset.caption || '';
+      }
+      photos.forEach(function (photo, i) { photo.addEventListener('click', function () { show(i); viewer.showModal(); }); });
+      viewer.querySelectorAll('[data-step]').forEach(function (b) {
+        b.hidden = photos.length < 2;
+        b.addEventListener('click', function () { show(now + Number(b.dataset.step)); });
+      });
+      viewer.querySelector('[data-close]').addEventListener('click', function () { viewer.close(); });
+      viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(now - 1);
+        if (e.key === 'ArrowRight') show(now + 1);
+      });
+      viewer.addEventListener('close', function () { photos[now].focus(); });
+    })();
+  </script>
 
 </body>
 </html>

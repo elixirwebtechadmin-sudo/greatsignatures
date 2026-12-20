@@ -15,7 +15,7 @@ This policy explains what information Great Signatures ("we", "us") handles when
 You can read this website without creating an account or giving us your name.
 - Technical information: like most websites, our web server may record your IP address, browser type, the pages you open and the time of your visit. We use this to keep the website running and secure.
 - Messages you send us: if you email us, for example to ask a question or subscribe to updates, we receive your email address and whatever you write.
-- Profile information: we publish profiles of entrepreneurs. These can include a name, photo, job title, company, contact details, biography, awards, and photos of events and family.
+- Profile information: we publish business profiles. These can include a name, photo, job title, company, contact details, biography, awards, and photos of events and family.
 
 ## How we use information
 - To run, protect and improve the website
@@ -68,7 +68,7 @@ Text, design and logos created by Great Signatures belong to us or to the people
 ## News from other publishers
 Some news items are headlines, short summaries and photos supplied by other publishers through their news feeds. The publisher is named on each item, and we link to the full story on its website. The rights in that content belong to the publisher.
 
-## Entrepreneur profiles
+## Business profiles
 Profiles may be based on information supplied by the person or company they describe. A profile is not a recommendation or guarantee. Please make your own checks before you do business with anyone featured here.
 
 ## No professional advice
@@ -105,7 +105,7 @@ Email info@greatsignatures.com with the subject "Media inquiry".
 - Your deadline and time zone
 - The best way to reach you
 
-## Contacting a featured entrepreneur
+## Contacting someone we have featured
 If you would like to reach someone featured on our website, tell us who and why. We can pass your request on to them, and they will decide whether to reply.
 
 ## Using our content
@@ -122,7 +122,7 @@ TEXT,
 Great Signatures is a website about business and the people behind it. Our motto is "Trusted names. Timeless stories."
 
 ## What you will find here
-- Entrepreneur profiles: the story of each business leader, including their career, company, achievements, awards and special moments
+- Business profiles: the story of each business leader, including their career, company, achievements, awards and special moments
 - News: national, world, business and sports headlines, with a link to the original publisher for the full story
 - Our own articles, written for Great Signatures
 
@@ -133,7 +133,7 @@ When a news item comes from another publisher, we name that publisher and link t
 We want our profiles and articles to be right. If you notice a mistake, write to info@greatsignatures.com and tell us which page it is on.
 
 ## Get in touch
-To suggest an entrepreneur, ask about your own profile or talk about advertising, write to info@greatsignatures.com.
+To suggest someone for a business profile, ask about your own profile or talk about advertising, write to info@greatsignatures.com.
 TEXT,
     ],
     [
@@ -143,7 +143,7 @@ TEXT,
 The best way to reach Great Signatures is by email: info@greatsignatures.com
 
 Please use one of these subjects, so that your message gets to the right person.
-- "Profile": suggest an entrepreneur, or ask us to correct, update or remove a profile
+- "Profile": suggest someone for a business profile, or ask us to correct, update or remove a profile
 - "News": send a story idea, or report a mistake in an article
 - "Advertising": ask about banners and other ways to advertise
 - "Media inquiry": questions from journalists and event organisers

@@ -7,7 +7,7 @@ $action = $isEdit ? '/admin/entrepreneurs/' . $entrepreneur['id'] . '/update' : 
 $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 'http') === 0 ? $entrepreneur['photo'] : base_url($entrepreneur['photo'])) : null;
 ?>
 
-<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Entrepreneur</h5>
+<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Business Profile</h5>
 
 <form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
@@ -54,7 +54,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
         <input type="email" name="email" class="form-control" value="<?= esc($entrepreneur['email'] ?? '') ?>">
       </div>
       <div class="col-12">
-        <label class="form-label">Motto / Quote</label>
+        <label class="form-label">Motto / Quote (shown large, signed with the name)</label>
         <textarea name="motto" class="form-control" rows="2"><?= esc($entrepreneur['motto'] ?? '') ?></textarea>
       </div>
       <div class="col-12">

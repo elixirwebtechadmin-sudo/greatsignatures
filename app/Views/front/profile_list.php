@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entrepreneurs - Great Signatures</title>
+<title>Business Profiles - Great Signatures</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@
   <?= view('front/_header', ['nav' => $nav]) ?>
 
   <div class="page-hero">
-    <h1>Entrepreneur Profiles</h1>
+    <h1>Business Profiles</h1>
     <p>Meet the business leaders featured by Great Signatures</p>
   </div>
 
