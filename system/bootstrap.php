@@ -140,7 +140,8 @@ if (! is_file(COMPOSER_PATH)) {
         'json',
         'mbstring',
     ] as $extension) {
-        if (! extension_loaded($extension)) {
+        // Great Signatures: intl may be replaced by app/ThirdParty/intl-polyfill
+        if (! extension_loaded($extension) && ! ($extension === 'intl' && defined('INTL_POLYFILL_LOADED'))) {
             $missingExtensions[] = $extension;
         }
     }

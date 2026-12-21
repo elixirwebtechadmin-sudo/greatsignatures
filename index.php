@@ -54,6 +54,9 @@ require FCPATH . '/app/Config/Paths.php';
 $paths = new Paths();
 
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
+// Lets the site run where the PHP intl extension is missing (does nothing when it is installed)
+require $paths->appDirectory . '/ThirdParty/intl-polyfill/load.php';
+
 require $paths->systemDirectory . '/Boot.php';
 
 exit(Boot::bootWeb($paths));
