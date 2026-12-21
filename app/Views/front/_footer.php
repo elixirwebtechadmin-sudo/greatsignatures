@@ -5,46 +5,36 @@
      // A link still set to "#" in the admin panel has no page yet, so it is shown without being clickable.
 $href  = static fn ($link) => page_url($link) === '#' ? '' : ' href="' . esc(page_url($link), 'attr') . '"';
 $email = $footerBrand['email'] ?? '';
+$site  = preg_replace('~^www\.~', '', (string) parse_url(base_url(), PHP_URL_HOST));
+$icons = ['facebook', 'instagram', 'youtube', 'twitter', 'linkedin'];
 ?>
 <footer class="site-footer" id="siteFooter">
 
-  <?php if (!empty($footerBrand['newsletter_text'])): ?>
-  <div class="footer-news">
-    <div class="footer-news-in">
-      <span><?= esc($footerBrand['newsletter_text']) ?></span>
-      <?php if ($email): ?><a href="mailto:<?= esc($email, 'attr') ?>?subject=Newsletter%20subscription">Subscribe by email</a><?php endif; ?>
-    </div>
+  <?php if (!empty($footer)): ?>
+  <div class="footer-main">
+    <?php foreach ($footer as $i => $group): ?>
+      <div class="footer-group">
+        <button class="footer-toggle" type="button" aria-controls="footerGroup<?= $i ?>"><?= esc($group['title'] ?? '') ?></button>
+        <ul id="footerGroup<?= $i ?>">
+          <?php foreach ($group['items'] ?? [] as $item): ?>
+            <li><a<?= $href($item['link']) ?>><?= esc($item['label']) ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    <?php endforeach; ?>
   </div>
   <?php endif; ?>
 
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="logo-link" href="<?= base_url() ?>">
-        <span class="logo-badge" aria-hidden="true">GS</span>
-        <span class="logo-text"><?= esc($footerBrand['name'] ?? '') ?> <span><?= esc($footerBrand['highlight'] ?? '') ?></span></span>
-      </a>
-      <?php if (!empty($footerBrand['tagline'])): ?><p class="footer-tagline"><?= esc($footerBrand['tagline']) ?></p><?php endif; ?>
-      <?php if ($email): ?><a class="footer-mail" href="mailto:<?= esc($email, 'attr') ?>"><?= esc($email) ?></a><?php endif; ?>
-      <?php if (!empty($footerSocial)): ?>
-      <div class="footer-social">
-        <?php foreach ($footerSocial as $social): ?>
-          <a<?= $href($social['link']) ?> target="_blank" rel="noopener"><?= esc($social['label'] ?: $social['short']) ?></a>
-        <?php endforeach; ?>
-      </div>
-      <?php endif; ?>
-    </div>
-
-    <?php if (!empty($footer)): ?>
-    <div class="footer-groups">
-      <?php foreach ($footer as $i => $group): ?>
-        <div class="footer-group">
-          <button class="footer-toggle" type="button" aria-controls="footerGroup<?= $i ?>"><?= esc($group['title'] ?? '') ?></button>
-          <ul id="footerGroup<?= $i ?>">
-            <?php foreach ($group['items'] ?? [] as $item): ?>
-              <li><a<?= $href($item['link']) ?>><?= esc($item['label']) ?></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
+  <div class="footer-red">
+    <?php if ($email): ?><a href="mailto:<?= esc($email, 'attr') ?>"><?= esc($email) ?></a><span class="sep">|</span><?php endif; ?>
+    <a class="footer-web" href="<?= base_url() ?>"><?= esc($site) ?></a>
+    <?php if (!empty($footerSocial)): ?>
+    <div class="footer-social">
+      <?php foreach ($footerSocial as $social): ?>
+        <?php $icon = strtolower(preg_replace('/\W/', '', (string) $social['label'])); ?>
+        <?php if (!in_array($icon, $icons, true)) continue; ?>
+        <?php $link = $href($social['link']); ?>
+        <<?= $link ? 'a' : 'span' ?><?= $link ?><?= $link ? ' target="_blank" rel="noopener"' : '' ?> title="<?= esc($social['label'], 'attr') ?>"><img src="<?= base_url('assets/home/social-' . $icon . '.png') ?>" alt="<?= esc($social['label'], 'attr') ?>"></<?= $link ? 'a' : 'span' ?>>
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
