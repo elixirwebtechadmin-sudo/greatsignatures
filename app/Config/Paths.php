@@ -62,6 +62,41 @@ class Paths
      *
      * This variable must contain the name of your "tests" directory.
      */
+    /**
+     * Great Signatures: on some hosts (for example Plesk on Windows) the site may
+     * not be allowed to write inside its own "writable" folder. The site then uses
+     * a folder in the server's temporary directory instead, so it keeps working.
+     * Fixing the folder permissions is still the better solution.
+     */
+    public function __construct()
+    {
+        $own = $this->writableDirectory;
+        if (self::canWrite($own . '/cache') && self::canWrite($own . '/session') && self::canWrite($own . '/logs')) {
+            return;
+        }
+
+        $fallback = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'greatsignatures-' . substr(md5(realpath($own) ?: $own), 0, 10);
+        foreach (['', '/cache', '/session', '/logs', '/debugbar', '/uploads'] as $folder) {
+            if (! is_dir($fallback . $folder)) {
+                @mkdir($fallback . $folder, 0700, true);
+            }
+        }
+        if (self::canWrite($fallback . '/cache')) {
+            $this->writableDirectory = $fallback;
+        }
+    }
+
+    /** is_writable() is unreliable on Windows, so really try to create a file */
+    private static function canWrite(string $folder): bool
+    {
+        $test = $folder . DIRECTORY_SEPARATOR . '.write-test-' . bin2hex(random_bytes(4));
+        if (! is_dir($folder) || @file_put_contents($test, 'ok') === false) {
+            return false;
+        }
+        @unlink($test);
+        return true;
+    }
+
     public string $testsDirectory = __DIR__ . '/../../tests';
 
     /**
