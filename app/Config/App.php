@@ -32,7 +32,7 @@ class App extends BaseConfig
      *
      * @var list<string>
      */
-    public array $allowedHostnames = ['www.greatsignatures.com'];
+    public array $allowedHostnames = ['www.greatsignatures.com', 'greatsignatures.in', 'www.greatsignatures.in'];
 
     /**
      * --------------------------------------------------------------------------
@@ -205,11 +205,12 @@ class App extends BaseConfig
 
     public function __construct()
     {
-        // Local development: use the address in the browser, including a port or
-        // subfolder such as http://localhost/greatsignatures/. Only local names are
-        // trusted here, because a visitor can fake the Host header.
-        $host = $_SERVER['HTTP_HOST'] ?? '';
-        if (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host)) {
+        // Use the address in the browser for the site's own domains and for local
+        // development, including a port or subfolder such as
+        // http://localhost/greatsignatures/. Only these names are trusted, because a
+        // visitor can fake the Host header.
+        $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+        if (preg_match('/^((www\.)?greatsignatures\.(com|in)|localhost|127\.0\.0\.1)(:\d+)?$/', $host)) {
             $script = $_SERVER['SCRIPT_NAME'] ?? '';
             $folder = basename($script) === 'index.php' ? rtrim(str_replace('\\', '/', dirname($script)), '/') : '';
             $scheme = ($_SERVER['HTTPS'] ?? 'off') !== 'off' ? 'https' : 'http';
