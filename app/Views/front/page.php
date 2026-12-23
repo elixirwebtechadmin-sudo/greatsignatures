@@ -45,7 +45,6 @@
 
   <main class="text-page">
     <h1><?= esc($page['title']) ?></h1>
-    <?php if (!empty($page['updated_at'])): ?><div class="text-date">Last updated: <?= esc(date('d F Y', strtotime($page['updated_at']))) ?></div><?php endif; ?>
     <?php $layout = $page['layout'] ?? 'text'; ?>
     <?php if ($layout === 'text'): ?>
       <div class="text-body"><?= \App\Libraries\TextFormat::toHtml($page['content']) ?></div>
