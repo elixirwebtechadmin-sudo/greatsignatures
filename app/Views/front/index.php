@@ -108,8 +108,7 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-events { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
   .h-event { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:18px 22px; background:#001137; color:#fff; border-left:6px solid var(--gold); font:400 15px/1.5 'Roboto', Arial, sans-serif; }
   .h-event-text { color:#d5dbf3; }
-  .h-event .h-days-more { margin-left:0; margin-top:auto; color:#ffd84d; }
-  .h-event:hover .h-days-more { text-decoration:underline; }
+  .h-event:hover .h-days-label { text-decoration:underline; text-underline-offset:4px; }
 
   /* Breaking news ticker under the main banner */
   .h-breaking { display:flex; align-items:stretch; background:#fff; border-top:3px solid #c81212; border-bottom:1px solid #ddd; font-family:'Roboto', Arial, sans-serif; overflow:hidden; }
@@ -265,7 +264,6 @@ $banner = static function (?array $b, string $class) use ($img) {
         <a class="h-event" href="<?= esc($boxLink !== '' ? page_url($boxLink) : '#') ?>"<?= $external ? ' target="_blank" rel="noopener"' : '' ?>>
           <span class="h-days-label"><?= esc($box['title']) ?></span>
           <?php if ($box['text'] !== ''): ?><span class="h-event-text"><?= esc($box['text']) ?></span><?php endif; ?>
-          <?php if ($box['button_text'] !== ''): ?><span class="h-days-more"><?= esc($box['button_text']) ?></span><?php endif; ?>
         </a>
       <?php endforeach; ?>
     </div>

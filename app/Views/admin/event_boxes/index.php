@@ -3,7 +3,7 @@
 
 <div class="mb-3">
   <h5 class="mb-1">Event Boxes</h5>
-  <div class="text-muted small">Boxes shown side by side under the World Days strip on the homepage, such as Events by Country and Trade Shows.</div>
+  <div class="text-muted small">Boxes shown side by side under the World Days strip on the homepage, such as Events by Country and Trade Shows. Clicking anywhere on a box opens its link.</div>
 </div>
 
 <?php if (!$ready): ?>
@@ -20,8 +20,7 @@
   <div class="row g-2">
     <div class="col-md-4"><label class="form-label" for="title">Title *</label><input id="title" name="title" class="form-control" maxlength="120" required value="<?= $v('title') ?>"></div>
     <div class="col-md-8"><label class="form-label" for="text">Text</label><input id="text" name="text" class="form-control" maxlength="500" value="<?= $v('text') ?>"></div>
-    <div class="col-md-4"><label class="form-label" for="button_text">Button text</label><input id="button_text" name="button_text" class="form-control" maxlength="60" value="<?= $v('button_text') ?>" placeholder="See more"></div>
-    <div class="col-md-6"><label class="form-label" for="link">Link</label><input id="link" name="link" class="form-control" maxlength="500" value="<?= $v('link') ?>" placeholder="https://... or /page"></div>
+    <div class="col-md-10"><label class="form-label" for="link">Link</label><input id="link" name="link" class="form-control" maxlength="500" value="<?= $v('link') ?>" placeholder="https://... or /page"></div>
     <div class="col-md-2"><label class="form-label" for="sort_order">Order</label><input id="sort_order" name="sort_order" type="number" class="form-control" value="<?= $v('sort_order', '0') ?>"></div>
     <div class="col-12 d-flex align-items-center gap-3 mt-2">
       <div class="form-check m-0"><input class="form-check-input" type="checkbox" name="is_active" value="1" id="isActive" <?= $active ? 'checked' : '' ?>><label class="form-check-label" for="isActive">Visible</label></div>

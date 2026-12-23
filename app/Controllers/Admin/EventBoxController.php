@@ -45,7 +45,6 @@ class EventBoxController extends AdminBaseController
         $data  = [
             'title'       => $field('title', 120),
             'text'        => $field('text', 500),
-            'button_text' => $field('button_text', 60),
             'link'        => $link,
             'is_active'   => $this->request->getPost('is_active') ? 1 : 0,
             'sort_order'  => (int) $this->request->getPost('sort_order'),
