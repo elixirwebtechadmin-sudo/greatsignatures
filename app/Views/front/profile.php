@@ -178,7 +178,7 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
   .p-suggest-in { max-width:980px; margin:0 auto; padding:0 var(--side); }
   .p-suggest h2 { color:#fff; font-size:clamp(28px, 3.6vw, 42px); line-height:1.2; font-weight:800; }
   .p-suggest-lead { font-size:19px; line-height:1.55; color:#d5dbf3; margin:12px 0 4px; }
-  .p-suggest-pay { display:inline-block; margin:10px 0 30px; background:var(--gold); color:var(--navy); font-weight:800; font-size:18px; padding:8px 16px; border-radius:4px; }
+  .p-suggest-pay { display:inline-block; margin:18px 0 30px; background:var(--gold); color:var(--navy); font-weight:800; font-size:18px; padding:8px 16px; border-radius:4px; }
   .p-suggest .p-form label { color:#fff; }
   .p-suggest .p-form label i { color:#ffb3b3; }
   .p-suggest .p-form input, .p-suggest .p-form textarea { border-color:#fff; }
@@ -466,7 +466,6 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
     <section class="p-suggest" id="suggest">
       <div class="p-suggest-in">
         <h2>Do you think someone you know is eligible to appear on this platform?</h2>
-        <p class="p-suggest-lead">Tell us about them. Our team will get in touch.</p>
         <span class="p-suggest-pay">Suggest a Profile, Get Paid</span>
         <form class="p-form" action="<?= base_url('enquiry') ?>" method="post">
           <?= csrf_field() ?>
