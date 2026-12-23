@@ -186,6 +186,7 @@ $routes->get('news/read/(:num)/([a-z0-9-]+)', 'News::read/$1');
 $routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
 
 $routes->get('world-days', 'WorldDaysPage::index');
+$routes->get('suggest-a-profile', 'WorldDaysPage::suggest');
 $routes->post('enquiry', 'EnquiryController::send', ['filter' => 'csrf']);
 
 // ---------- Business profiles and text pages: greatsignatures.com/sumit, /privacy-policy ----------

@@ -174,14 +174,6 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
   .p-contact-row a:hover, .p-contact-row button:hover { background:#0f39a6; }
 
   /* Suggest a profile */
-  .p-suggest { background:var(--navy); color:#fff; padding:56px 0 64px; }
-  .p-suggest-in { max-width:980px; margin:0 auto; padding:0 var(--side); }
-  .p-suggest h2 { color:#fff; font-size:clamp(28px, 3.6vw, 42px); line-height:1.2; font-weight:800; }
-  .p-suggest-lead { font-size:19px; line-height:1.55; color:#d5dbf3; margin:12px 0 4px; }
-  .p-suggest-pay { display:inline-block; margin:18px 0 30px; background:var(--gold); color:var(--navy); font-weight:800; font-size:18px; padding:8px 16px; border-radius:4px; }
-  .p-suggest .p-form label { color:#fff; }
-  .p-suggest .p-form label i { color:#ffb3b3; }
-  .p-suggest .p-form input, .p-suggest .p-form textarea { border-color:#fff; }
 
   .p-achievements { list-style:none; border-top:2px solid var(--navy); }
   .p-achievements li { display:grid; grid-template-columns:88px minmax(0,1fr); gap:20px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--line); }
@@ -463,29 +455,7 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
       </div>
     </div>
 
-    <section class="p-suggest" id="suggest">
-      <div class="p-suggest-in">
-        <h2>Do you think someone you know is eligible to appear on this platform?</h2>
-        <span class="p-suggest-pay">Suggest a Profile, Get Paid</span>
-        <form class="p-form" action="<?= base_url('enquiry') ?>" method="post">
-          <?= csrf_field() ?>
-          <input type="hidden" name="kind" value="suggest">
-          <input type="hidden" name="profile" value="<?= (int) $e['id'] ?>">
-          <div class="p-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
-          <?php if ($sent === 'suggest'): ?><p class="p-note is-ok" role="status">Thank you for your suggestion. We have received it and will contact you soon.</p><?php endif; ?>
-          <?php if (($error['kind'] ?? '') === 'suggest'): ?><p class="p-note is-bad" role="alert"><?= esc($error['text']) ?></p><?php endif; ?>
-          <div><label for="sgName">Your Name <i>*</i></label><input id="sgName" name="name" required maxlength="120" autocomplete="name" value="<?= $old('suggest', 'name') ?>"></div>
-          <div><label for="sgMobile">Your Mobile <i>*</i></label><input id="sgMobile" name="mobile" type="tel" required maxlength="30" autocomplete="tel" value="<?= $old('suggest', 'mobile') ?>"></div>
-          <div class="is-wide"><label for="sgEmail">Your Email</label><input id="sgEmail" name="email" type="email" maxlength="191" autocomplete="email" value="<?= $old('suggest', 'email') ?>"></div>
-          <div><label for="sgPName">Suggesting Person Name</label><input id="sgPName" name="suggest_name" maxlength="120" value="<?= $old('suggest', 'suggest_name') ?>"></div>
-          <div><label for="sgPMobile">Suggesting Person Mobile Number <i>*</i></label><input id="sgPMobile" name="suggest_mobile" type="tel" required maxlength="30" value="<?= $old('suggest', 'suggest_mobile') ?>"></div>
-          <div><label for="sgPEmail">Suggesting Person Email</label><input id="sgPEmail" name="suggest_email" type="email" maxlength="191" value="<?= $old('suggest', 'suggest_email') ?>"></div>
-          <div><label for="sgCompany">Company</label><input id="sgCompany" name="company" maxlength="191" value="<?= $old('suggest', 'company') ?>"></div>
-          <div class="is-wide"><label for="sgRemark">Remark</label><textarea id="sgRemark" name="message" maxlength="3000"><?= ($error['kind'] ?? '') === 'suggest' ? esc((string) old('message')) : '' ?></textarea></div>
-          <button class="p-send" type="submit">Send</button>
-        </form>
-      </div>
-    </section>
+    <?= view('front/_suggest_form', ['profileId' => (int) $e['id']]) ?>
   </main>
 
   <dialog class="p-viewer" id="photoViewer" aria-label="Photo viewer">
