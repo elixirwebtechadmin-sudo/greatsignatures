@@ -31,7 +31,7 @@ $phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
 
   <?php if ($regions = \App\Libraries\SiteInfo::regions()): ?>
   <div class="head-in region-row">
-    <a class="home-link" href="<?= base_url() ?>" aria-label="Home"><img src="<?= base_url('assets/home/home-icon-blue.png') ?>" alt="" width="36" height="36"></a>
+    <a class="home-link" href="<?= base_url() ?>" aria-label="Home"><img src="<?= base_url('assets/home/home-icon.svg') ?>" alt="" width="36" height="36"></a>
     <nav class="region-tabs" aria-label="Countries and regions">
       <?php foreach ($regions as $r): ?>
         <?php $link = page_url($r['link'] ?? ''); $tag = $link === '#' ? 'span' : 'a'; ?>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d8ef0"/>
+      <stop offset="1" stop-color="#0b3fae"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfd6e4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bg)" stroke="#0a2f86" stroke-width="1.5"/>
+  <path d="M4 15a11 11 0 0 1 11-11h34a11 11 0 0 1 11 11v9C44 30 22 31 4 27z" fill="url(#shine)"/>
+  <rect x="14" y="14" width="36" height="7" rx="2" fill="url(#metal)"/>
+  <circle cx="18.5" cy="17.5" r="1.4" fill="#1d5fd8"/><circle cx="22.5" cy="17.5" r="1.4" fill="#1d5fd8"/><circle cx="26.5" cy="17.5" r="1.4" fill="#1d5fd8"/>
+  <path d="M15.5 22.5V48a1.5 1.5 0 0 0 1.5 1.5h30a1.5 1.5 0 0 0 1.5-1.5V22.5" fill="none" stroke="url(#metal)" stroke-width="2"/>
+  <path d="M22 35.5 32 27l10 8.5" fill="none" stroke="url(#metal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 34.5V45h5v-6h4v6h5V34.5L32 28.8z" fill="url(#metal)"/>
+</svg>
