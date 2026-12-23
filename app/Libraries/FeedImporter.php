@@ -113,11 +113,13 @@ class FeedImporter
     private function importSource(array $source, bool $tracked): int
     {
         $inserted = 0;
+        $this->lastItems = 0;
         if ($tracked) {
             (new FeedSourceModel())->db->table('feed_sources')->where('id', $source['id'])->update(['last_fetched_at' => date('Y-m-d H:i:s')]);
         }
         $body = $this->fetch($source['rss_url']);
         if ($body === null) {
+            $this->saveStatus($source, $this->lastError);
             return 0;
         }
 
@@ -126,12 +128,16 @@ class FeedImporter
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        if (!$xml || !isset($xml->channel->item)) {
+        if (!$xml || (!isset($xml->channel->item) && !isset($xml->item))) {
+            $this->lastError = 'This address did not return an RSS feed.';
             log_message('error', 'Not a valid RSS feed: ' . $source['rss_url']);
+            $this->saveStatus($source, $this->lastError);
             return 0;
         }
+        $items = isset($xml->channel->item) ? $xml->channel->item : $xml->item; // RSS 2.0 or RSS 1.0
+        $this->lastItems = count($items);
 
-        foreach ($xml->channel->item as $item) {
+        foreach ($items as $item) {
             try {
                 $inserted += $this->saveItem($item, $source) ? 1 : 0;
             } catch (\Throwable $e) {
@@ -139,8 +145,20 @@ class FeedImporter
                 log_message('error', 'Feed item not saved: ' . $e->getMessage());
             }
         }
+        $this->saveStatus($source, '');
 
         return $inserted;
+    }
+
+    private int $lastItems = 0;
+
+    /** Remembers whether the last fetch worked, for Admin > RSS Feeds */
+    private function saveStatus(array $source, string $error): void
+    {
+        $db = (new FeedSourceModel())->db;
+        if ($db->fieldExists('last_error', 'feed_sources')) {
+            $db->table('feed_sources')->where('id', $source['id'])->update(['last_error' => mb_substr($error, 0, 255)]);
+        }
     }
 
     private function saveItem(\SimpleXMLElement $item, array $source): bool
@@ -214,26 +232,66 @@ class FeedImporter
         return '';
     }
 
+    /** Last download error, shown in Admin > RSS Feeds */
+    private string $lastError = '';
+
     private function fetch(string $url): ?string
     {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_MAXREDIRS      => 3,
-            CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT        => 15,
-            CURLOPT_USERAGENT      => 'Mozilla/5.0 (Compatible RSS Reader)',
-        ]);
-        $body  = curl_exec($ch);
-        $code  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $error = curl_error($ch);
+        $this->lastError = '';
+        // Windows/IIS PHP often has no certificate list, so HTTPS feeds fail;
+        // use the bundled Mozilla list (app/ThirdParty/cacert/cacert.pem)
+        $caFile = APPPATH . 'ThirdParty/cacert/cacert.pem';
+        $caFile = is_file($caFile) ? $caFile : null;
+        $agent  = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
-        if ($body === false || $code >= 400) {
-            log_message('error', "RSS fetch failed ({$url}): " . ($error ?: "HTTP {$code}"));
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_MAXREDIRS      => 3,
+                CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+                CURLOPT_CONNECTTIMEOUT => 8,
+                CURLOPT_TIMEOUT        => 20,
+                CURLOPT_ENCODING       => '',
+                CURLOPT_USERAGENT      => $agent,
+                CURLOPT_HTTPHEADER     => ['Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8'],
+            ] + ($caFile ? [CURLOPT_CAINFO => $caFile] : []));
+            $body  = curl_exec($ch);
+            $code  = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $error = curl_error($ch);
+        } else {
+            // No curl extension on the server: plain PHP download
+            $context = stream_context_create([
+                'http' => ['timeout' => 20, 'follow_location' => 1, 'max_redirects' => 3, 'ignore_errors' => true,
+                           'header' => "User-Agent: {$agent}\r\nAccept: application/rss+xml, application/xml\r\n"],
+                'ssl'  => $caFile ? ['cafile' => $caFile] : [],
+            ]);
+            $body = @file_get_contents($url, false, $context);
+            $code = 0;
+            foreach ($http_response_header ?? [] as $header) {
+                if (preg_match('~^HTTP/\S+\s+(\d{3})~', $header, $m)) {
+                    $code = (int) $m[1];
+                }
+            }
+            $error = $body === false ? (error_get_last()['message'] ?? 'Download failed') : '';
+        }
+
+        if ($body === false || $body === '' || $code >= 400) {
+            $this->lastError = $error ?: ($code ? "The feed address answered with error {$code}" : 'Nothing was downloaded');
+            log_message('error', "RSS fetch failed ({$url}): " . $this->lastError);
             return null;
         }
-        return $body;
+        return ltrim($body, "\xEF\xBB\xBF \t\r\n"); // drop a BOM or spaces before <?xml
+    }
+
+    /**
+     * Fetches one feed right now and says what happened (the "Fetch now" button).
+     * @return array{ok: bool, added: int, items: int, message: string}
+     */
+    public function fetchOneNow(array $source): array
+    {
+        $added = $this->importSource($source, (new FeedSourceModel())->db->fieldExists('last_fetched_at', 'feed_sources'));
+        return ['ok' => $this->lastError === '', 'added' => $added, 'items' => $this->lastItems, 'message' => $this->lastError];
     }
 }

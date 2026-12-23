@@ -68,6 +68,22 @@ class FeedController extends AdminBaseController
         return redirect()->to('/admin/feeds')->with('success', 'Feed source saved. Nav menu items linked to it are updated automatically.');
     }
 
+    /** POST admin/feeds/{id}/fetch: read this feed now and say what happened */
+    public function fetchNow(int $id)
+    {
+        $feed = (new FeedSourceModel())->find($id);
+        $back = $this->request->getPost('back') === 'region' && ($rid = (int) $this->request->getPost('region'))
+            ? '/admin/regions/' . $rid . '/edit#feeds' : '/admin/feeds';
+        if (!$feed) {
+            return redirect()->to($back)->with('error', 'Feed not found.');
+        }
+        $r = (new FeedImporter())->fetchOneNow($feed);
+        if (!$r['ok']) {
+            return redirect()->to($back)->with('error', 'Could not read "' . $feed['rss_url'] . '": ' . $r['message']);
+        }
+        return redirect()->to($back)->with('success', 'Feed read: ' . $r['items'] . ' stories in the feed, ' . $r['added'] . ' new saved' . ($r['added'] === 0 && $r['items'] > 0 ? ' (the others were already saved)' : '') . '.');
+    }
+
     public function delete(int $id)
     {
         (new FeedSourceModel())->delete($id);

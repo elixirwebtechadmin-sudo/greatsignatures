@@ -175,6 +175,7 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->get('feeds/(:num)/edit', 'Admin\FeedController::edit/$1');
     $routes->post('feeds/(:num)/update', 'Admin\FeedController::update/$1');
     $routes->post('feeds/(:num)/delete', 'Admin\FeedController::delete/$1');
+    $routes->post('feeds/(:num)/fetch', 'Admin\FeedController::fetchNow/$1');
 });
 
 // ---------- News ----------

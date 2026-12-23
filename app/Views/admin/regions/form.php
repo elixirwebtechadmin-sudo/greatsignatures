@@ -56,14 +56,16 @@ $active = old('name') !== null ? (bool) old('is_active') : (!$isEdit || $region[
 
   <?php if ($feeds): ?>
   <table class="table table-sm align-middle">
-    <thead><tr><th>RSS address</th><th>Source</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>RSS address</th><th>Source</th><th>Status</th><th>Last fetch</th><th></th></tr></thead>
     <tbody>
       <?php foreach ($feeds as $f): ?>
       <tr>
         <td class="small" style="word-break:break-all;"><?= esc($f['rss_url']) ?></td>
         <td class="small"><?= esc($f['source_name']) ?></td>
         <td><span class="badge <?= $f['is_active'] ? 'bg-success' : 'bg-secondary' ?>"><?= $f['is_active'] ? 'On' : 'Off' ?></span></td>
-        <td class="text-end"><form action="<?= base_url('admin/regions/' . $region['id'] . '/feeds/' . $f['id'] . '/delete') ?>" method="post" data-confirm="Remove this feed from the <?= esc($region['name'], 'attr') ?> tab?"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger">Remove</button></form></td>
+        <td class="small"><?= view('admin/feeds/_status', ['f' => $f]) ?></td>
+        <td class="text-end text-nowrap"><form action="<?= base_url('admin/feeds/' . $f['id'] . '/fetch') ?>" method="post" class="d-inline"><?= csrf_field() ?><input type="hidden" name="back" value="region"><input type="hidden" name="region" value="<?= (int) $region['id'] ?>"><button class="btn btn-sm btn-outline-success">Fetch now</button></form>
+          <form class="d-inline" action="<?= base_url('admin/regions/' . $region['id'] . '/feeds/' . $f['id'] . '/delete') ?>" method="post" data-confirm="Remove this feed from the <?= esc($region['name'], 'attr') ?> tab?"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger">Remove</button></form></td>
       </tr>
       <?php endforeach; ?>
     </tbody>
