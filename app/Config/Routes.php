@@ -48,6 +48,21 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
     $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
 
+    // Logo, top bar, profile banner
+    $routes->get('site-settings', 'Admin\SiteSettingsController::index');
+    $routes->post('site-settings/update', 'Admin\SiteSettingsController::update');
+
+    // Country tabs at the top of every page
+    $routes->get('regions', 'Admin\RegionController::index');
+    $routes->get('regions/create', 'Admin\RegionController::create');
+    $routes->post('regions/store', 'Admin\RegionController::store');
+    $routes->get('regions/(:num)/edit', 'Admin\RegionController::edit/$1');
+    $routes->post('regions/(:num)/update', 'Admin\RegionController::update/$1');
+    $routes->post('regions/(:num)/delete', 'Admin\RegionController::delete/$1');
+
+    // Database updates, for hosting without a command line
+    $routes->post('database/update', 'Admin\DatabaseController::update');
+
     // Text pages (privacy policy, terms, about us...)
     $routes->get('pages', 'Admin\PageController::index');
     $routes->get('pages/create', 'Admin\PageController::create');

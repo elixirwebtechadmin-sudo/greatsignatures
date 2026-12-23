@@ -1,6 +1,16 @@
 <?= $this->extend('admin/layout/main') ?>
 <?= $this->section('content') ?>
 
+<?php if (!empty($pendingUpdates)): ?>
+<div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div><b>The database needs <?= count($pendingUpdates) ?> update<?= count($pendingUpdates) > 1 ? 's' : '' ?></b> for the latest features. Back up the database first.</div>
+  <form action="<?= base_url('admin/database/update') ?>" method="post" onsubmit="return confirm('Have you backed up the database? Click OK to update it now.');">
+    <?= csrf_field() ?>
+    <button class="btn btn-warning btn-sm">Update database</button>
+  </form>
+</div>
+<?php endif; ?>
+
 <div class="row g-3">
   <div class="col-md-2 col-6">
     <div class="card-box text-center">

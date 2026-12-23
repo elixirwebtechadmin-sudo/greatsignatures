@@ -20,6 +20,7 @@ class DashboardController extends AdminBaseController
             'bannerCount'       => (new BannerModel())->countAll(),
             'navCount'          => (new NavMenuModel())->countAll(),
             'feedCount'         => (new FeedSourceModel())->countAll(),
+            'pendingUpdates'    => DatabaseController::pending(),
         ];
         return $this->adminView('admin/dashboard', $data);
     }

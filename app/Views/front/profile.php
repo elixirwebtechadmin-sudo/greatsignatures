@@ -33,7 +33,7 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= esc($e['name']) ?> - Great Signatures</title>
+<title><?= esc($e['name']) ?> - <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?></title>
 <meta name="description" content="<?= esc($summary, 'attr') ?>">
 <meta property="og:title" content="<?= esc($e['name'], 'attr') ?>">
 <?php if ($e['photo']): ?><meta property="og:image" content="<?= esc($image($e['photo']), 'attr') ?>"><?php endif; ?>
@@ -159,6 +159,7 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
 <body>
 
   <?= view('front/_header', ['nav' => $nav]) ?>
+  <?= view('front/_sig_banner') ?>
 
   <main>
     <section class="p-hero">

@@ -12,8 +12,8 @@ $email    = $footerBrand['email'] ?? '';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Profiles - Great Signatures</title>
-<meta name="description" content="Meet the business leaders featured by Great Signatures.">
+<title>Business Profiles - <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?></title>
+<meta name="description" content="Meet the business leaders featured by <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?>.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,12 +85,13 @@ $email    = $footerBrand['email'] ?? '';
 <body>
 
   <?= view('front/_header', ['nav' => $nav ?? []]) ?>
+  <?= view('front/_sig_banner') ?>
 
   <main>
     <section class="l-hero<?= $featured ? '' : ' is-plain' ?>">
       <div class="l-in">
         <h1>Business Profiles</h1>
-        <p>Meet the business leaders featured by Great Signatures.</p>
+        <p>Meet the business leaders featured by <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?>.</p>
       </div>
     </section>
 

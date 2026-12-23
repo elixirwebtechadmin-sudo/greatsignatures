@@ -8,7 +8,13 @@
   /* ============ HEADER (matches the Business Times UK design file) ============ */
   .navbar { position:relative; z-index:70; background:#fff; }
   .head-in { max-width:1340px; margin:0 auto; padding:0 var(--side); }
-  .head-top { display:flex; justify-content:flex-end; padding-top:7px; font:400 12.5px/1.4 'Roboto', Arial, sans-serif; color:#333; }
+  .head-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 20px; padding-top:7px; font:400 12.5px/1.4 'Roboto', Arial, sans-serif; color:#333; }
+  .head-contact { display:flex; flex-wrap:wrap; gap:0 22px; }
+  .head-contact a { padding:3px 0; color:#333; }
+  .head-contact a:hover { color:var(--red-dark); text-decoration:underline; text-underline-offset:3px; }
+  .head-contact span { color:var(--red-dark); }
+  .logo-link.has-logo { height:auto; }
+  .logo-link.has-logo img { height:64px; width:auto; max-width:min(330px, 70vw); object-fit:contain; }
   .head-main { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:8px; padding-bottom:20px; }
   .logo-link { display:flex; align-items:stretch; flex-shrink:0; height:51px; }
   .logo-badge { width:49px; background:var(--navy); display:flex; align-items:center; justify-content:center; color:var(--gold); font:700 19px/1 'Playfair Display', Georgia, serif; }
@@ -18,9 +24,11 @@
   .home-link { flex-shrink:0; display:block; width:30px; height:30px; }
   .region-tabs { display:flex; overflow-x:auto; scrollbar-width:none; }
   .region-tabs::-webkit-scrollbar { display:none; }
-  .region-tab { flex-shrink:0; width:180px; height:44px; background:no-repeat left center / 180px 44px; display:flex; align-items:center; justify-content:center; padding-left:44px; font:400 14.6px/1 'Montserrat', Arial, sans-serif; letter-spacing:-.3px; color:#fff; }
-  .region-tab + .region-tab { margin-left:-4px; }
-  .region-tab.is-light { color:#968e8e; }
+  .region-tab { position:relative; flex:1 1 0; min-width:132px; max-width:176px; height:42px; display:flex; align-items:center; background:linear-gradient(to bottom, color-mix(in srgb, var(--tab) 80%, #000) 0 3px, var(--tab) 3px); border-radius:0 13px 13px 0; box-shadow:0 2px 2px rgba(0,0,0,.22); font:400 14.6px/1.1 'Montserrat', Arial, sans-serif; letter-spacing:-.3px; }
+  .region-tab + .region-tab { margin-left:3px; }
+  .region-tab img { width:42px; height:42px; object-fit:cover; flex-shrink:0; border-radius:0 0 12px 0; border-right:2px solid color-mix(in srgb, var(--tab) 75%, #000); }
+  .region-tab span { flex:1; min-width:0; padding:0 6px; text-align:center; }
+  .region-tabs { flex:1; min-width:0; }
   a.region-tab:hover span { text-decoration:underline; text-underline-offset:3px; }
 
   .sector-bar { border-top:1px solid #cdcdcd; border-bottom:13px solid #e3ebed; }
@@ -73,11 +81,19 @@
   }
   @media (max-width:700px) {
     .head-top { font-size:12px; }
+    .head-date { display:none; }
+    .logo-link.has-logo img { height:48px; }
     .logo-link { height:44px; }
     .logo-badge { width:42px; font-size:16px; }
     .logo-text { font-size:18px; }
     .home-link { display:none; }
   }
+
+  /* ============ BANNER ABOVE BUSINESS PROFILES ============ */
+  .sig-banner { position:relative; overflow:hidden; background:#fff; border-bottom:4px solid var(--gold); min-height:150px; display:flex; align-items:center; justify-content:center; padding:26px var(--side); }
+  .sig-banner-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .sig-banner-text { position:relative; max-width:1000px; text-align:center; font:700 clamp(22px, 3.4vw, 40px)/1.2 'Playfair Display', Georgia, serif; color:var(--navy); text-wrap:balance; text-shadow:0 0 18px rgba(255,255,255,.9); }
+  @media (max-width:700px) { .sig-banner { min-height:112px; padding:20px 16px; } }
 
   /* ============ FOOTER ============ */
   .site-footer { margin-top:70px; background:#001137; color:#fafafa; font-family:'Roboto', Arial, sans-serif; }

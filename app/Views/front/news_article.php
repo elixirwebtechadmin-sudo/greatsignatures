@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= esc($article['title']) ?> - Great Signatures</title>
+<title><?= esc($article['title']) ?> - <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?></title>
 <meta name="description" content="<?= esc(mb_substr((string) $article['description'], 0, 160), 'attr') ?>">
 <meta property="og:title" content="<?= esc($article['title'], 'attr') ?>">
 <?php if (!empty($article['image_url'])): ?><meta property="og:image" content="<?= esc(page_url($article['image_url']), 'attr') ?>"><?php endif; ?>

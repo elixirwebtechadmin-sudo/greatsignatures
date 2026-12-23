@@ -1,38 +1,45 @@
 <?php
 // Shared page header. Expects $nav (tree from NavMenuModel::getTree())
-$regions = [
-    'africa' => 'Africa', 'antarctica' => 'Antarctica', 'asia' => 'Asia', 'australia' => 'Australia',
-    'europe' => 'Europe', 'north-america' => 'North America', 'south-america' => 'South America',
-];
-// A region tab links where the footer's Regions item of the same name links, once one is set
-$regionLinks = [];
-foreach ((new \App\Models\FooterMenuModel())->getTree() as $group) {
-    foreach ($group['items'] ?? [] as $item) {
-        $regionLinks[strtolower($item['label'])] = page_url($item['link']);
-    }
-}
+// Logo, contact details and country tabs come from Admin > Site Settings and Admin > Country Tabs
+$site  = \App\Libraries\SiteInfo::get();
 $today = (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('l, d F Y');
+$phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
 ?>
 <header class="navbar">
-  <div class="head-in head-top"><span><?= esc($today) ?></span></div>
+  <div class="head-in head-top">
+    <div class="head-contact">
+      <?php if ($site['top_email']): ?><a href="mailto:<?= esc($site['top_email'], 'attr') ?>"><span aria-hidden="true">✉</span> <?= esc($site['top_email']) ?></a><?php endif; ?>
+      <?php if ($phone): ?><a href="tel:<?= esc($phone, 'attr') ?>"><span aria-hidden="true">☎</span> <?= esc($site['top_phone']) ?></a><?php endif; ?>
+    </div>
+    <span class="head-date"><?= esc($today) ?></span>
+  </div>
 
   <div class="head-in head-main">
-    <a class="logo-link" href="<?= base_url() ?>">
-      <span class="logo-badge" aria-hidden="true">GS</span>
-      <span class="logo-text">Great Signatures</span>
+    <a class="logo-link<?= $site['logo'] ? ' has-logo' : '' ?>" href="<?= base_url() ?>">
+      <?php if ($site['logo']): ?>
+        <img src="<?= esc(page_url($site['logo'])) ?>" alt="<?= esc($site['site_name'], 'attr') ?>">
+      <?php else: ?>
+        <span class="logo-badge" aria-hidden="true"><?= esc(mb_strtoupper(implode('', array_map(static fn ($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($site['site_name'])), 0, 2))))) ?></span>
+        <span class="logo-text"><?= esc($site['site_name']) ?></span>
+      <?php endif; ?>
     </a>
     <button class="menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 
+  <?php if ($regions = \App\Libraries\SiteInfo::regions()): ?>
   <div class="head-in region-row">
     <a class="home-link" href="<?= base_url() ?>" aria-label="Home"><img src="<?= base_url('assets/home/home-icon.png') ?>" alt="" width="30" height="30"></a>
-    <nav class="region-tabs" aria-label="Regions">
-      <?php foreach ($regions as $key => $label): ?>
-        <?php $link = $regionLinks[strtolower($label)] ?? '#'; $tag = $link === '#' ? 'span' : 'a'; ?>
-        <<?= $tag ?> class="region-tab<?= $key === 'europe' ? ' is-light' : '' ?>"<?= $tag === 'a' ? ' href="' . esc($link, 'attr') . '"' : '' ?> style="background-image:url('<?= base_url('assets/home/region-' . $key . '.png') ?>')"><span><?= esc($label) ?></span></<?= $tag ?>>
+    <nav class="region-tabs" aria-label="Countries and regions">
+      <?php foreach ($regions as $r): ?>
+        <?php $link = page_url($r['link'] ?? ''); $tag = $link === '#' ? 'span' : 'a'; ?>
+        <<?= $tag ?> class="region-tab"<?= $tag === 'a' ? ' href="' . esc($link, 'attr') . '"' : '' ?> style="--tab:<?= esc($r['color'], 'attr') ?>;color:<?= \App\Libraries\SiteInfo::textColor($r['color']) ?>">
+          <?php if (!empty($r['thumb'])): ?><img src="<?= esc(page_url($r['thumb'])) ?>" alt=""><?php endif; ?>
+          <span><?= esc($r['name']) ?></span>
+        </<?= $tag ?>>
       <?php endforeach; ?>
     </nav>
   </div>
+  <?php endif; ?>
 
   <div class="sector-bar">
     <?= view('front/_nav', ['nav' => $nav]) ?>

@@ -94,7 +94,7 @@ class OwnNewsController extends AdminBaseController
             'description' => $summary,
             'content'     => $content,
             'category'    => $category,
-            'source'      => $author !== '' ? $author : 'Great Signatures',
+            'source'      => $author !== '' ? $author : \App\Libraries\SiteInfo::get('site_name'),
             'image_url'   => AdminUpload::handle($this->request->getFile('image'), 'news', $existing['image_url'] ?? null),
         ];
 
