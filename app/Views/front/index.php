@@ -76,8 +76,8 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-row { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:72px; }
   .h-card { position:relative; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
   .h-card + .h-card::before { content:''; position:absolute; left:-36px; top:0; bottom:14px; width:1px; background:#d7d7d7; }
-  .h-card-img { display:block; aspect-ratio:385/174; background:#eef0f4; overflow:hidden; }
-  .h-card-img img { width:100%; height:100%; object-fit:cover; }
+  .h-card-img { display:block; aspect-ratio:16/9; background:#eef0f4; overflow:hidden; }
+  .h-card-img img { width:100%; height:100%; object-fit:cover; object-position:center 15%; }
   .h-card h3 { margin:20px 4px 0; font:400 20.8px/29px 'Roboto', Arial, sans-serif; color:#333; }
   .h-card h3 a:hover { color:#ac0204; }
   .h-card p { margin-top:22px; font:300 14.6px/25px 'Roboto', Arial, sans-serif; color:#333; text-align:justify; }

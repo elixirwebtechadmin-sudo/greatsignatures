@@ -39,7 +39,7 @@
   .card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 14px rgba(20,25,60,.06); border:1px solid #f0f0f3; transition:transform .25s ease, box-shadow .25s ease; }
   .card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(20,25,60,.13); }
   .card .img-wrap { overflow:hidden; height:190px; }
-  .card img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+  .card img { width:100%; height:100%; object-fit:cover; object-position:center 15%; transition:transform .4s ease; }
   .card:hover img { transform:scale(1.07); }
   .card-body { padding:18px 20px 22px; }
   .card h3 { font-size:18px; line-height:1.35; margin-bottom:10px; color:var(--navy); }
