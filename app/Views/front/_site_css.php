@@ -16,7 +16,6 @@
   .head-right { display:flex; align-items:center; gap:14px; }
   .head-date { font-weight:700; color:#111; }
   .head-translate { min-height:30px; display:flex; align-items:center; gap:6px; }
-  .head-translate::before { content:""; width:22px; height:22px; flex-shrink:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a73e8' d='M12.9 15.1l-2.5-2.5v-.1c1.7-1.9 3-4.2 3.7-6.5H17V4h-7V2H8v2H1v2h11.2c-.7 2-1.7 3.8-3.2 5.4-1-1.1-1.8-2.3-2.4-3.5h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5 1.4 1.4 5-5 3.1 3.1.9-2.3zm5.6-5.1h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7l1.6-4.3 1.6 4.3h-3.2z'/%3E%3C/svg%3E") center/contain no-repeat; }
   .head-translate .goog-te-gadget-simple { display:inline-flex !important; align-items:center; gap:4px; background:#fff !important; border:1px solid #bbb !important; border-radius:4px; padding:5px 10px !important; font:500 14px/1.2 'Roboto', Arial, sans-serif !important; white-space:nowrap; cursor:pointer; }
   .head-translate .goog-te-gadget-simple img { display:none; }
   .head-translate .goog-te-gadget-simple a, .head-translate .goog-te-gadget-simple span { color:#111 !important; text-decoration:none !important; border:0 !important; font:inherit !important; }
