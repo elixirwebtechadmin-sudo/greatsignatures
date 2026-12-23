@@ -13,20 +13,35 @@
 <form action="<?= base_url('admin/home-articles/sources') ?>" method="post" class="card-box mb-3">
   <?= csrf_field() ?>
   <h6 class="mb-1">What each row shows</h6>
-  <div class="text-muted small mb-3">Choose a news category to fill the row with its 3 newest articles, each opening its own page. Or keep the articles you added below.</div>
+  <div class="text-muted small mb-3">"Latest news" fills the row by itself with the 3 newest articles from your RSS feeds (Row 2 shows the next 3), updated whenever new news comes in. You can also pick one news category, or show the articles you added below.</div>
   <div class="row g-2 align-items-end">
     <?php foreach (['row1_source' => 'Layout Row 1', 'row2_source' => 'Layout Row 2'] as $field => $label): ?>
     <div class="col-md-5">
       <label class="form-label" for="<?= $field ?>"><?= $label ?></label>
       <select id="<?= $field ?>" name="<?= $field ?>" class="form-select">
-        <option value="">The articles below</option>
+        <option value="*" <?= ($site[$field] ?? '') === '*' ? 'selected' : '' ?>>Latest news from all RSS feeds (automatic)</option>
+        <option value="" <?= ($site[$field] ?? '') === '' ? 'selected' : '' ?>>The articles below</option>
         <?php foreach ($categories as $c): ?><option value="<?= esc($c, 'attr') ?>" <?= ($site[$field] ?? '') === $c ? 'selected' : '' ?>>News: <?= esc($c) ?></option><?php endforeach; ?>
       </select>
     </div>
     <?php endforeach; ?>
     <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
   </div>
-  <div class="form-text">If a category has fewer than 3 articles yet, the row keeps showing the articles below.</div>
+  <div class="form-text">If there are fewer than 3 news articles yet, the row keeps showing the articles below.</div>
+
+  <?php $now = \App\Libraries\LayoutRows::all(); ?>
+  <div class="row g-3 mt-2">
+    <?php foreach ([1, 2] as $n): ?>
+    <div class="col-md-6">
+      <div class="fw-semibold small mb-1">Showing now in Layout Row <?= $n ?>:</div>
+      <ol class="small mb-0 ps-3">
+        <?php foreach ($now[$n] as $card): ?>
+        <li><a href="<?= esc(page_url($card['link_url']), 'attr') ?>" target="_blank"><?= esc($card['title']) ?></a><?php if (!empty($card['source'])): ?> <span class="text-muted">(<?= esc($card['source']) ?>)</span><?php endif; ?></li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+    <?php endforeach; ?>
+  </div>
 </form>
 
 <div class="card-box">

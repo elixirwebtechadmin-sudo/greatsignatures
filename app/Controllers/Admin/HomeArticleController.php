@@ -83,7 +83,7 @@ class HomeArticleController extends AdminBaseController
         $data = [];
         foreach (['row1_source', 'row2_source'] as $field) {
             $value = (string) $this->request->getPost($field);
-            $data[$field] = in_array($value, $categories, true) ? $value : '';
+            $data[$field] = $value === \App\Libraries\LayoutRows::LATEST || in_array($value, $categories, true) ? $value : '';
         }
         $db->table('site_settings')->where('id', 1)->update($data);
         return redirect()->to('/admin/home-articles')->with('success', 'Layout rows updated.');
