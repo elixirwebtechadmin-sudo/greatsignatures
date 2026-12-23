@@ -60,8 +60,9 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-hero { position:relative; }
   .h-slide { display:none; position:relative; }
   .h-slide.active { display:block; }
-  .h-slide > img { width:100%; aspect-ratio:1440/604; min-height:220px; object-fit:cover; }
-  .h-hero-text { position:absolute; right:10.3%; bottom:7.5%; max-width:80%; text-align:right; font:400 clamp(30px, 6vw, 86px)/1.05 'Roboto', Arial, sans-serif; letter-spacing:-.02em; color:#333; text-shadow:0 -3px 0 rgba(253,250,250,.95); }
+  /* Short enough that the first articles show on screen without scrolling */
+  .h-slide > img { width:100%; height:clamp(190px, 29vw, 420px); object-fit:cover; object-position:center 35%; }
+  .h-hero-text { position:absolute; right:10.3%; bottom:7.5%; max-width:80%; text-align:right; font:400 clamp(26px, 5vw, 72px)/1.05 'Roboto', Arial, sans-serif; letter-spacing:-.02em; color:#333; text-shadow:0 -3px 0 rgba(253,250,250,.95); }
   .h-slide.is-text { background:var(--navy); color:#fff; padding:64px var(--side); text-align:center; }
   .h-slide.is-text .h-hero-text { position:static; max-width:none; text-align:center; color:#fff; text-shadow:none; }
   .h-slide.is-text p { margin-top:14px; font-size:20px; color:#c3cae8; }
