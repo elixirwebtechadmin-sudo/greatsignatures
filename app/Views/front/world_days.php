@@ -61,7 +61,7 @@
   ?>
   <main class="text-page">
     <h1>World Days Calendar</h1>
-    <p class="text-date">International days through the year, from the United Nations list.</p>
+    <p class="text-date">International days through the year.</p>
 
     <div class="wd-today">
       <?php if ($todays): ?>
