@@ -29,7 +29,7 @@
         <td class="text-end text-nowrap">
           <?php if ($p['is_active']): ?><a href="<?= base_url($p['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a><?php endif; ?>
           <a href="<?= base_url('admin/pages/' . $p['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/pages/' . $p['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this page? Links to it will stop working.');">
+          <form action="<?= base_url('admin/pages/' . $p['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this page? Links to it will stop working.">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

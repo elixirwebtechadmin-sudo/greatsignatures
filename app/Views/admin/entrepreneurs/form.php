@@ -12,6 +12,14 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
 <form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
 
+  <div class="card-box mb-3 d-flex align-items-center gap-3" style="border-left:5px solid #198754;">
+    <div class="form-check form-switch m-0">
+      <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="isActive" style="width:3em;height:1.5em;" <?= (!$isEdit || $entrepreneur['is_active']) ? 'checked' : '' ?>>
+      <label class="form-check-label fw-bold ms-2" for="isActive" style="font-size:17px;">Visible on site</label>
+    </div>
+    <span class="text-muted small">Untick to hide this profile from visitors without deleting it.</span>
+  </div>
+
   <div class="card-box mb-3">
     <h6 class="mb-3">Basic Info</h6>
     <div class="row g-3">
@@ -64,12 +72,6 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
       <div class="col-md-3">
         <label class="form-label">Sort Order</label>
         <input type="number" name="sort_order" class="form-control" value="<?= esc($entrepreneur['sort_order'] ?? 0) ?>">
-      </div>
-      <div class="col-md-3 d-flex align-items-end">
-        <div class="form-check">
-          <input class="form-check-input" type="checkbox" name="is_active" value="1" id="isActive" <?= (!$isEdit || $entrepreneur['is_active']) ? 'checked' : '' ?>>
-          <label class="form-check-label" for="isActive">Visible on site</label>
-        </div>
       </div>
     </div>
   </div>

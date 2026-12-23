@@ -50,7 +50,7 @@ class HomeArticleController extends AdminBaseController
             return redirect()->back()->withInput()->with('error', 'Title is required.');
         }
 
-        $image = AdminUpload::handle($this->request->getFile('image'), 'articles', $existing['image'] ?? null);
+        $image = AdminUpload::handle($this->request->getFile('image'), 'articles', AdminUpload::chosen($this->request->getPost('image_existing'), 'articles') ?? ($existing['image'] ?? null));
 
         $data = [
             'section'     => $this->request->getPost('section') ?: 'grid1',

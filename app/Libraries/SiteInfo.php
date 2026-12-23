@@ -10,7 +10,7 @@ namespace App\Libraries;
 class SiteInfo
 {
     public const DEFAULTS = [
-        'site_name'          => 'Great Signatures',
+        'site_name'          => 'World News TV',
         'logo'               => 'assets/home/logo-world-news-tv.png',
         'top_email'          => 'info@greatsignatures.com',
         'top_phone'          => '',
@@ -18,6 +18,7 @@ class SiteInfo
         'sig_banner_image'   => 'assets/home/hero-flags.jpg',
         'sig_banner_opacity' => 25,
         'sig_banner_active'  => 1,
+        'show_news_menu'     => 1,
     ];
 
     public const DEFAULT_REGIONS = [

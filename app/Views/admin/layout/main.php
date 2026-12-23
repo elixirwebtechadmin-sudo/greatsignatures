@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $title ?? 'Admin' ?> · Great Signatures Admin</title>
+<title><?= esc($title ?? 'Admin') ?> · <?= esc(\App\Libraries\SiteInfo::get('site_name')) ?> Admin</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   body { background:#f4f6fb; }
@@ -35,23 +35,24 @@
 <body>
 <div class="d-flex">
   <div class="sidebar" id="adminSidebar">
-    <div class="brand">GS · Admin</div>
+    <div class="brand"><?= esc(\App\Libraries\SiteInfo::get('site_name')) ?> · Admin</div>
     <nav class="px-2">
       <a href="<?= base_url('admin') ?>" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
       <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Business Profiles</a>
       <a href="<?= base_url('admin/my-news') ?>" class="<?= ($activeMenu ?? '') === 'own_news' ? 'active' : '' ?>">✍️ My News</a>
-      <a href="<?= base_url('admin/home-articles') ?>" class="<?= ($activeMenu ?? '') === 'home_articles' ? 'active' : '' ?>">📰 Home Articles</a>
+      <a href="<?= base_url('admin/home-articles') ?>" class="<?= ($activeMenu ?? '') === 'home_articles' ? 'active' : '' ?>">📰 Layout Rows</a>
       <a href="<?= base_url('admin/site-settings') ?>" class="<?= ($activeMenu ?? '') === 'site' ? 'active' : '' ?>">⚙️ Site Settings</a>
       <a href="<?= base_url('admin/regions') ?>" class="<?= ($activeMenu ?? '') === 'regions' ? 'active' : '' ?>">🌍 Country Tabs</a>
       <a href="<?= base_url('admin/pages') ?>" class="<?= ($activeMenu ?? '') === 'pages' ? 'active' : '' ?>">📄 Pages</a>
       <a href="<?= base_url('admin/banners') ?>" class="<?= ($activeMenu ?? '') === 'banners' ? 'active' : '' ?>">🖼️ Banners</a>
-      <a href="<?= base_url('admin/hero-banners') ?>" class="<?= ($activeMenu ?? '') === 'hero_banners' ? 'active' : '' ?>">🎬 Hero Banners</a>
+      <a href="<?= base_url('admin/hero-banners') ?>" class="<?= ($activeMenu ?? '') === 'hero_banners' ? 'active' : '' ?>">🎬 Main Banners</a>
       <a href="<?= base_url('admin/settings/promo') ?>" class="<?= ($activeMenu ?? '') === 'settings' ? 'active' : '' ?>">⚙️ Homepage Settings</a>
       <a href="<?= base_url('admin/nav-menu') ?>" class="<?= ($activeMenu ?? '') === 'nav_menu' ? 'active' : '' ?>">🧭 Nav Menu</a>
       <a href="<?= base_url('admin/footer-menu') ?>" class="<?= ($activeMenu ?? '') === 'footer_menu' ? 'active' : '' ?>">🦶 Footer Menu</a>
       <a href="<?= base_url('admin/feeds') ?>" class="<?= ($activeMenu ?? '') === 'feeds' ? 'active' : '' ?>">📡 RSS Feeds</a>
       <hr style="border-color:#243069;">
       <a href="<?= base_url() ?>" target="_blank">🌐 View Site</a>
+      <a href="<?= base_url('admin/account/password') ?>" class="<?= ($activeMenu ?? '') === 'account' ? 'active' : '' ?>">🔑 Change Password</a>
       <a href="<?= base_url('admin/logout') ?>">🚪 Logout</a>
     </nav>
   </div>
@@ -98,5 +99,50 @@
   })();
 </script>
 <?= $this->renderSection('scripts') ?>
+<!-- Warning box for deletions and other actions that cannot be undone -->
+<div id="confirmBox" class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmText" hidden>
+  <div class="confirm-card">
+    <div class="confirm-title">⚠ Warning</div>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-yes" id="confirmYes">Yes</button>
+      <button type="button" class="confirm-no" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+<style>
+  .confirm-box { position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .confirm-box[hidden] { display:none; }
+  .confirm-card { width:min(440px, 100%); background:#ff9c9c; border:4px solid #d40000; border-radius:12px; padding:22px 24px; color:#000; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .confirm-title { font-size:20px; font-weight:800; margin-bottom:8px; }
+  .confirm-card p { font-size:16px; font-weight:600; margin-bottom:18px; }
+  .confirm-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .confirm-yes { background:#000; color:#fff; border:2px solid #000; border-radius:8px; padding:9px 18px; font-weight:700; }
+  .confirm-no { background:#fff; color:#000; border:2px solid #000; border-radius:8px; padding:9px 18px; font-weight:700; }
+</style>
+<script>
+  (function () {
+    var box = document.getElementById('confirmBox'), text = document.getElementById('confirmText');
+    var yes = document.getElementById('confirmYes'), no = document.getElementById('confirmNo'), pending = null;
+    document.addEventListener('submit', function (e) {
+      var form = e.target.closest('form[data-confirm]');
+      if (!form || form.dataset.confirmed) return;
+      e.preventDefault();
+      pending = form;
+      text.textContent = form.dataset.confirm;
+      yes.textContent = /delete/i.test(form.dataset.confirm) ? 'Yes, delete' : 'Yes, continue';
+      box.hidden = false;
+      no.focus();
+    }, true);
+    function close() { box.hidden = true; pending = null; }
+    no.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+    yes.addEventListener('click', function () {
+      if (!pending) return;
+      var form = pending; form.dataset.confirmed = '1'; close(); form.submit();
+    });
+  })();
+</script>
 </body>
 </html>

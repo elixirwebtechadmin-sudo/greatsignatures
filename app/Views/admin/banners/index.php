@@ -18,7 +18,7 @@
         <td><?= $b['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
           <a href="<?= base_url('admin/banners/' . $b['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/banners/' . $b['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this banner?');">
+          <form action="<?= base_url('admin/banners/' . $b['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this banner?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

@@ -50,7 +50,7 @@ class BannerController extends AdminBaseController
             return redirect()->back()->withInput()->with('error', 'Please choose a valid banner slot.');
         }
 
-        $image = AdminUpload::handle($this->request->getFile('image'), 'banners', $existing['image'] ?? null);
+        $image = AdminUpload::handle($this->request->getFile('image'), 'banners', AdminUpload::chosen($this->request->getPost('image_existing'), 'banners') ?? ($existing['image'] ?? null));
         if (!$image) {
             return redirect()->back()->withInput()->with('error', 'A banner image is required.');
         }

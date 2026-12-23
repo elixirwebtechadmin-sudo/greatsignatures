@@ -86,7 +86,7 @@ class SiteSeeder extends Seeder
                 ['id' => 5, 'slot' => 'awards_2023', 'image' => 'assets/home/banner-awards.jpg', 'link_url' => '#', 'alt_text' => 'Entrepreneur Awards 2023', 'is_active' => 1, 'sort_order' => 1],
             ],
             'call_widget' => [
-                ['id' => 1, 'icon' => '📞', 'title' => 'Call Now for Enquiries', 'phone' => '+91 22 6984 9300', 'timing' => 'Timings: 8 am - 11 pm', 'is_active' => 1],
+                ['id' => 1, 'icon' => '📞', 'title' => 'Call Now for Enquiries', 'phone' => '+91 22 6984 9300', 'timing' => 'Timings: 8 am - 11 pm', 'is_active' => 0],
             ],
             'entrepreneurs' => [
                 ['id' => 1, 'slug' => 'sunny-roy', 'name' => 'Sunny Roy', 'designation' => 'Managing Director, Company Name', 'company_name' => 'Company Pvt. Ltd.', 'photo' => 'uploads/entrepreneurs/1787249208_9b4d03516d5f6ad01945.jpg', 'address' => 'Address, City, Country', 'phone' => '+91-XXXXXXXXXX', 'email' => 'email@example.com', 'motto' => 'Your motto or guiding quote goes here — the philosophy that drives everything you do.', 'education' => 'MBA, University Name', 'description' => 'Write a short biography here — background, career journey, vision, and what defines this person as a leader.', 'company_industry' => 'Sector / Industry Name', 'company_founded' => 'Year', 'company_hq' => 'City, Country', 'company_website' => 'www.company.com', 'is_active' => 1, 'sort_order' => 1],
@@ -118,7 +118,7 @@ class SiteSeeder extends Seeder
                 ['id' => 4, 'category' => 'Sports', 'rss_url' => 'https://www.thehindu.com/sport/feeder/default.rss', 'source_name' => 'The Hindu', 'is_active' => 1, 'sort_order' => 4],
             ],
             'footer_brand' => [
-                ['id' => 1, 'name' => 'Great', 'highlight' => 'Signatures', 'tagline' => 'Trusted names. Timeless stories.', 'newsletter_text' => '📩 Subscribe to our newsletter for weekly business insights — straight to your inbox.', 'email' => 'info@greatsignatures.com'],
+                ['id' => 1, 'name' => 'World News', 'highlight' => 'TV', 'tagline' => 'Trusted names. Timeless stories.', 'newsletter_text' => '📩 Subscribe to our newsletter for weekly business insights — straight to your inbox.', 'email' => 'info@greatsignatures.com'],
             ],
             'footer_groups' => [
                 ['id' => 1, 'title' => 'Regions', 'sort_order' => 1],
@@ -183,7 +183,7 @@ class SiteSeeder extends Seeder
                 ['id' => 3, 'parent_id' => null, 'feed_source_id' => null, 'label' => 'Calculators', 'link' => '#', 'icon' => '', 'badge_text' => '', 'is_active' => 0, 'sort_order' => 3],
                 ['id' => 4, 'parent_id' => null, 'feed_source_id' => null, 'label' => 'All Sections', 'link' => '#', 'icon' => '', 'badge_text' => '', 'is_active' => 0, 'sort_order' => 4],
                 ['id' => 5, 'parent_id' => null, 'feed_source_id' => null, 'label' => 'Customer Service', 'link' => '#', 'icon' => '', 'badge_text' => '', 'is_active' => 0, 'sort_order' => 5],
-                ['id' => 6, 'parent_id' => null, 'feed_source_id' => null, 'label' => 'Business Profiles', 'link' => '/business-profiles', 'icon' => null, 'badge_text' => 'FEATURED', 'is_active' => 1, 'sort_order' => 6],
+                ['id' => 6, 'parent_id' => null, 'feed_source_id' => null, 'label' => 'Business Profiles', 'link' => '/business-profiles', 'icon' => null, 'badge_text' => 'FEATURED', 'is_active' => 0, 'sort_order' => 6],
                 ['id' => 7, 'parent_id' => 1, 'feed_source_id' => null, 'label' => 'Global Markets Today', 'link' => '#', 'icon' => '📈', 'badge_text' => 'MOST READ', 'is_active' => 0, 'sort_order' => 1],
                 ['id' => 8, 'parent_id' => 1, 'feed_source_id' => null, 'label' => 'Stock Watch', 'link' => '#', 'icon' => '💹', 'badge_text' => null, 'is_active' => 1, 'sort_order' => 2],
                 ['id' => 9, 'parent_id' => 1, 'feed_source_id' => null, 'label' => 'Currency Rates', 'link' => '#', 'icon' => '💱', 'badge_text' => null, 'is_active' => 1, 'sort_order' => 3],

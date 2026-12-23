@@ -28,7 +28,7 @@
         <td class="text-end text-nowrap">
           <a href="<?= base_url(\App\Models\NewsFeedModel::articlePath($a)) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
           <a href="<?= base_url('admin/my-news/' . $a['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/my-news/' . $a['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this article? This cannot be undone.');">
+          <form action="<?= base_url('admin/my-news/' . $a['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this article? This cannot be undone.">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

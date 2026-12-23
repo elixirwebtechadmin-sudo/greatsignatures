@@ -35,8 +35,9 @@ $imgUrl = $isEdit && $banner['image'] ? (strpos($banner['image'],'http')===0 ? $
       </div>
       <div class="col-md-6">
         <label class="form-label">Image <?= $isEdit ? '' : '*' ?></label>
-        <input type="file" name="image" class="form-control" accept="image/*" <?= $isEdit ? '' : 'required' ?>>
+        <input type="file" name="image" class="form-control" accept="image/*">
         <?php if ($imgUrl): ?><img src="<?= esc($imgUrl) ?>" class="mt-2" style="width:200px;border-radius:8px;"><?php endif; ?>
+        <?= view('admin/_image_picker', ['field' => 'image', 'folder' => 'banners', 'current' => $banner['image'] ?? '']) ?>
       </div>
       <div class="col-md-6">
         <label class="form-label">Link URL</label>

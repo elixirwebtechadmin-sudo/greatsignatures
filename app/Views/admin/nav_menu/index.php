@@ -6,6 +6,17 @@
   <a href="<?= base_url('admin/nav-menu/create') ?>" class="btn btn-primary btn-sm">+ Add Menu Item</a>
 </div>
 
+<?php $newsOn = (bool) \App\Libraries\SiteInfo::get('show_news_menu'); ?>
+<div class="card-box mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+  <div><b>News</b> <span class="text-muted small">(made automatically from your RSS feeds: one entry per category, plus the latest headlines)</span>
+    <span class="badge <?= $newsOn ? 'bg-success' : 'bg-secondary' ?> ms-1"><?= $newsOn ? 'Showing' : 'Hidden' ?></span></div>
+  <form action="<?= base_url('admin/nav-menu/news-menu') ?>" method="post">
+    <?= csrf_field() ?>
+    <input type="hidden" name="show" value="<?= $newsOn ? '0' : '1' ?>">
+    <button class="btn btn-sm <?= $newsOn ? 'btn-outline-secondary' : 'btn-outline-success' ?>"><?= $newsOn ? 'Switch off' : 'Switch on' ?></button>
+  </form>
+</div>
+
 <div class="card-box">
   <table class="table align-middle">
     <thead><tr><th>Label</th><th>Type</th><th>Link</th><th>Badge</th><th>Order</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
@@ -19,8 +30,9 @@
         <td><?= (int)$i['sort_order'] ?></td>
         <td><?= $i['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
+          <?= view('admin/_link_actions', ['link' => $i['link'], 'label' => $i['label'], 'type' => 'nav_item', 'id' => $i['id']]) ?>
           <a href="<?= base_url('admin/nav-menu/' . $i['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/nav-menu/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this menu item?');">
+          <form action="<?= base_url('admin/nav-menu/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this menu item?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

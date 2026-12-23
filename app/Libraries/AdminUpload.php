@@ -65,9 +65,36 @@ class AdminUpload
         $newName = time() . '_' . bin2hex(random_bytes(10)) . '.' . self::extension($file);
         $file->move($targetDir, $newName);
 
-        self::deleteOld($existing);
-
+        // The previous photo is kept, so it can be chosen again later (see library())
         return 'uploads/' . $folder . '/' . $newName;
+    }
+
+    /**
+     * Photos uploaded before to this folder, newest first, plus the site's built-in
+     * design photos for homepage folders. Lets the admin reuse an old photo.
+     */
+    public static function library(string $folder, int $limit = 80): array
+    {
+        $files = [];
+        foreach (glob(FCPATH . 'uploads/' . $folder . '/*.{jpg,jpeg,png,gif,webp,avif}', GLOB_BRACE) ?: [] as $path) {
+            $files['uploads/' . $folder . '/' . basename($path)] = filemtime($path);
+        }
+        arsort($files);
+        $list = array_keys($files);
+
+        if (in_array($folder, ['banners', 'articles', 'hero', 'site'], true)) {
+            foreach (glob(FCPATH . 'assets/home/{hero,article,banner,special}-*.jpg', GLOB_BRACE) ?: [] as $path) {
+                $list[] = 'assets/home/' . basename($path);
+            }
+        }
+        return array_slice($list, 0, $limit);
+    }
+
+    /** The old photo picked in the form, if it really is one of library($folder) */
+    public static function chosen(?string $path, string $folder): ?string
+    {
+        $path = trim((string) $path);
+        return $path !== '' && in_array($path, self::library($folder, 1000), true) ? $path : null;
     }
 
     private static function extension(UploadedFile $file): ?string

@@ -69,7 +69,18 @@ class PageController extends AdminBaseController
         if (!(new PageModel())->ready()) {
             return redirect()->to('/admin/pages');
         }
-        return $this->adminView('admin/pages/form', ['page' => $page]);
+        // Coming from "+ Page content" on a footer or menu link
+        $from = [];
+        foreach (['footer_item', 'nav_item'] as $type) {
+            if ($id = (int) $this->request->getGet($type)) {
+                $from = ['type' => $type, 'id' => $id];
+            }
+        }
+        return $this->adminView('admin/pages/form', [
+            'page'    => $page,
+            'from'    => $from,
+            'prefill' => $page ? [] : ['title' => (string) $this->request->getGet('title'), 'slug' => (string) $this->request->getGet('slug')],
+        ]);
     }
 
     private function save(?array $existing)
@@ -97,7 +108,11 @@ class PageController extends AdminBaseController
         };
         if ($error !== null) {
             // To the form itself, not back(): another open tab must not lose the text
-            return redirect()->to($existing ? "/admin/pages/{$id}/edit" : '/admin/pages/create')->withInput()->with('error', $error);
+            $back = '/admin/pages/create';
+            if (in_array($this->request->getPost('from_type'), ['footer_item', 'nav_item'], true)) {
+                $back .= '?' . http_build_query([$this->request->getPost('from_type') => (int) $this->request->getPost('from_id')]);
+            }
+            return redirect()->to($existing ? "/admin/pages/{$id}/edit" : $back)->withInput()->with('error', $error);
         }
 
         $data = [
@@ -107,6 +122,14 @@ class PageController extends AdminBaseController
             'is_active' => $this->request->getPost('is_active') ? 1 : 0,
         ];
         $existing ? $model->update($id, $data) : $model->insert($data);
+
+        // Made from a footer or menu link: that link now opens the page
+        $tables = ['footer_item' => 'footer_menu', 'nav_item' => 'nav_menu'];
+        $type   = (string) $this->request->getPost('from_type');
+        if (!$existing && isset($tables[$type]) && ($itemId = (int) $this->request->getPost('from_id'))) {
+            db_connect()->table($tables[$type])->where('id', $itemId)->update(['link' => '/' . $slug]);
+            return redirect()->to($type === 'footer_item' ? '/admin/footer-menu' : '/admin/nav-menu')->with('success', 'Page saved, and the link now opens it.');
+        }
 
         return redirect()->to('/admin/pages')->with('success', 'Page saved.');
     }

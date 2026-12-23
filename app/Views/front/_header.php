@@ -11,7 +11,10 @@ $phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
       <?php if ($site['top_email']): ?><a href="mailto:<?= esc($site['top_email'], 'attr') ?>"><span aria-hidden="true">✉</span> <?= esc($site['top_email']) ?></a><?php endif; ?>
       <?php if ($phone): ?><a href="tel:<?= esc($phone, 'attr') ?>"><span aria-hidden="true">☎</span> <?= esc($site['top_phone']) ?></a><?php endif; ?>
     </div>
-    <span class="head-date"><?= esc($today) ?></span>
+    <div class="head-right">
+      <span class="head-date"><?= esc($today) ?></span>
+      <div id="google_translate_element" class="head-translate" aria-label="Choose a language"></div>
+    </div>
   </div>
 
   <div class="head-in head-main">
@@ -23,7 +26,7 @@ $phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
         <span class="logo-text"><?= esc($site['site_name']) ?></span>
       <?php endif; ?>
     </a>
-    <button class="menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <?php if ($nav): ?><button class="menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span><span></span></button><?php endif; ?>
   </div>
 
   <?php if ($regions = \App\Libraries\SiteInfo::regions()): ?>
@@ -41,13 +44,30 @@ $phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
   </div>
   <?php endif; ?>
 
+  <?php if ($nav): ?>
   <div class="sector-bar">
     <?= view('front/_nav', ['nav' => $nav]) ?>
   </div>
+  <?php else: ?>
+  <div class="sector-bar is-empty"></div>
+  <?php endif; ?>
 </header>
+<script>
+  // Language menu (Google Translate), like onlinenewsmedia.in
+  function gsTranslateInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,hi,bn,ta,te,mr,gu,kn,ml,pa,ur,or,as,ar,fr,de,es,pt,ru,zh-CN,ja',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=gsTranslateInit" defer></script>
 <script>
   (function () {
     var menu = document.getElementById('navMenu'), button = document.getElementById('menuToggle');
+    if (!menu || !button) return;
     var small = window.matchMedia('(max-width:1100px)');
 
     function setOpen(open) {

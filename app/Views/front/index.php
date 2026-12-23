@@ -189,13 +189,6 @@ $banner = static function (?array $b, string $class) use ($img) {
   </section>
   <?php endif; ?>
 
-  <?php if (!empty($call['is_active'])): ?>
-  <div class="float-call-widget">
-    <button class="call-close" type="button" aria-label="Close">✕</button>
-    <div class="call-icon"><?= esc($call['icon'] ?? '📞') ?></div>
-    <div class="call-text"><?= esc($call['title'] ?? '') ?><b><?= esc($call['phone'] ?? '') ?></b><?= esc($call['timing'] ?? '') ?></div>
-  </div>
-  <?php endif; ?>
 
   <main class="h-wrap">
 
@@ -262,7 +255,7 @@ $banner = static function (?array $b, string $class) use ($img) {
   ]) ?>
 
   <script>
-    document.querySelectorAll('.promo-close, .call-close').forEach(function (b) {
+    document.querySelectorAll('.promo-close').forEach(function (b) {
       b.addEventListener('click', function () { b.parentElement.style.display = 'none'; });
     });
 

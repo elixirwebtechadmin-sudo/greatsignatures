@@ -88,6 +88,17 @@ class NavMenuController extends AdminBaseController
         return redirect()->to('/admin/nav-menu')->with('success', 'Menu item saved.');
     }
 
+    /** The "News" menu is built from the RSS feeds, so it has its own switch */
+    public function newsMenu()
+    {
+        $db = db_connect();
+        if (!$db->fieldExists('show_news_menu', 'site_settings')) {
+            return redirect()->to('/admin/nav-menu')->with('error', 'The database needs an update first: see the Dashboard.');
+        }
+        $db->table('site_settings')->where('id', 1)->update(['show_news_menu' => $this->request->getPost('show') ? 1 : 0]);
+        return redirect()->to('/admin/nav-menu')->with('success', 'News menu ' . ($this->request->getPost('show') ? 'switched on.' : 'switched off.'));
+    }
+
     public function delete(int $id)
     {
         // children of this item become top-level rather than orphaned/deleted

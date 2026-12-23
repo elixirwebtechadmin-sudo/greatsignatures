@@ -10,7 +10,7 @@
     <div class="nav-item<?= $children ? ' has-children' : '' ?>">
       <a href="<?= esc($link) ?>"><?= esc($item['label']) ?></a>
       <?php if ($children): ?>
-      <div class="dropdown-panel"<?= !empty($item['live']) ? ' data-live="' . esc($item['live'], 'attr') . '"' : '' ?>>
+      <div class="dropdown-panel<?= count($children) > 8 ? ' is-wide' : '' ?>"<?= !empty($item['live']) ? ' data-live="' . esc($item['live'], 'attr') . '"' : '' ?>>
         <?php if ($needsOwnLink): ?>
           <a class="dd-item small-only" href="<?= esc($link) ?>"><span class="dd-icon">→</span><span class="dd-label">All <?= esc($item['label']) ?></span></a>
         <?php endif; ?>

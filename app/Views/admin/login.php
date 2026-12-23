@@ -12,7 +12,7 @@
 <body>
   <div class="login-card">
     <h4 class="mb-1" style="color:#0b1440;">Admin Login</h4>
-    <p class="text-muted small mb-4">Great Signatures</p>
+    <p class="text-muted small mb-4"><?= esc(\App\Libraries\SiteInfo::get('site_name')) ?></p>
 
     <?php if (session()->getFlashdata('error')): ?>
       <div class="alert alert-danger py-2"><?= esc(session()->getFlashdata('error')) ?></div>

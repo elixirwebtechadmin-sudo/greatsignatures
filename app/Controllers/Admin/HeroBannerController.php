@@ -28,7 +28,7 @@ class HeroBannerController extends AdminBaseController
     {
         $banner = (new HeroBannerModel())->find($id);
         if (!$banner) {
-            return redirect()->to('/admin/hero-banners')->with('error', 'Hero slide not found.');
+            return redirect()->to('/admin/hero-banners')->with('error', 'Main banner not found.');
         }
         return $this->adminView('admin/hero_banners/form', ['banner' => $banner]);
     }
@@ -52,14 +52,14 @@ class HeroBannerController extends AdminBaseController
         $backgroundImage = AdminUpload::handle(
             $this->request->getFile('background_image'),
             'hero',
-            $existing['background_image'] ?? null
+            AdminUpload::chosen($this->request->getPost('background_image_existing'), 'hero') ?? ($existing['background_image'] ?? null)
         );
 
         // image = the small illustration/icon graphic on the right side
         $image = AdminUpload::handle(
             $this->request->getFile('image'),
             'hero',
-            $existing['image'] ?? null
+            AdminUpload::chosen($this->request->getPost('image_existing'), 'hero') ?? ($existing['image'] ?? null)
         );
 
         $data = [
@@ -86,13 +86,13 @@ class HeroBannerController extends AdminBaseController
             $model->insert($data);
         }
 
-        return redirect()->to('/admin/hero-banners')->with('success', 'Hero slide saved.');
+        return redirect()->to('/admin/hero-banners')->with('success', 'Main banner saved.');
     }
 
     public function delete(int $id)
     {
         (new HeroBannerModel())->delete($id);
-        return redirect()->to('/admin/hero-banners')->with('success', 'Hero slide deleted.');
+        return redirect()->to('/admin/hero-banners')->with('success', 'Main banner deleted.');
     }
 
     /** AJAX: toggle active/inactive without a full page reload */

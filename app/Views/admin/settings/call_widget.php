@@ -2,9 +2,8 @@
 <?= $this->section('content') ?>
 
 <ul class="nav nav-tabs mb-3">
-  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/hero-banners') ?>">Hero Banners</a></li>
+  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/hero-banners') ?>">Main Banners</a></li>
   <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/promo') ?>">Promo Strip</a></li>
-  <li class="nav-item"><a class="nav-link active" href="<?= base_url('admin/settings/call-widget') ?>">Call Widget</a></li>
   <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/footer-brand') ?>">Footer Brand</a></li>
 </ul>
 

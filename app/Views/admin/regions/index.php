@@ -29,7 +29,7 @@
         <td><span class="badge <?= $r['is_active'] ? 'bg-success' : 'bg-secondary' ?>"><?= $r['is_active'] ? 'Visible' : 'Hidden' ?></span></td>
         <td class="text-end text-nowrap">
           <a href="<?= base_url('admin/regions/' . $r['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/regions/' . $r['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this tab?');">
+          <form action="<?= base_url('admin/regions/' . $r['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this tab?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

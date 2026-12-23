@@ -8,7 +8,7 @@ $bgUrl  = $isEdit && !empty($banner['background_image']) ? (strpos($banner['back
 $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')===0 ? $banner['image'] : base_url($banner['image'])) : null;
 ?>
 
-<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Hero Slide</h5>
+<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Main Banner</h5>
 
 <form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
@@ -78,8 +78,9 @@ $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')
     <div class="col-lg-5">
       <div class="card-box mb-3">
         <label class="form-label">Background Image <?= $isEdit ? '' : '*' ?></label>
-        <div class="form-text mb-2">Full-bleed photo behind the entire hero section (recommended 1600×700px, dark/navy toned photos work best since white text sits on top).</div>
-        <input type="file" name="background_image" class="form-control" accept="image/*" <?= $isEdit ? '' : 'required' ?>>
+        <div class="form-text mb-2">Wide photo across the top of the homepage (at least 1600 × 500 pixels). The Tag text is shown over it.</div>
+        <input type="file" name="background_image" class="form-control" accept="image/*">
+        <?= view('admin/_image_picker', ['field' => 'background_image', 'folder' => 'hero', 'current' => $banner['background_image'] ?? '']) ?>
         <?php if ($bgUrl): ?>
           <img src="<?= esc($bgUrl) ?>" class="mt-2" style="width:100%;height:140px;object-fit:cover;border-radius:8px;">
         <?php endif; ?>
@@ -89,6 +90,7 @@ $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')
         <label class="form-label">Illustration / Icon Image</label>
         <div class="form-text mb-2">The smaller graphic shown on the right side of the slide (e.g. shield icon, product photo).</div>
         <input type="file" name="image" class="form-control" accept="image/*">
+        <?= view('admin/_image_picker', ['field' => 'image', 'folder' => 'hero', 'current' => $banner['image'] ?? '']) ?>
         <?php if ($imgUrl): ?>
           <img src="<?= esc($imgUrl) ?>" class="mt-2" style="width:160px;height:160px;object-fit:cover;border-radius:8px;">
         <?php endif; ?>
@@ -114,7 +116,7 @@ $imgUrl = $isEdit && !empty($banner['image']) ? (strpos($banner['image'],'http')
   </div>
 
   <div class="mt-3">
-    <button class="btn btn-primary"><?= $isEdit ? 'Update' : 'Save' ?> Hero Slide</button>
+    <button class="btn btn-primary"><?= $isEdit ? 'Update' : 'Save' ?> Main Banner</button>
     <a href="<?= base_url('admin/hero-banners') ?>" class="btn btn-outline-secondary">Cancel</a>
   </div>
 </form>

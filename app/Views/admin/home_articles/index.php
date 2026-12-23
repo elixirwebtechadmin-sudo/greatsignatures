@@ -13,13 +13,13 @@
       <?php foreach ($articles as $a): ?>
       <tr>
         <td><?php if ($a['image']): ?><img class="thumb" src="<?= esc(strpos($a['image'],'http')===0 ? $a['image'] : base_url($a['image'])) ?>"><?php endif; ?></td>
-        <td><span class="badge bg-info text-dark"><?= esc($a['section']) ?></span></td>
+        <td><span class="badge bg-info text-dark"><?= esc(['grid1' => 'Layout Row 1', 'grid2' => 'Layout Row 2'][$a['section']] ?? $a['section']) ?></span></td>
         <td><?= esc($a['title']) ?></td>
         <td><?= (int)$a['sort_order'] ?></td>
         <td><?= $a['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
           <a href="<?= base_url('admin/home-articles/' . $a['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/home-articles/' . $a['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this article?');">
+          <form action="<?= base_url('admin/home-articles/' . $a['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this article?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

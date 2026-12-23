@@ -48,6 +48,13 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
     $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
 
+    // Own password
+    $routes->get('account/password', 'Admin\AccountController::password');
+    $routes->post('account/password/update', 'Admin\AccountController::passwordUpdate');
+
+    // Automatic News menu on/off
+    $routes->post('nav-menu/news-menu', 'Admin\NavMenuController::newsMenu');
+
     // Logo, top bar, profile banner
     $routes->get('site-settings', 'Admin\SiteSettingsController::index');
     $routes->post('site-settings/update', 'Admin\SiteSettingsController::update');

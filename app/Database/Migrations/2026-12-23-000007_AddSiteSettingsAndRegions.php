@@ -38,7 +38,7 @@ class AddSiteSettingsAndRegions extends Migration
         $now = date('Y-m-d H:i:s');
         if ($this->db->table('site_settings')->countAllResults() === 0) {
             $email = $this->db->tableExists('footer_brand') ? $this->db->table('footer_brand')->select('email')->get()->getRow('email') : null;
-            $this->db->table('site_settings')->insert(['id' => 1, 'top_email' => $email ?: SiteInfo::DEFAULTS['top_email'], 'updated_at' => $now] + SiteInfo::DEFAULTS);
+            $this->db->table('site_settings')->insert(['id' => 1, 'top_email' => $email ?: SiteInfo::DEFAULTS['top_email'], 'updated_at' => $now] + array_diff_key(SiteInfo::DEFAULTS, ['show_news_menu' => 1]));
         }
         if ($this->db->table('regions')->countAllResults() === 0) {
             foreach (SiteInfo::DEFAULT_REGIONS as $i => $region) {

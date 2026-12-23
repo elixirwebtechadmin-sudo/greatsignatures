@@ -2,9 +2,8 @@
 <?= $this->section('content') ?>
 
 <ul class="nav nav-tabs mb-3">
-  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/hero-banners') ?>">Hero Banners</a></li>
+  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/hero-banners') ?>">Main Banners</a></li>
   <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/promo') ?>">Promo Strip</a></li>
-  <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/settings/call-widget') ?>">Call Widget</a></li>
   <li class="nav-item"><a class="nav-link active" href="<?= base_url('admin/settings/footer-brand') ?>">Footer Brand</a></li>
 </ul>
 
@@ -63,7 +62,7 @@
         </td>
         <td class="text-end">
           <button type="submit" form="social-<?= $s['id'] ?>" class="btn btn-sm btn-outline-primary">Save</button>
-          <form action="<?= base_url('admin/settings/footer-brand/social/' . $s['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this social link?');">
+          <form action="<?= base_url('admin/settings/footer-brand/social/' . $s['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this social link?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>
@@ -114,7 +113,7 @@
           <td class="text-end">
             <button class="btn btn-sm btn-outline-primary">Save</button>
         </form>
-            <form action="<?= base_url('admin/settings/footer-brand/legal/' . $l['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this legal link?');">
+            <form action="<?= base_url('admin/settings/footer-brand/legal/' . $l['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this legal link?">
               <?= csrf_field() ?>
               <button class="btn btn-sm btn-outline-danger">Delete</button>
             </form>

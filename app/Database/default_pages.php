@@ -9,7 +9,7 @@ return [
         'slug'    => 'privacy-policy',
         'title'   => 'Privacy Policy',
         'content' => <<<'TEXT'
-This policy explains what information Great Signatures ("we", "us") handles when you use this website, and what choices you have.
+This policy explains what information World News TV ("we", "us") handles when you use this website, and what choices you have.
 
 ## Information we collect
 You can read this website without creating an account or giving us your name.
@@ -25,7 +25,7 @@ You can read this website without creating an account or giving us your name.
 We do not sell your personal information.
 
 ## Cookies
-Our public pages do not set cookies, and we do not use advertising or analytics trackers. Our staff login area uses cookies that are needed to keep the login secure.
+We do not use advertising or analytics trackers. The language menu at the top of each page is provided by Google Translate: it loads from Google, which receives technical information such as your IP address and may set cookies, especially when you choose a language. Our staff login area uses cookies that are needed to keep the login secure.
 
 ## Other services
 Some parts of our pages come from other companies. Fonts are loaded from Google Fonts, and news photos are loaded from the news publisher's servers. When your browser loads them, those companies receive technical information such as your IP address. They handle it under their own privacy policies.
@@ -54,7 +54,7 @@ TEXT,
         'slug'    => 'terms',
         'title'   => 'Terms Of Use',
         'content' => <<<'TEXT'
-These terms apply when you use the Great Signatures website. If you do not agree with them, please do not use the website.
+These terms apply when you use the World News TV website. If you do not agree with them, please do not use the website.
 
 ## Using this website
 You may read, share links to and print pages of this website for your own personal use. You may not:
@@ -63,7 +63,7 @@ You may read, share links to and print pages of this website for your own person
 - Copy large parts of the website, or collect content or contact details from it with automated tools, without our written permission
 
 ## Our content
-Text, design and logos created by Great Signatures belong to us or to the people who gave us permission to use them. Please ask us before republishing them.
+Text, design and logos created by World News TV belong to us or to the people who gave us permission to use them. Please ask us before republishing them.
 
 ## News from other publishers
 Some news items are headlines, short summaries and photos supplied by other publishers through their news feeds. The publisher is named on each item, and we link to the full story on its website. The rights in that content belong to the publisher.
@@ -94,7 +94,7 @@ TEXT,
         'slug'    => 'media-inquiries',
         'title'   => 'Media Inquiries',
         'content' => <<<'TEXT'
-Journalists, publishers and event organisers are welcome to contact Great Signatures.
+Journalists, publishers and event organisers are welcome to contact World News TV.
 
 ## Contact
 Email info@greatsignatures.com with the subject "Media inquiry".
@@ -119,15 +119,15 @@ TEXT,
         'slug'    => 'about-us',
         'title'   => 'About Us',
         'content' => <<<'TEXT'
-Great Signatures is a website about business and the people behind it. Our motto is "Trusted names. Timeless stories."
+World News TV is a website about business and the people behind it. Our motto is "Trusted names. Timeless stories."
 
 ## What you will find here
 - Business profiles: the story of each business leader, including their career, company, achievements, awards and special moments
 - News: national, world, business and sports headlines, with a link to the original publisher for the full story
-- Our own articles, written for Great Signatures
+- Our own articles, written for World News TV
 
 ## How we handle news
-When a news item comes from another publisher, we name that publisher and link to its website. Articles of our own carry the name of their author or Great Signatures.
+When a news item comes from another publisher, we name that publisher and link to its website. Articles of our own carry the name of their author or World News TV.
 
 ## Corrections
 We want our profiles and articles to be right. If you notice a mistake, write to info@greatsignatures.com and tell us which page it is on.
@@ -140,7 +140,7 @@ TEXT,
         'slug'    => 'contact-us',
         'title'   => 'Contact Us',
         'content' => <<<'TEXT'
-The best way to reach Great Signatures is by email: info@greatsignatures.com
+The best way to reach World News TV is by email: info@greatsignatures.com
 
 Please use one of these subjects, so that your message gets to the right person.
 - "Profile": suggest someone for a business profile, or ask us to correct, update or remove a profile

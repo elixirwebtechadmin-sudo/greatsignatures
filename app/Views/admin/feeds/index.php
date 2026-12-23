@@ -21,7 +21,7 @@
         <td><?= $f['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Off</span>' ?></td>
         <td class="text-end">
           <a href="<?= base_url('admin/feeds/' . $f['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/feeds/' . $f['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this feed source?');">
+          <form action="<?= base_url('admin/feeds/' . $f['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this feed source?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

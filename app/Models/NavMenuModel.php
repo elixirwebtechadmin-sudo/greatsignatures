@@ -81,7 +81,8 @@ class NavMenuModel extends Model
                 $extra[$url] = ['label' => $feed['category'], 'link' => $url, 'icon' => '📰'];
             }
         }
-        if ($extra === []) {
+        // The automatic News menu can be switched off in Admin > Nav Menu
+        if ($extra === [] || !\App\Libraries\SiteInfo::get('show_news_menu')) {
             return $tree;
         }
 

@@ -1,13 +1,15 @@
 <?= $this->extend('admin/layout/main') ?>
 <?= $this->section('content') ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-1">
   <h5 class="m-0">Footer Menu</h5>
   <div>
     <a href="<?= base_url('admin/footer-menu/groups/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Column</a>
     <a href="<?= base_url('admin/footer-menu/items/create') ?>" class="btn btn-primary btn-sm">+ Add Link</a>
   </div>
 </div>
+
+<p class="text-muted small mb-3">For each link: <b>View</b> opens it on the website, and <b>Page content</b> lets you write the page it opens (or add it if there is none yet).</p>
 
 <div class="card-box mb-4">
   <h6 class="mb-3">Footer Columns</h6>
@@ -20,7 +22,7 @@
         <td><?= (int) $g['sort_order'] ?></td>
         <td class="text-end">
           <a href="<?= base_url('admin/footer-menu/groups/' . $g['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/footer-menu/groups/' . $g['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this column and all its links?');">
+          <form action="<?= base_url('admin/footer-menu/groups/' . $g['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this column and all its links?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>
@@ -41,12 +43,13 @@
       <tr>
         <td><?= esc($groupsById[$i['group_id']]['title'] ?? '—') ?></td>
         <td><?= esc($i['icon']) ?> <?= esc($i['label']) ?></td>
-        <td class="small"><?= esc($i['link']) ?></td>
+        <td class="small"><?= $i['link'] && $i['link'] !== '#' ? esc($i['link']) : '<span class="text-danger">No link yet</span>' ?></td>
         <td><?= (int) $i['sort_order'] ?></td>
         <td><?= $i['is_active'] ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Hidden</span>' ?></td>
         <td class="text-end">
+          <?= view('admin/_link_actions', ['link' => $i['link'], 'label' => $i['label'], 'type' => 'footer_item', 'id' => $i['id']]) ?>
           <a href="<?= base_url('admin/footer-menu/items/' . $i['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary">Edit</a>
-          <form action="<?= base_url('admin/footer-menu/items/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Delete this footer link?');">
+          <form action="<?= base_url('admin/footer-menu/items/' . $i['id'] . '/delete') ?>" method="post" class="d-inline" data-confirm="Delete this footer link?">
             <?= csrf_field() ?>
             <button class="btn btn-sm btn-outline-danger">Delete</button>
           </form>

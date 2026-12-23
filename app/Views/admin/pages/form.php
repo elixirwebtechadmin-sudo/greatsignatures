@@ -4,7 +4,7 @@
 <?php
 $isEdit = !empty($page);
 $action = $isEdit ? '/admin/pages/' . $page['id'] . '/update' : '/admin/pages/store';
-$value  = static fn (string $field) => esc(old($field, $page[$field] ?? '', false));
+$value  = static fn (string $field) => esc(old($field, $page[$field] ?? ($prefill[$field] ?? ''), false));
 // After an error, an unticked box must stay unticked
 $active = old('title') !== null ? (bool) old('is_active') : (!$isEdit || $page['is_active']);
 ?>
@@ -13,6 +13,11 @@ $active = old('title') !== null ? (bool) old('is_active') : (!$isEdit || $page['
 
 <form action="<?= base_url($action) ?>" method="post">
   <?= csrf_field() ?>
+  <?php if (!empty($from)): ?>
+    <input type="hidden" name="from_type" value="<?= esc($from['type'], 'attr') ?>">
+    <input type="hidden" name="from_id" value="<?= (int) $from['id'] ?>">
+    <div class="alert alert-info py-2">When you save, the <?= $from['type'] === 'footer_item' ? 'footer' : 'menu' ?> link will open this page.</div>
+  <?php endif; ?>
   <div class="card-box">
     <div class="row g-3">
       <div class="col-md-6">
