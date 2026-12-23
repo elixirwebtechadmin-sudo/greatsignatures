@@ -53,6 +53,12 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('enquiries/(:num)/read', 'Admin\EnquiryAdminController::read/$1');
     $routes->post('enquiries/(:num)/delete', 'Admin\EnquiryAdminController::delete/$1');
 
+    // Boxes under the World Days strip
+    $routes->get('event-boxes', 'Admin\EventBoxController::index');
+    $routes->post('event-boxes/store', 'Admin\EventBoxController::store');
+    $routes->post('event-boxes/(:num)/update', 'Admin\EventBoxController::update/$1');
+    $routes->post('event-boxes/(:num)/delete', 'Admin\EventBoxController::delete/$1');
+
     // International days calendar
     $routes->get('world-days', 'Admin\WorldDayController::index');
     $routes->post('world-days/store', 'Admin\WorldDayController::store');

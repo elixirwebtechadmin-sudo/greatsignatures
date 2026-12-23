@@ -104,6 +104,13 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-special h2 a { color:inherit; }
   .h-special h2 a:hover { text-decoration:underline; text-underline-offset:4px; }
 
+  /* Event boxes under the World Days strip */
+  .h-events { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+  .h-event { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:18px 22px; background:#001137; color:#fff; border-left:6px solid var(--gold); font:400 15px/1.5 'Roboto', Arial, sans-serif; }
+  .h-event-text { color:#d5dbf3; }
+  .h-event .h-days-more { margin-left:0; margin-top:auto; color:#ffd84d; }
+  .h-event:hover .h-days-more { text-decoration:underline; }
+
   /* Breaking news ticker under the main banner */
   .h-breaking { display:flex; align-items:stretch; background:#fff; border-top:3px solid #c81212; border-bottom:1px solid #ddd; font-family:'Roboto', Arial, sans-serif; overflow:hidden; }
   .h-breaking-label { flex-shrink:0; display:flex; align-items:center; padding:0 22px; background:#c81212; color:#fff; font-weight:700; font-size:17px; text-transform:uppercase; letter-spacing:.3px; white-space:nowrap; }
@@ -248,6 +255,20 @@ $banner = static function (?array $b, string $class) use ($img) {
       <?php foreach ($soon as $d): ?><span class="h-day"><b><?= esc($W::label($d)) ?></b> <?= esc($d['name']) ?></span><?php endforeach; ?>
       <span class="h-days-more">Full calendar</span>
     </a>
+    <?php endif; ?>
+
+    <?php $eventBoxes = db_connect()->tableExists('event_boxes') ? db_connect()->table('event_boxes')->where('is_active', 1)->orderBy('sort_order')->orderBy('id')->get()->getResultArray() : []; ?>
+    <?php if ($eventBoxes): ?>
+    <div class="h-events">
+      <?php foreach ($eventBoxes as $box): ?>
+        <?php $boxLink = trim((string) $box['link']); $external = preg_match('~^https?://~i', $boxLink); ?>
+        <a class="h-event" href="<?= esc($boxLink !== '' ? page_url($boxLink) : '#') ?>"<?= $external ? ' target="_blank" rel="noopener"' : '' ?>>
+          <span class="h-days-label"><?= esc($box['title']) ?></span>
+          <?php if ($box['text'] !== ''): ?><span class="h-event-text"><?= esc($box['text']) ?></span><?php endif; ?>
+          <?php if ($box['button_text'] !== ''): ?><span class="h-days-more"><?= esc($box['button_text']) ?></span><?php endif; ?>
+        </a>
+      <?php endforeach; ?>
+    </div>
     <?php endif; ?>
 
     <?= $banner($wtmBanner, 'is-framed') ?>
