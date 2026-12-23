@@ -104,6 +104,24 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-special h2 a { color:inherit; }
   .h-special h2 a:hover { text-decoration:underline; text-underline-offset:4px; }
 
+  /* Breaking news ticker under the main banner */
+  .h-breaking { display:flex; align-items:stretch; background:#fff; border-top:3px solid #c81212; border-bottom:1px solid #ddd; font-family:'Roboto', Arial, sans-serif; overflow:hidden; }
+  .h-breaking-label { flex-shrink:0; display:flex; align-items:center; padding:0 22px; background:#c81212; color:#fff; font-weight:700; font-size:17px; text-transform:uppercase; letter-spacing:.3px; white-space:nowrap; }
+  .h-breaking-track { flex:1; min-width:0; overflow:hidden; }
+  .h-breaking-list { display:flex; width:max-content; animation:h-ticker 90s linear infinite; }
+  .h-breaking:hover .h-breaking-list, .h-breaking:focus-within .h-breaking-list { animation-play-state:paused; }
+  .h-breaking-list a { display:block; padding:14px 26px; font-size:16px; font-weight:500; color:#111; white-space:nowrap; border-right:1px solid #ddd; }
+  .h-breaking-list a:hover { color:#c81212; text-decoration:underline; }
+  @keyframes h-ticker { to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .h-breaking-list { animation:none; }
+    .h-breaking-track { overflow-x:auto; }
+  }
+  @media (max-width:700px) {
+    .h-breaking-label { padding:0 12px; font-size:13px; }
+    .h-breaking-list a { padding:12px 18px; font-size:15px; }
+  }
+
   /* World days strip */
   .h-days { margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; padding:16px 22px; background:#001137; color:#fff; border-left:6px solid var(--gold); font:400 15px/1.4 'Roboto', Arial, sans-serif; }
   .h-days:hover .h-days-more { text-decoration:underline; }
@@ -200,6 +218,19 @@ $banner = static function (?array $b, string $class) use ($img) {
   </section>
   <?php endif; ?>
 
+  <?php $breaking = (new \App\Models\NewsFeedModel())->orderBy('pub_date', 'DESC')->orderBy('id', 'DESC')->findAll(12); ?>
+  <?php if ($breaking): ?>
+  <div class="h-breaking" aria-label="Breaking news">
+    <span class="h-breaking-label">Breaking News</span>
+    <div class="h-breaking-track">
+      <div class="h-breaking-list">
+        <?php for ($copy = 0; $copy < 2; $copy++): /* twice, so the scroll loops without a gap */ ?>
+          <?php foreach ($breaking as $b): ?><a href="<?= esc(page_url(\App\Models\NewsFeedModel::articlePath($b))) ?>"<?= $copy ? ' aria-hidden="true" tabindex="-1"' : '' ?>><?= esc($b['title']) ?></a><?php endforeach; ?>
+        <?php endfor; ?>
+      </div>
+    </div>
+  </div>
+  <?php endif; ?>
 
   <main class="h-wrap">
 
