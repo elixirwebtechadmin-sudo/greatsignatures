@@ -14,8 +14,8 @@ use App\Models\NewsFeedModel;
  */
 class FeedImporter
 {
-    /** Minimum seconds between two fetches (300 = 5 minutes) */
-    public const INTERVAL = 300;
+    /** Minimum seconds between two fetches (120 = 2 minutes) */
+    public const INTERVAL = 120;
 
     /** How many feeds are fetched each time (the rest follow on the next runs) */
     public const FEEDS_PER_RUN = 6;
@@ -153,7 +153,7 @@ class FeedImporter
         if ($title === '' || !preg_match('#^https?://#i', $link)) {
             return false;
         }
-        if ($model->guidExists($guid)) {
+        if ($model->guidExists($guid) || $model->isDuplicate($link, $title)) {
             // Saved before with a small thumbnail: use the bigger photo now offered
             $image = $this->imageUrl($item);
             if ($image !== '') {

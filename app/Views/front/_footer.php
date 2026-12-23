@@ -83,9 +83,11 @@ $icons = ['facebook', 'instagram', 'youtube', 'twitter', 'linkedin'];
 </script>
 
 <script>
-  // Once the page is shown, ask the server to check the RSS feeds. If new items
-  // were saved, put them on this page without a reload.
-  window.addEventListener('load', function () {
+  // Once the page is shown, and again every 2 minutes while it stays open, ask the
+  // server to check the RSS feeds. If new items were saved, put them on this page
+  // without a reload.
+  function gsCheckNews() {
+    if (document.hidden) return; // not while the tab is in the background
     fetch('<?= parse_url(base_url('news/import'), PHP_URL_PATH) ?>', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (result) {
@@ -101,5 +103,9 @@ $icons = ['facebook', 'instagram', 'youtube', 'twitter', 'linkedin'];
           });
       })
       .catch(function () {});
+  }
+  window.addEventListener('load', function () {
+    gsCheckNews();
+    setInterval(gsCheckNews, 120000);
   });
 </script>

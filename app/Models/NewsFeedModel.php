@@ -32,6 +32,13 @@ class NewsFeedModel extends Model
     {
         return $this->where('guid', $guid)->countAllResults() > 0;
     }
+
+    /** Same story already saved, from this or another feed: same link or same headline */
+    public function isDuplicate(string $link, string $title): bool
+    {
+        $title = mb_substr(self::withoutEmoji(html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 500);
+        return $this->groupStart()->where('link', $link)->orWhere('title', $title)->groupEnd()->countAllResults() > 0;
+    }
     
     public function getAll()
     {
