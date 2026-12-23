@@ -42,7 +42,8 @@ $icons = ['facebook', 'instagram', 'youtube', 'twitter', 'linkedin'];
 
   <div class="footer-bottom">
     <div class="footer-bottom-in">
-      <span>© <?= date('Y') ?> <?= esc(trim(($footerBrand['name'] ?? '') . ' ' . ($footerBrand['highlight'] ?? ''))) ?></span>
+      <?php $copyright = trim((string) ($footerBrand['copyright'] ?? '')); ?>
+      <span><?= $copyright !== '' ? esc(str_ireplace('{year}', date('Y'), $copyright)) : '© ' . date('Y') . ' ' . esc(trim(($footerBrand['name'] ?? '') . ' ' . ($footerBrand['highlight'] ?? ''))) ?></span>
       <nav aria-label="Legal">
         <?php foreach ($footerLegal ?? [] as $legal): ?>
           <a<?= $href($legal['link']) ?>><?= esc($legal['label']) ?></a>

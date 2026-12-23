@@ -73,13 +73,17 @@ class SettingsController extends AdminBaseController
 
     public function footerBrandUpdate()
     {
-        (new FooterBrandModel())->saveSingleton([
+        $data = [
             'name'            => $this->request->getPost('name'),
             'highlight'       => $this->request->getPost('highlight'),
             'tagline'         => $this->request->getPost('tagline'),
             'newsletter_text' => $this->request->getPost('newsletter_text'),
             'email'           => $this->request->getPost('email'),
-        ]);
+        ];
+        if (db_connect()->fieldExists('copyright', 'footer_brand')) {
+            $data['copyright'] = mb_substr(trim((string) $this->request->getPost('copyright')), 0, 255);
+        }
+        (new FooterBrandModel())->saveSingleton($data);
 
         return redirect()->to('/admin/settings/footer-brand')->with('success', 'Footer brand block updated.');
     }

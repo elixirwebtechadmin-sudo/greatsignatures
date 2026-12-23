@@ -33,6 +33,15 @@
         <label class="form-label">Contact Email</label>
         <input type="text" name="email" class="form-control" value="<?= esc($brand['email'] ?? '') ?>">
       </div>
+      <div class="col-12">
+        <label class="form-label" for="copyright">Copyright line (bottom of every page)</label>
+        <?php if (db_connect()->fieldExists('copyright', 'footer_brand')): ?>
+        <input type="text" id="copyright" name="copyright" class="form-control" maxlength="255" value="<?= esc($brand['copyright'] ?? '') ?>" placeholder="© {year} World News TV. All rights reserved.">
+        <div class="form-text">Write <code>{year}</code> where the current year should go, so it changes by itself every January. Leave empty to show "© <?= date('Y') ?> <?= esc(trim(($brand['name'] ?? '') . ' ' . ($brand['highlight'] ?? ''))) ?>".</div>
+        <?php else: ?>
+        <div class="alert alert-warning small mb-0">To edit this line, click <b>Update database</b> on the <a href="<?= base_url('admin') ?>">Dashboard</a> first.</div>
+        <?php endif; ?>
+      </div>
     </div>
   </div>
   <div class="mb-4"><button class="btn btn-primary">Save Brand Block</button></div>
