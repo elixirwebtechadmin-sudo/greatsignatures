@@ -102,6 +102,7 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-special li::before { content:''; flex-shrink:0; width:18px; height:13px; margin-top:3px; background:url('<?= base_url('assets/home/bullet-arrow.png') ?>') no-repeat center / contain; }
 
   .h-special h2 a { color:inherit; }
+  .h-special li a:hover { color:#455bff; text-decoration:underline; }
   .h-special h2 a:hover { text-decoration:underline; text-underline-offset:4px; }
 
   /* Event boxes under the World Days strip */
@@ -279,19 +280,23 @@ $banner = static function (?array $b, string $class) use ($img) {
 
     <?= $banner($retailBanner, 'is-strip') ?>
 
+    <?php $report = \App\Libraries\SpecialReport::get(); ?>
+    <?php if ($report): ?>
     <section class="h-special">
-      <img src="<?= base_url('assets/home/special-report-coins.jpg') ?>" alt="Pound coins on a banknote">
+      <?php if ($report['image']): ?><img src="<?= esc($img($report['image'])) ?>" alt=""><?php else: ?><div></div><?php endif; ?>
       <div>
-        <div class="h-special-label">Special reports: October 7<sup>th</sup> 2023</div>
-        <h2><a href="<?= base_url('news/business') ?>">GBP exchange rates climb despite warnings regarding the UK economy</a></h2>
+        <?php if ($report['label'] !== ''): ?><div class="h-special-label"><?= esc($report['label']) ?></div><?php endif; ?>
+        <h2><?php if ($report['link'] !== ''): ?><a href="<?= esc(page_url($report['link'])) ?>"><?= esc($report['title']) ?></a><?php else: ?><?= esc($report['title']) ?><?php endif; ?></h2>
+        <?php if ($report['points']): ?>
         <ul>
-          <li>The Pound began the week in a volatile fashion, trading in over a 1-cent range against the Euro after testing the 1.1650 handle once again.</li>
-          <li>Sterling has also climbed recently against the US Dollar, driven by a combination of Sterling strength and US Dollar weakness.</li>
-          <li>Markets remain cautious as analysts flag broader risks to the UK economic outlook heading into Q4.</li>
-          <li>Traders are watching central bank commentary closely for signals on the next rate decision.</li>
+          <?php foreach ($report['points'] as $point): ?>
+          <li><?php if ($point['link']): ?><a href="<?= esc(page_url($point['link'])) ?>"><?= esc($point['text']) ?></a><?php else: ?><?= esc($point['text']) ?><?php endif; ?></li>
+          <?php endforeach; ?>
         </ul>
+        <?php endif; ?>
       </div>
     </section>
+    <?php endif; ?>
 
     <?php if ($dirLeftBanner || $dirRightBanner): ?>
     <div class="h-double">

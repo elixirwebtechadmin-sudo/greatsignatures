@@ -53,6 +53,7 @@
       <a href="<?= base_url('admin/pages') ?>" class="<?= ($activeMenu ?? '') === 'pages' ? 'active' : '' ?>">📄 Pages</a>
       <a href="<?= base_url('admin/feeds') ?>" class="<?= ($activeMenu ?? '') === 'feeds' ? 'active' : '' ?>">📡 RSS Feeds</a>
       <a href="<?= base_url('admin/site-settings') ?>" class="<?= ($activeMenu ?? '') === 'site' ? 'active' : '' ?>">⚙️ Site Settings</a>
+      <a href="<?= base_url('admin/special-report') ?>" class="<?= ($activeMenu ?? '') === 'special_report' ? 'active' : '' ?>">📈 Special Report</a>
       <a href="<?= base_url('admin/world-days') ?>" class="<?= ($activeMenu ?? '') === 'world_days' ? 'active' : '' ?>">📅 World Days</a>
       <hr style="border-color:#243069;">
       <a href="<?= base_url() ?>" target="_blank">🌐 View Site</a>

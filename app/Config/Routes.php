@@ -53,6 +53,10 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('enquiries/(:num)/read', 'Admin\EnquiryAdminController::read/$1');
     $routes->post('enquiries/(:num)/delete', 'Admin\EnquiryAdminController::delete/$1');
 
+    // "Special reports" box on the homepage
+    $routes->get('special-report', 'Admin\SpecialReportController::index');
+    $routes->post('special-report/update', 'Admin\SpecialReportController::update');
+
     // Boxes under the World Days strip
     $routes->get('event-boxes', 'Admin\EventBoxController::index');
     $routes->post('event-boxes/store', 'Admin\EventBoxController::store');
