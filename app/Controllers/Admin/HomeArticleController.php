@@ -72,6 +72,23 @@ class HomeArticleController extends AdminBaseController
         return redirect()->to('/admin/home-articles')->with('success', 'Article saved.');
     }
 
+    /** Choose what Layout Row 1 and 2 show: the articles below, or a news category */
+    public function sources()
+    {
+        $db = db_connect();
+        if (!$db->fieldExists('row1_source', 'site_settings')) {
+            return redirect()->to('/admin/home-articles')->with('error', 'The database needs an update first: see the Dashboard.');
+        }
+        $categories = array_column((new \App\Models\FeedSourceModel())->where('is_active', 1)->findAll(), 'category');
+        $data = [];
+        foreach (['row1_source', 'row2_source'] as $field) {
+            $value = (string) $this->request->getPost($field);
+            $data[$field] = in_array($value, $categories, true) ? $value : '';
+        }
+        $db->table('site_settings')->where('id', 1)->update($data);
+        return redirect()->to('/admin/home-articles')->with('success', 'Layout rows updated.');
+    }
+
     public function delete(int $id)
     {
         (new HomeArticleModel())->delete($id);

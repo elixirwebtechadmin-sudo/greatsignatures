@@ -101,6 +101,17 @@ $banner = static function (?array $b, string $class) use ($img) {
   .h-special li { display:flex; gap:19px; padding:13px 60px 13px 0; border-bottom:1px solid #dedede; font:400 14.6px/18px 'Source Sans 3', Arial, sans-serif; letter-spacing:.2px; color:#060400; }
   .h-special li::before { content:''; flex-shrink:0; width:18px; height:13px; margin-top:3px; background:url('<?= base_url('assets/home/bullet-arrow.png') ?>') no-repeat center / contain; }
 
+  .h-special h2 a { color:inherit; }
+  .h-special h2 a:hover { text-decoration:underline; text-underline-offset:4px; }
+
+  /* World days strip */
+  .h-days { margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; padding:16px 22px; background:#001137; color:#fff; border-left:6px solid var(--gold); font:400 15px/1.4 'Roboto', Arial, sans-serif; }
+  .h-days:hover .h-days-more { text-decoration:underline; }
+  .h-days-label { font:700 18px/1 'Playfair Display', Georgia, serif; color:var(--gold); }
+  .h-day b { color:#ffd84d; font-weight:700; margin-right:4px; }
+  .h-day.is-today b { background:var(--gold); color:#001137; padding:2px 8px; border-radius:4px; }
+  .h-days-more { margin-left:auto; font-weight:700; text-transform:uppercase; font-size:13px; letter-spacing:.4px; }
+
   /* Business directory pair */
   .h-double { margin-top:46px; display:grid; grid-template-columns:461fr 847fr; align-items:stretch; }
   .h-double .h-banner, .h-double a { display:block; height:100%; }
@@ -198,6 +209,16 @@ $banner = static function (?array $b, string $class) use ($img) {
     </div></div>
     <?php endif; ?>
 
+    <?php $W = \App\Libraries\WorldDays::class; $todays = $W::onToday(); $soon = $W::upcoming($todays ? 2 : 3); ?>
+    <?php if ($todays || $soon): ?>
+    <a class="h-days" href="<?= base_url('world-days') ?>">
+      <span class="h-days-label">World Days</span>
+      <?php foreach ($todays as $d): ?><span class="h-day is-today"><b>Today</b> <?= esc($d['name']) ?></span><?php endforeach; ?>
+      <?php foreach ($soon as $d): ?><span class="h-day"><b><?= esc($W::label($d)) ?></b> <?= esc($d['name']) ?></span><?php endforeach; ?>
+      <span class="h-days-more">Full calendar</span>
+    </a>
+    <?php endif; ?>
+
     <?= $banner($wtmBanner, 'is-framed') ?>
 
     <?php if ($grid2): ?>
@@ -212,7 +233,7 @@ $banner = static function (?array $b, string $class) use ($img) {
       <img src="<?= base_url('assets/home/special-report-coins.jpg') ?>" alt="Pound coins on a banknote">
       <div>
         <div class="h-special-label">Special reports: October 7<sup>th</sup> 2023</div>
-        <h2>GBP exchange rates climb despite warnings regarding the UK economy</h2>
+        <h2><a href="<?= base_url('news/business') ?>">GBP exchange rates climb despite warnings regarding the UK economy</a></h2>
         <ul>
           <li>The Pound began the week in a volatile fashion, trading in over a 1-cent range against the Euro after testing the 1.1650 handle once again.</li>
           <li>Sterling has also climbed recently against the US Dollar, driven by a combination of Sterling strength and US Dollar weakness.</li>

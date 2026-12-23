@@ -121,6 +121,10 @@ class PageController extends AdminBaseController
             'content'   => $content,
             'is_active' => $this->request->getPost('is_active') ? 1 : 0,
         ];
+        if (db_connect()->fieldExists('layout', 'pages')) {
+            $layout         = (string) $this->request->getPost('layout');
+            $data['layout'] = in_array($layout, ['text', 'az', 'numbered'], true) ? $layout : 'text';
+        }
         $existing ? $model->update($id, $data) : $model->insert($data);
 
         // Made from a footer or menu link: that link now opens the page

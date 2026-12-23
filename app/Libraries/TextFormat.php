@@ -36,6 +36,37 @@ class TextFormat
 
     private static function line(string $text): string
     {
-        return preg_replace('/[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/', '<a href="mailto:$0">$0</a>', esc(trim($text)));
+        $html = esc(trim($text));
+        // [label](/page) or [label](https://...)
+        $html = preg_replace_callback('~\[([^\]]+)\]\(((?:/|https?://)[^)\s]*)\)~', static function ($m) {
+            $url = str_starts_with($m[2], '/') ? base_url(ltrim(html_entity_decode($m[2]), '/')) : html_entity_decode($m[2]);
+            return '<a href="' . esc($url, 'attr') . '">' . $m[1] . '</a>';
+        }, $html);
+        return preg_replace('/(?<![\w.+-])[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/', '<a href="mailto:$0">$0</a>', $html);
+    }
+
+    /**
+     * Splits page text into its opening text and its list items ("- " lines),
+     * for the alphabetical and numbered page layouts.
+     * @return array{intro: string, items: list<array{title: string, text: string}>}
+     */
+    public static function listItems(string $text): array
+    {
+        $intro = [];
+        $items = [];
+        foreach (preg_split('/\R/', $text) as $row) {
+            if (preg_match('/^\s*-\s+(.+)$/', $row, $m)) {
+                $parts   = preg_split('/\s+[—–-]\s+/u', trim($m[1]), 2);
+                $items[] = ['title' => $parts[0], 'text' => $parts[1] ?? ''];
+            } else {
+                $intro[] = $row;
+            }
+        }
+        return ['intro' => trim(implode("\n", $intro)), 'items' => $items];
+    }
+
+    public static function inline(string $text): string
+    {
+        return self::line($text);
     }
 }

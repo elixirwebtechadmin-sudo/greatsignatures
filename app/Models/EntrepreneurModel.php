@@ -26,7 +26,7 @@ class EntrepreneurModel extends Model
     public const SYSTEM_SLUGS = [
         'admin', 'news', 'entrepreneur', 'entrepreneurs', 'business-profiles', 'index', 'home',
         'app', 'public', 'system', 'tests', 'uploads', 'vendor', 'writable',
-        'assets', 'spark', 'login', 'logout',
+        'assets', 'spark', 'login', 'logout', 'world-days',
     ];
 
     /** Kept free for pages made in Admin > Pages */

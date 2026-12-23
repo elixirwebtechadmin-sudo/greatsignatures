@@ -10,7 +10,7 @@ class PageModel extends Model
     protected $table         = 'pages';
     protected $primaryKey    = 'id';
     protected $useTimestamps = true;
-    protected $allowedFields = ['slug', 'title', 'content', 'is_active'];
+    protected $allowedFields = ['slug', 'title', 'content', 'is_active', 'layout'];
 
     /** Also shown in the admin panel, for sites where the migration cannot be run */
     public const CREATE_SQL = 'CREATE TABLE IF NOT EXISTS `pages` (
@@ -23,7 +23,7 @@ class PageModel extends Model
   `updated_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
 
-    private static function defaults(): array
+    public static function defaults(): array
     {
         return require APPPATH . 'Database/default_pages.php';
     }
@@ -39,7 +39,7 @@ class PageModel extends Model
     {
         if ($this->countAllResults() === 0) {
             foreach (self::defaults() as $page) {
-                $this->insert($page + ['is_active' => 1]);
+                $this->insert($this->fit($page) + ['is_active' => 1]);
             }
         }
     }
@@ -50,7 +50,7 @@ class PageModel extends Model
         $added = 0;
         foreach (self::defaults() as $page) {
             if (! $this->slugTaken($page['slug'])) {
-                $this->insert($page + ['is_active' => 1]);
+                $this->insert($this->fit($page) + ['is_active' => 1]);
                 $added++;
             }
         }
@@ -60,6 +60,15 @@ class PageModel extends Model
             (new FooterMenuModel())->where('label', $label)->whereIn('link', ['', '#'])->set(['link' => $link])->update();
         }
         return $added;
+    }
+
+    /** Leaves out the layout until the database has that column */
+    private function fit(array $page): array
+    {
+        if (!$this->db->fieldExists('layout', $this->table)) {
+            unset($page['layout']);
+        }
+        return $page;
     }
 
     /** The page to show to visitors, or null. Before the table exists, the starting text is used. */

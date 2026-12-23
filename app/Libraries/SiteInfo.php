@@ -19,6 +19,8 @@ class SiteInfo
         'sig_banner_opacity' => 25,
         'sig_banner_active'  => 1,
         'show_news_menu'     => 1,
+        'row1_source'        => '',
+        'row2_source'        => '',
     ];
 
     public const DEFAULT_REGIONS = [

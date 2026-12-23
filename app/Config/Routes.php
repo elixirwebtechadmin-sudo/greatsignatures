@@ -48,6 +48,15 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
     $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
 
+    // International days calendar
+    $routes->get('world-days', 'Admin\WorldDayController::index');
+    $routes->post('world-days/store', 'Admin\WorldDayController::store');
+    $routes->post('world-days/(:num)/update', 'Admin\WorldDayController::update/$1');
+    $routes->post('world-days/(:num)/delete', 'Admin\WorldDayController::delete/$1');
+
+    // What Layout Row 1 and 2 show
+    $routes->post('home-articles/sources', 'Admin\HomeArticleController::sources');
+
     // Own password
     $routes->get('account/password', 'Admin\AccountController::password');
     $routes->post('account/password/update', 'Admin\AccountController::passwordUpdate');
@@ -156,6 +165,8 @@ $routes->get('news', 'News::index');
 $routes->get('news/read/(:num)', 'News::read/$1');
 $routes->get('news/read/(:num)/([a-z0-9-]+)', 'News::read/$1');
 $routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
+
+$routes->get('world-days', 'WorldDaysPage::index');
 
 // ---------- Business profiles and text pages: greatsignatures.com/sumit, /privacy-policy ----------
 // KEEP THIS LAST. It matches any single word, so every other page must be defined above it.

@@ -2,9 +2,32 @@
 <?= $this->section('content') ?>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h5 class="m-0">Home Page Articles</h5>
+  <h5 class="m-0">Layout Rows (homepage articles)</h5>
   <a href="<?= base_url('admin/home-articles/create') ?>" class="btn btn-primary btn-sm">+ Add Article</a>
 </div>
+
+<?php
+  $categories = array_values(array_unique(array_column((new \App\Models\FeedSourceModel())->where('is_active', 1)->orderBy('category')->findAll(), 'category')));
+  $site = \App\Libraries\SiteInfo::get();
+?>
+<form action="<?= base_url('admin/home-articles/sources') ?>" method="post" class="card-box mb-3">
+  <?= csrf_field() ?>
+  <h6 class="mb-1">What each row shows</h6>
+  <div class="text-muted small mb-3">Choose a news category to fill the row with its 3 newest articles, each opening its own page. Or keep the articles you added below.</div>
+  <div class="row g-2 align-items-end">
+    <?php foreach (['row1_source' => 'Layout Row 1', 'row2_source' => 'Layout Row 2'] as $field => $label): ?>
+    <div class="col-md-5">
+      <label class="form-label" for="<?= $field ?>"><?= $label ?></label>
+      <select id="<?= $field ?>" name="<?= $field ?>" class="form-select">
+        <option value="">The articles below</option>
+        <?php foreach ($categories as $c): ?><option value="<?= esc($c, 'attr') ?>" <?= ($site[$field] ?? '') === $c ? 'selected' : '' ?>>News: <?= esc($c) ?></option><?php endforeach; ?>
+      </select>
+    </div>
+    <?php endforeach; ?>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
+  </div>
+  <div class="form-text">If a category has fewer than 3 articles yet, the row keeps showing the articles below.</div>
+</form>
 
 <div class="card-box">
   <table class="table align-middle">

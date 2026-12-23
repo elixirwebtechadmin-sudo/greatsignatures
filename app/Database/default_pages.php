@@ -156,4 +156,141 @@ Tell us your name and how we can reach you. If your message is about something o
 Never send passwords, card numbers or bank details by email. We will not ask you for them.
 TEXT,
     ],
+    [
+        'slug'    => 'women-entrepreneurs',
+        'title'   => 'Women Entrepreneurs',
+        'layout'  => 'az',
+        'content' => <<<'TEXT'
+Notable women entrepreneurs and founders in India, in alphabetical order.
+
+- Falguni Nayar — Founder & CEO of Nykaa (beauty and lifestyle e-commerce).
+- Kiran Mazumdar-Shaw — Founder & Chairperson of Biocon (biotechnology).
+- Radha Vembu — Associated with Zoho (technology; highlighted among India's wealthiest self-made women).
+- Vineeta Singh — Co-founder & CEO of Sugar Cosmetics (FMCG & consumer goods).
+- Ghazal Alagh — Co-founder & CIO of Honasa Consumer (FMCG & consumer goods).
+- Upasana Taku — Co-founder & CFO of MobiKwik (financial services).
+- Prukalpa Sankar — Co-founder of Atlan (technology & data platforms).
+- Meena Ganesh — Co-founder & Chairperson of Portea (healthcare services).
+- Mira Kulkarni — Founder & Managing Director of Forest Essentials (ayurvedic luxury / FMCG).
+- Anita Dongre — Founder & Chief Creative Officer of House of Anita Dongre (fashion & retail).
+- Aditi Dugar — Founder & Director of Masque & Urban Gourmet India (hospitality).
+- Chetna Gala Sinha — Founder behind Mann Deshi Mahila Sahakari Bank & Mann Deshi Foundation (grassroots banking; featured in The Prive 100).
+- Malini Adapureddy — Founder & CEO of Deconstruct (skincare / consumer goods).
+- Romita Mazumdar — Founder of Foxtale (consumer goods).
+- Surobhi Das — Co-founder of LAT Aerospace (aerospace & engineering).
+TEXT,
+    ],
+    [
+        'slug'    => 'books',
+        'title'   => 'Books',
+        'layout'  => 'az',
+        'content' => <<<'TEXT'
+Books about business and the people who build it, in alphabetical order.
+TEXT,
+    ],
+    [
+        'slug'    => '100-best-companies',
+        'title'   => '100 Best Companies',
+        'layout'  => 'numbered',
+        'content' => <<<'TEXT'
+Our list of the 100 best companies.
+TEXT,
+    ],
+    [
+        'slug'    => 'most-admired',
+        'title'   => 'Most Admired Companies',
+        'layout'  => 'numbered',
+        'content' => <<<'TEXT'
+The companies most admired by business leaders and readers.
+TEXT,
+    ],
+    [
+        'slug'    => 'global-editions',
+        'title'   => 'Global Editions',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+News from every part of the world.
+
+- [Africa](/news/africa)
+- [Antarctica](/news/antarctica)
+- [Asia](/news/asia)
+- [Australia](/news/australia)
+- [Europe](/news/europe)
+- [Gulf and Middle East](/news/gulf)
+- [India](/news/india)
+- [North America](/news/north-america)
+- [South America](/news/south-america)
+- [United Kingdom](/news/united-kingdom)
+- [World](/news/world)
+TEXT,
+    ],
+    [
+        'slug'    => 'advertise-with-us',
+        'title'   => 'Advertise with Us',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+Reach business leaders and readers across the world with World News TV.
+
+## Ways to advertise
+- Banners on the homepage and news pages
+- Sponsored business profiles
+- Partnerships for events and awards
+
+## Get in touch
+Email info@greatsignatures.com with the subject "Advertising". Tell us about your business, what you would like to promote, and your budget and dates, and we will reply with options.
+TEXT,
+    ],
+    [
+        'slug'    => 'career',
+        'title'   => 'Career',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+Open positions will be listed on this page.
+
+To be considered for future roles in writing, research, design, sales or technology, email info@greatsignatures.com with the subject "Career" and attach your CV.
+TEXT,
+    ],
+    [
+        'slug'    => 'csr',
+        'title'   => 'CSR',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+Details of World News TV's corporate social responsibility work will be published on this page.
+
+To suggest a cause or a partnership, email info@greatsignatures.com with the subject "CSR".
+TEXT,
+    ],
+    [
+        'slug'    => 'copyright',
+        'title'   => 'Copyright',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+Text, design and logos created by World News TV belong to us or to the people who gave us permission to use them. Please ask us before republishing them.
+
+News items from other publishers, such as The Guardian and The Hindu, belong to those publishers. We show a headline and short summary, name the publisher and link to the full story on its website.
+
+## Reporting a problem
+If you believe something on this website uses your work without permission, email info@greatsignatures.com. Include the address of the page and explain what the problem is, and we will review it.
+TEXT,
+    ],
+    [
+        'slug'    => 'guidelines',
+        'title'   => 'Guidelines',
+        'layout'  => 'text',
+        'content' => <<<'TEXT'
+These guidelines explain how we prepare business profiles and articles.
+
+## Accuracy
+We check the facts in each profile with the person or company it describes before we publish it, and we correct mistakes when they are reported to us.
+
+## Independence
+A profile is not a recommendation or a guarantee. Sponsored content is labelled as sponsored.
+
+## Respect
+We do not publish private information, such as home addresses or family details, without permission.
+
+## Corrections
+To report a mistake, email info@greatsignatures.com with the address of the page and the correct information.
+TEXT,
+    ],
 ];

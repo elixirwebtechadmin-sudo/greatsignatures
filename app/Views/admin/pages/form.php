@@ -29,10 +29,20 @@ $active = old('title') !== null ? (bool) old('is_active') : (!$isEdit || $page['
         <input type="text" id="slug" name="slug" class="form-control" maxlength="150" value="<?= $value('slug') ?>" placeholder="about-us">
         <div class="form-text"><?= $isEdit ? 'If you change this, also change it in the footer or menu.' : 'Leave blank to make it from the title.' ?></div>
       </div>
+      <div class="col-md-6">
+        <?php $layoutNow = old('layout', $page['layout'] ?? 'text', false); ?>
+        <label class="form-label" for="layout">Layout</label>
+        <select id="layout" name="layout" class="form-select">
+          <option value="text" <?= $layoutNow === 'text' ? 'selected' : '' ?>>Text page</option>
+          <option value="az" <?= $layoutNow === 'az' ? 'selected' : '' ?>>List in alphabetical order (A to Z)</option>
+          <option value="numbered" <?= $layoutNow === 'numbered' ? 'selected' : '' ?>>Numbered boxes</option>
+        </select>
+        <div class="form-text">For the two list layouts, write each entry on its own line starting with a dash and a space, like: <code>- Name — short description</code>. The order is done for you.</div>
+      </div>
       <div class="col-12">
         <label class="form-label" for="content">Page text *</label>
         <textarea id="content" name="content" class="form-control" rows="22" required><?= $value('content') ?></textarea>
-        <div class="form-text">Leave an empty line between paragraphs. Start a line with ## for a heading, or with a dash and a space for a bullet point.</div>
+        <div class="form-text">Leave an empty line between paragraphs. Start a line with ## for a heading, or with a dash and a space for a bullet point. Links: [text](/news/africa) or [text](https://example.com).</div>
       </div>
       <div class="col-12">
         <div class="form-check">

@@ -14,8 +14,11 @@ use App\Models\NewsFeedModel;
  */
 class FeedImporter
 {
-    /** Minimum seconds between two fetches (600 = 10 minutes) */
-    public const INTERVAL = 600;
+    /** Minimum seconds between two fetches (300 = 5 minutes) */
+    public const INTERVAL = 300;
+
+    /** How many feeds are fetched each time (the rest follow on the next runs) */
+    public const FEEDS_PER_RUN = 6;
 
     private static function stampFile(): string
     {
@@ -67,9 +70,19 @@ class FeedImporter
     private function importAll(): int
     {
         $inserted = 0;
-        $sources  = (new FeedSourceModel())->where('is_active', 1)->orderBy('sort_order', 'ASC')->findAll();
+        // Only the feeds that waited longest, so each visit stays quick even with many feeds
+        $model    = new FeedSourceModel();
+        $tracked  = $model->db->fieldExists('last_fetched_at', 'feed_sources');
+        $query    = $model->where('is_active', 1);
+        $sources  = $tracked
+            ? $query->orderBy('last_fetched_at IS NULL', 'DESC', false)->orderBy('last_fetched_at', 'ASC')->findAll(self::FEEDS_PER_RUN)
+            : $query->orderBy('sort_order', 'ASC')->findAll();
+        @set_time_limit(150);
 
         foreach ($sources as $source) {
+            if ($tracked) {
+                $model->db->table('feed_sources')->where('id', $source['id'])->update(['last_fetched_at' => date('Y-m-d H:i:s')]);
+            }
             $body = $this->fetch($source['rss_url']);
             if ($body === null) {
                 continue;

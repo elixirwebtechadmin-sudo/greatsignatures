@@ -26,8 +26,8 @@ class Home extends BaseController
             'heroSlides' => (new HeroBannerModel())->getActive(),
             'promo'    => (new PromoStripModel())->getSingleton(),
             'call'     => (new CallWidgetModel())->getSingleton(),
-            'grid1'    => (new HomeArticleModel())->getSection('grid1'),
-            'grid2'    => (new HomeArticleModel())->getSection('grid2'),
+            'grid1'    => $this->row('grid1', 'row1_source'),
+            'grid2'    => $this->row('grid2', 'row2_source'),
             'feeds'    => $feeds,
             'banners'  => [
                 'wtm_event'       => $bannerModel->getBySlot('wtm_event'),
@@ -43,5 +43,27 @@ class Home extends BaseController
         ];
 
         return view('front/index', $data);
+    }
+
+    /**
+     * A layout row shows the articles typed in the admin panel, or, when a news
+     * category is chosen for it, the 3 newest articles of that category.
+     */
+    private function row(string $section, string $setting): array
+    {
+        $category = (string) \App\Libraries\SiteInfo::get($setting);
+        if ($category !== '') {
+            $news = (new NewsFeedModel())->getLatest($category, 3);
+            if (count($news) >= 3) {
+                return array_map(static fn ($a) => [
+                    'title'       => $a['title'],
+                    'image'       => $a['image_url'],
+                    'description' => mb_strimwidth((string) $a['description'], 0, 260, '…'),
+                    'link_url'    => NewsFeedModel::articlePath($a),
+                    'link_text'   => 'Read more',
+                ], $news);
+            }
+        }
+        return (new HomeArticleModel())->getSection($section);
     }
 }
