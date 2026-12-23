@@ -91,6 +91,8 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->get('regions/(:num)/edit', 'Admin\RegionController::edit/$1');
     $routes->post('regions/(:num)/update', 'Admin\RegionController::update/$1');
     $routes->post('regions/(:num)/delete', 'Admin\RegionController::delete/$1');
+    $routes->post('regions/(:num)/feeds', 'Admin\RegionController::addFeed/$1');
+    $routes->post('regions/(:num)/feeds/(:num)/delete', 'Admin\RegionController::deleteFeed/$1/$2');
 
     // Database updates, for hosting without a command line
     $routes->post('database/update', 'Admin\DatabaseController::update');

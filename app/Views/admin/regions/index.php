@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3 gap-3">
   <div>
     <h5 class="mb-1">Country Tabs</h5>
-    <div class="text-muted small">The coloured tabs at the top of every page.</div>
+    <div class="text-muted small">The coloured tabs at the top of every page. Click "Edit" on a tab to add the RSS feeds whose news it shows.</div>
   </div>
   <?php if ($ready): ?><a href="<?= base_url('admin/regions/create') ?>" class="btn btn-primary btn-sm text-nowrap">+ Add Tab</a><?php endif; ?>
 </div>
@@ -14,7 +14,7 @@
 <?php else: ?>
 <div class="card-box">
   <table class="table align-middle mb-0">
-    <thead><tr><th>Tab</th><th>Link</th><th>Order</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <thead><tr><th>Tab</th><th>Link</th><th>News feeds</th><th>Order</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
     <tbody>
       <?php foreach ($regions as $r): ?>
       <tr>
@@ -25,6 +25,7 @@
           </span>
         </td>
         <td><?= $r['link'] ? '<code>' . esc($r['link']) . '</code>' : '<span class="text-muted small">Not set: tab is not clickable</span>' ?></td>
+        <td><a href="<?= base_url('admin/regions/' . $r['id'] . '/edit#feeds') ?>"><?= (int) ($feedCount[$r['name']] ?? 0) ?> feed<?= ($feedCount[$r['name']] ?? 0) == 1 ? '' : 's' ?></a></td>
         <td><?= (int) $r['sort_order'] ?></td>
         <td><span class="badge <?= $r['is_active'] ? 'bg-success' : 'bg-secondary' ?>"><?= $r['is_active'] ? 'Visible' : 'Hidden' ?></span></td>
         <td class="text-end text-nowrap">
@@ -36,7 +37,7 @@
         </td>
       </tr>
       <?php endforeach; ?>
-      <?php if (!$regions): ?><tr><td colspan="5" class="text-center text-muted py-4">No tabs yet.</td></tr><?php endif; ?>
+      <?php if (!$regions): ?><tr><td colspan="6" class="text-center text-muted py-4">No tabs yet.</td></tr><?php endif; ?>
     </tbody>
   </table>
 </div>

@@ -49,4 +49,43 @@ $active = old('name') !== null ? (bool) old('is_active') : (!$isEdit || $region[
   </div>
 </form>
 
+<?php if ($isEdit): ?>
+<div class="card-box mt-4 mb-5" id="feeds">
+  <h6 class="mb-1">News feeds for this tab</h6>
+  <div class="text-muted small mb-3">News from these RSS feeds shows when visitors click the <b><?= esc($region['name']) ?></b> tab. New news is fetched by itself every few minutes.</div>
+
+  <?php if ($feeds): ?>
+  <table class="table table-sm align-middle">
+    <thead><tr><th>RSS address</th><th>Source</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <?php foreach ($feeds as $f): ?>
+      <tr>
+        <td class="small" style="word-break:break-all;"><?= esc($f['rss_url']) ?></td>
+        <td class="small"><?= esc($f['source_name']) ?></td>
+        <td><span class="badge <?= $f['is_active'] ? 'bg-success' : 'bg-secondary' ?>"><?= $f['is_active'] ? 'On' : 'Off' ?></span></td>
+        <td class="text-end"><form action="<?= base_url('admin/regions/' . $region['id'] . '/feeds/' . $f['id'] . '/delete') ?>" method="post" data-confirm="Remove this feed from the <?= esc($region['name'], 'attr') ?> tab?"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger">Remove</button></form></td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+  <?php else: ?>
+  <div class="alert alert-light border small">No feeds yet. Add one below.</div>
+  <?php endif; ?>
+
+  <form action="<?= base_url('admin/regions/' . $region['id'] . '/feeds') ?>" method="post" class="row g-2 align-items-end">
+    <?= csrf_field() ?>
+    <div class="col-md-7">
+      <label class="form-label" for="rssUrl">RSS feed address *</label>
+      <input type="url" id="rssUrl" name="rss_url" class="form-control" required maxlength="500" placeholder="https://www.theguardian.com/world/japan/rss" value="<?= esc(old('rss_url', '', false)) ?>">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="sourceName">Source name</label>
+      <input type="text" id="sourceName" name="source_name" class="form-control" maxlength="100" placeholder="e.g. The Guardian" value="<?= esc(old('source_name', '', false)) ?>">
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">+ Add Feed</button></div>
+  </form>
+  <div class="form-text mt-2">Turn a feed on or off, or change it, in <a href="<?= base_url('admin/feeds') ?>">RSS Feeds</a> (its category is "<?= esc($region['name']) ?>").</div>
+</div>
+<?php endif; ?>
+
 <?= $this->endSection() ?>
