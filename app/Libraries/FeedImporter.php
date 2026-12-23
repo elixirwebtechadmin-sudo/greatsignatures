@@ -80,31 +80,63 @@ class FeedImporter
         @set_time_limit(150);
 
         foreach ($sources as $source) {
-            if ($tracked) {
-                $model->db->table('feed_sources')->where('id', $source['id'])->update(['last_fetched_at' => date('Y-m-d H:i:s')]);
-            }
-            $body = $this->fetch($source['rss_url']);
-            if ($body === null) {
-                continue;
-            }
+            $inserted += $this->importSource($source, $tracked);
+        }
 
-            $previous = libxml_use_internal_errors(true);
-            $xml = simplexml_load_string($body, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
-            libxml_clear_errors();
-            libxml_use_internal_errors($previous);
+        return $inserted;
+    }
 
-            if (!$xml || !isset($xml->channel->item)) {
-                log_message('error', 'Not a valid RSS feed: ' . $source['rss_url']);
-                continue;
-            }
+    /**
+     * Fetches the feeds of one news category right away, when a visitor opens its
+     * page (/news/africa) and they were not fetched in the last $maxAge seconds.
+     */
+    public function importCategory(string $category, int $maxAge = 600): int
+    {
+        $model   = new FeedSourceModel();
+        $tracked = $model->db->fieldExists('last_fetched_at', 'feed_sources');
+        $query   = $model->where('is_active', 1)->where('category', $category);
+        if ($tracked) {
+            $query->groupStart()->where('last_fetched_at', null)->orWhere('last_fetched_at <', date('Y-m-d H:i:s', time() - $maxAge))->groupEnd();
+        }
+        $sources = $query->findAll(5);
+        if (!$sources || !$tracked) {
+            return 0;
+        }
+        @set_time_limit(90);
+        $inserted = 0;
+        foreach ($sources as $source) {
+            $inserted += $this->importSource($source, $tracked);
+        }
+        return $inserted;
+    }
 
-            foreach ($xml->channel->item as $item) {
-                try {
-                    $inserted += $this->saveItem($item, $source) ? 1 : 0;
-                } catch (\Throwable $e) {
-                    // One bad item must not stop the rest
-                    log_message('error', 'Feed item not saved: ' . $e->getMessage());
-                }
+    private function importSource(array $source, bool $tracked): int
+    {
+        $inserted = 0;
+        if ($tracked) {
+            (new FeedSourceModel())->db->table('feed_sources')->where('id', $source['id'])->update(['last_fetched_at' => date('Y-m-d H:i:s')]);
+        }
+        $body = $this->fetch($source['rss_url']);
+        if ($body === null) {
+            return 0;
+        }
+
+        $previous = libxml_use_internal_errors(true);
+        $xml = simplexml_load_string($body, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        if (!$xml || !isset($xml->channel->item)) {
+            log_message('error', 'Not a valid RSS feed: ' . $source['rss_url']);
+            return 0;
+        }
+
+        foreach ($xml->channel->item as $item) {
+            try {
+                $inserted += $this->saveItem($item, $source) ? 1 : 0;
+            } catch (\Throwable $e) {
+                // One bad item must not stop the rest
+                log_message('error', 'Feed item not saved: ' . $e->getMessage());
             }
         }
 
@@ -118,7 +150,15 @@ class FeedImporter
         $link  = trim((string) $item->link);
         $guid  = trim((string) $item->guid) ?: $link;
 
-        if ($title === '' || !preg_match('#^https?://#i', $link) || $model->guidExists($guid)) {
+        if ($title === '' || !preg_match('#^https?://#i', $link)) {
+            return false;
+        }
+        if ($model->guidExists($guid)) {
+            // Saved before with a small thumbnail: use the bigger photo now offered
+            $image = $this->imageUrl($item);
+            if ($image !== '') {
+                $model->db->table('news_feed')->where('guid', $guid)->like('image_url', 'width=140')->update(['image_url' => $image]);
+            }
             return false;
         }
 
@@ -128,7 +168,7 @@ class FeedImporter
             'title'       => mb_substr($this->plainText($title), 0, 500),
             'link'        => $link,
             'guid'        => $guid,
-            'description' => $this->plainText(strip_tags((string) $item->description)),
+            'description' => trim(preg_replace('/\s*Continue reading\.*\s*$/u', '', $this->plainText(strip_tags((string) $item->description)))),
             'pub_date'    => date('Y-m-d H:i:s', min($published, time())),
             'category'    => $source['category'],
             'source'      => $source['source_name'] ?: 'News',
@@ -149,11 +189,18 @@ class FeedImporter
         $namespaces = $item->getNamespaces(true);
         if (isset($namespaces['media'])) {
             $media = $item->children($namespaces['media']);
+            // Feeds often list the same photo in several sizes: take the widest
+            $sized = [];
             foreach (['content', 'thumbnail'] as $tag) {
-                if (isset($media->{$tag})) {
-                    $candidates[] = (string) $media->{$tag}->attributes()['url'];
+                foreach ($media->{$tag} as $m) {
+                    $attr = $m->attributes();
+                    if ((string) $attr['url'] !== '') {
+                        $sized[(string) $attr['url']] = (int) $attr['width'];
+                    }
                 }
             }
+            arsort($sized);
+            $candidates = array_keys($sized);
         }
         if (isset($item->enclosure)) {
             $candidates[] = (string) $item->enclosure['url'];

@@ -21,6 +21,12 @@ class News extends BaseController
             if ($category === null) {
                 throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
             }
+            // Fresh news for this page: fetch its feeds now if not done in the last 10 minutes
+            try {
+                (new \App\Libraries\FeedImporter())->importCategory($category, 600);
+            } catch (\Throwable $e) {
+                log_message('error', 'News page fetch failed: ' . $e->getMessage());
+            }
         }
 
         $model = new NewsFeedModel();
