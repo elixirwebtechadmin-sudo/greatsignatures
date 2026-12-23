@@ -238,11 +238,29 @@ class FeedImporter
     private function fetch(string $url): ?string
     {
         $this->lastError = '';
+        // The site says honestly who it is, with its address, like any RSS reader
+        $agent = 'Mozilla/5.0 (compatible; WorldNewsTV-RSS/1.0; +' . rtrim((string) base_url(), '/') . ')';
+        [$body, $code, $error] = $this->download($url, $agent);
+
+        if ($body === false || $body === '' || $code >= 400) {
+            $this->lastError = $error ?: ($code ? "The feed address answered with error {$code}" : 'Nothing was downloaded');
+            if ($code === 403) {
+                $this->lastError .= '. The news site does not allow downloads from this server; use a different feed for this tab.';
+            }
+            log_message('error', "RSS fetch failed ({$url}): " . $this->lastError);
+            return null;
+        }
+        return ltrim($body, "\xEF\xBB\xBF \t\r\n"); // drop a BOM or spaces before <?xml
+    }
+
+    /** @return array{0: string|false, 1: int, 2: string} body, HTTP code, error */
+    private function download(string $url, string $agent): array
+    {
         // Windows/IIS PHP often has no certificate list, so HTTPS feeds fail;
         // use the bundled Mozilla list (app/ThirdParty/cacert/cacert.pem)
-        $caFile = APPPATH . 'ThirdParty/cacert/cacert.pem';
-        $caFile = is_file($caFile) ? $caFile : null;
-        $agent  = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+        $caFile  = APPPATH . 'ThirdParty/cacert/cacert.pem';
+        $caFile  = is_file($caFile) ? $caFile : null;
+        $headers = ['Accept: application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5', 'Accept-Language: en'];
 
         if (function_exists('curl_init')) {
             $ch = curl_init($url);
@@ -255,34 +273,26 @@ class FeedImporter
                 CURLOPT_TIMEOUT        => 20,
                 CURLOPT_ENCODING       => '',
                 CURLOPT_USERAGENT      => $agent,
-                CURLOPT_HTTPHEADER     => ['Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8'],
+                CURLOPT_HTTPHEADER     => $headers,
             ] + ($caFile ? [CURLOPT_CAINFO => $caFile] : []));
-            $body  = curl_exec($ch);
-            $code  = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            $error = curl_error($ch);
-        } else {
-            // No curl extension on the server: plain PHP download
-            $context = stream_context_create([
-                'http' => ['timeout' => 20, 'follow_location' => 1, 'max_redirects' => 3, 'ignore_errors' => true,
-                           'header' => "User-Agent: {$agent}\r\nAccept: application/rss+xml, application/xml\r\n"],
-                'ssl'  => $caFile ? ['cafile' => $caFile] : [],
-            ]);
-            $body = @file_get_contents($url, false, $context);
-            $code = 0;
-            foreach ($http_response_header ?? [] as $header) {
-                if (preg_match('~^HTTP/\S+\s+(\d{3})~', $header, $m)) {
-                    $code = (int) $m[1];
-                }
-            }
-            $error = $body === false ? (error_get_last()['message'] ?? 'Download failed') : '';
+            $body = curl_exec($ch);
+            return [$body, (int) curl_getinfo($ch, CURLINFO_HTTP_CODE), curl_error($ch)];
         }
 
-        if ($body === false || $body === '' || $code >= 400) {
-            $this->lastError = $error ?: ($code ? "The feed address answered with error {$code}" : 'Nothing was downloaded');
-            log_message('error', "RSS fetch failed ({$url}): " . $this->lastError);
-            return null;
+        // No curl extension on the server: plain PHP download
+        $context = stream_context_create([
+            'http' => ['timeout' => 20, 'follow_location' => 1, 'max_redirects' => 3, 'ignore_errors' => true,
+                       'header' => ($agent !== '' ? "User-Agent: {$agent}\r\n" : '') . implode("\r\n", $headers) . "\r\n"],
+            'ssl'  => $caFile ? ['cafile' => $caFile] : [],
+        ]);
+        $body = @file_get_contents($url, false, $context);
+        $code = 0;
+        foreach ($http_response_header ?? [] as $header) {
+            if (preg_match('~^HTTP/\S+\s+(\d{3})~', $header, $m)) {
+                $code = (int) $m[1];
+            }
         }
-        return ltrim($body, "\xEF\xBB\xBF \t\r\n"); // drop a BOM or spaces before <?xml
+        return [$body, $code, $body === false ? (error_get_last()['message'] ?? 'Download failed') : ''];
     }
 
     /**
