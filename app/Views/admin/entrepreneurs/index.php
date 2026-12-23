@@ -2,8 +2,8 @@
 <?= $this->section('content') ?>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h5 class="m-0">Business Profiles</h5>
-  <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-primary btn-sm">+ Add Business Profile</a>
+  <h5 class="m-0">Unique Profiles</h5>
+  <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-primary btn-sm">+ Add Unique Profile</a>
 </div>
 
 <div class="card-box">
@@ -30,7 +30,7 @@
       </tr>
       <?php endforeach; ?>
       <?php if (empty($entrepreneurs)): ?>
-        <tr><td colspan="6" class="text-center text-muted py-4">No business profiles yet.</td></tr>
+        <tr><td colspan="6" class="text-center text-muted py-4">No unique profiles yet.</td></tr>
       <?php endif; ?>
     </tbody>
   </table>

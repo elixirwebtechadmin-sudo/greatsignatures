@@ -39,7 +39,7 @@
     <nav class="px-2">
       <a href="<?= base_url('admin') ?>" class="<?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">📊 Dashboard</a>
       <a href="<?= base_url('admin/banners') ?>" class="<?= ($activeMenu ?? '') === 'banners' ? 'active' : '' ?>">🖼️ Banners</a>
-      <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Business Profiles</a>
+      <a href="<?= base_url('admin/entrepreneurs') ?>" class="<?= ($activeMenu ?? '') === 'entrepreneurs' ? 'active' : '' ?>">🏆 Unique Profiles</a>
       <a href="<?= base_url('admin/regions') ?>" class="<?= ($activeMenu ?? '') === 'regions' ? 'active' : '' ?>">🌍 Country Tabs</a>
       <?php $newEnquiries = db_connect()->tableExists('enquiries') ? db_connect()->table('enquiries')->where('is_read', 0)->countAllResults() : 0; ?>
       <a href="<?= base_url('admin/enquiries') ?>" class="<?= ($activeMenu ?? '') === 'enquiries' ? 'active' : '' ?>">✉️ Enquiries<?php if ($newEnquiries): ?> <span class="badge bg-warning text-dark"><?= $newEnquiries ?></span><?php endif; ?></a>

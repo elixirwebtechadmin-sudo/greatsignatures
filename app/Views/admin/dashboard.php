@@ -13,7 +13,7 @@
 
 <div class="row g-3">
   <?php foreach ([
-      ['admin/entrepreneurs', $entrepreneurCount, 'Business Profiles'],
+      ['admin/entrepreneurs', $entrepreneurCount, 'Unique Profiles'],
       ['admin/home-articles', $articleCount, 'Layout Row Articles'],
       ['admin/banners', $bannerCount, 'Banners'],
       ['admin/nav-menu', $navCount, 'Nav Items'],
@@ -32,7 +32,7 @@
 <div class="card-box mt-4">
   <h6 class="mb-3">Quick links</h6>
   <div class="d-flex flex-wrap gap-2">
-    <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Business Profile</a>
+    <a href="<?= base_url('admin/entrepreneurs/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Unique Profile</a>
     <a href="<?= base_url('admin/home-articles/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Layout Row Article</a>
     <a href="<?= base_url('admin/banners/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Banner</a>
     <a href="<?= base_url('admin/nav-menu/create') ?>" class="btn btn-outline-primary btn-sm">+ Add Nav Item</a>

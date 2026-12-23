@@ -17,7 +17,7 @@ class EnquiryController extends BaseController
         $post    = fn (string $f, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', (string) $this->request->getPost($f))), 0, $max);
         $kind    = in_array($this->request->getPost('kind'), self::KINDS, true) ? $this->request->getPost('kind') : 'business';
         $profile = (new EntrepreneurModel())->where('id', (int) $this->request->getPost('profile'))->where('is_active', 1)->first();
-        $back    = $profile ? base_url($profile['slug']) : base_url('business-profiles');
+        $back    = $profile ? base_url($profile['slug']) : base_url('unique-profiles');
         $anchor  = $kind === 'suggest' ? '#suggest' : '#enquiry';
 
         // Robots fill every field, including this hidden one

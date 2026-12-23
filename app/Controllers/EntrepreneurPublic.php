@@ -22,13 +22,13 @@ class EntrepreneurPublic extends BaseController
         ];
     }
 
-    /** GET /entrepreneurs — old address of the list */
+    /** GET /entrepreneurs and /business-profiles — old addresses of the list */
     public function oldList()
     {
-        return redirect()->to('/business-profiles', 301);
+        return redirect()->to('/unique-profiles', 301);
     }
 
-    /** GET /business-profiles — directory listing */
+    /** GET /unique-profiles — directory listing */
     public function list()
     {
         $data = array_merge([

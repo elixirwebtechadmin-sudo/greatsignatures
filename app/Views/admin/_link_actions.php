@@ -9,7 +9,7 @@ if ($slug && $pages->ready()) {
     $page = $pages->where('slug', $slug)->first();
 }
 // Links to news, profiles and other built-in pages have no editable text
-$builtIn = $slug === null && $url !== '#' || preg_match('~^/(news|business-profiles)(/|$)~', (string) $link);
+$builtIn = $slug === null && $url !== '#' || preg_match('~^/(news|business-profiles|unique-profiles)(/|$)~', (string) $link);
 ?>
 <?php if ($url !== '#'): ?><a href="<?= esc($url) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">View</a><?php endif; ?>
 <?php if ($page): ?>

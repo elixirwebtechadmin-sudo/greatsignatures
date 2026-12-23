@@ -2,7 +2,7 @@
 
 /**
  * Starting profile: Mahatma Gandhi. No photo is included; upload one in
- * Admin > Business Profiles. Sections that do not apply are switched off.
+ * Admin > Unique Profiles. Sections that do not apply are switched off.
  */
 return [
     'profile' => [

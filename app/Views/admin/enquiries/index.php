@@ -4,7 +4,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
     <h5 class="mb-1">Enquiries</h5>
-    <div class="text-muted small">Messages from the "Enquiry: Business" and "Suggest a Profile" forms on business profiles.</div>
+    <div class="text-muted small">Messages from the "Enquiry: Business" and "Suggest a Profile" forms on unique profiles.</div>
   </div>
   <div class="btn-group btn-group-sm">
     <?php foreach (['' => 'All', 'business' => 'Business enquiries', 'suggest' => 'Profile suggestions'] as $k => $l): ?>

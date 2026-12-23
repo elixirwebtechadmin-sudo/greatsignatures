@@ -15,7 +15,7 @@ This policy explains what information World News TV ("we", "us") handles when yo
 You can read this website without creating an account or giving us your name.
 - Technical information: like most websites, our web server may record your IP address, browser type, the pages you open and the time of your visit. We use this to keep the website running and secure.
 - Messages you send us: if you email us, for example to ask a question or subscribe to updates, we receive your email address and whatever you write.
-- Profile information: we publish business profiles. These can include a name, photo, job title, company, contact details, biography, awards, and photos of events and family.
+- Profile information: we publish unique profiles. These can include a name, photo, job title, company, contact details, biography, awards, and photos of events and family.
 
 ## How we use information
 - To run, protect and improve the website
@@ -68,7 +68,7 @@ Text, design and logos created by World News TV belong to us or to the people wh
 ## News from other publishers
 Some news items are headlines, short summaries and photos supplied by other publishers through their news feeds. The publisher is named on each item, and we link to the full story on its website. The rights in that content belong to the publisher.
 
-## Business profiles
+## Unique profiles
 Profiles may be based on information supplied by the person or company they describe. A profile is not a recommendation or guarantee. Please make your own checks before you do business with anyone featured here.
 
 ## No professional advice
@@ -122,7 +122,7 @@ TEXT,
 World News TV is a website about business and the people behind it. Our motto is "Trusted names. Timeless stories."
 
 ## What you will find here
-- Business profiles: the story of each business leader, including their career, company, achievements, awards and special moments
+- Unique profiles: the story of each business leader, including their career, company, achievements, awards and special moments
 - News: national, world, business and sports headlines, with a link to the original publisher for the full story
 - Our own articles, written for World News TV
 
@@ -133,7 +133,7 @@ When a news item comes from another publisher, we name that publisher and link t
 We want our profiles and articles to be right. If you notice a mistake, write to info@greatsignatures.com and tell us which page it is on.
 
 ## Get in touch
-To suggest someone for a business profile, ask about your own profile or talk about advertising, write to info@greatsignatures.com.
+To suggest someone for a unique profile, ask about your own profile or talk about advertising, write to info@greatsignatures.com.
 TEXT,
     ],
     [
@@ -143,7 +143,7 @@ TEXT,
 The best way to reach World News TV is by email: info@greatsignatures.com
 
 Please use one of these subjects, so that your message gets to the right person.
-- "Profile": suggest someone for a business profile, or ask us to correct, update or remove a profile
+- "Profile": suggest someone for a unique profile, or ask us to correct, update or remove a profile
 - "News": send a story idea, or report a mistake in an article
 - "Advertising": ask about banners and other ways to advertise
 - "Media inquiry": questions from journalists and event organisers
@@ -233,7 +233,7 @@ Reach business leaders and readers across the world with World News TV.
 
 ## Ways to advertise
 - Banners on the homepage and news pages
-- Sponsored business profiles
+- Sponsored unique profiles
 - Partnerships for events and awards
 
 ## Get in touch
@@ -278,7 +278,7 @@ TEXT,
         'title'   => 'Guidelines',
         'layout'  => 'text',
         'content' => <<<'TEXT'
-These guidelines explain how we prepare business profiles and articles.
+These guidelines explain how we prepare unique profiles and articles.
 
 ## Accuracy
 We check the facts in each profile with the person or company it describes before we publish it, and we correct mistakes when they are reported to us.

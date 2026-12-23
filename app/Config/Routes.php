@@ -19,7 +19,8 @@ $routes->setAutoRoute(false); // keep this false — we define every route expli
 
 // ---------- Public front-end ----------
 $routes->get('/', 'Home::index');
-$routes->get('business-profiles', 'EntrepreneurPublic::list');
+$routes->get('unique-profiles', 'EntrepreneurPublic::list');
+$routes->get('business-profiles', 'EntrepreneurPublic::oldList');
 $routes->get('entrepreneurs', 'EntrepreneurPublic::oldList');
 $routes->get('entrepreneur/([a-zA-Z0-9_-]+)', 'EntrepreneurPublic::oldUrl/$1');
 // ---------- Admin auth ----------

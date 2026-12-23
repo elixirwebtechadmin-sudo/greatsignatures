@@ -39,7 +39,7 @@ class EntrepreneurController extends AdminBaseController
         $model = new EntrepreneurModel();
         $entrepreneur = $model->find($id);
         if (!$entrepreneur) {
-            return redirect()->to('/admin/entrepreneurs')->with('error', 'Business profile not found.');
+            return redirect()->to('/admin/entrepreneurs')->with('error', 'Unique profile not found.');
         }
 
         return $this->adminView('admin/entrepreneurs/form', [

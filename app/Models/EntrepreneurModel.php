@@ -26,7 +26,7 @@ class EntrepreneurModel extends Model
      * folder of the site. Add to this list when you add a new top-level page.
      */
     public const SYSTEM_SLUGS = [
-        'admin', 'news', 'entrepreneur', 'entrepreneurs', 'business-profiles', 'index', 'home',
+        'admin', 'news', 'entrepreneur', 'entrepreneurs', 'business-profiles', 'unique-profiles', 'index', 'home',
         'app', 'public', 'system', 'tests', 'uploads', 'vendor', 'writable',
         'assets', 'spark', 'login', 'logout', 'world-days', 'enquiry',
     ];

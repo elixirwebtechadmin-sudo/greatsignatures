@@ -260,7 +260,7 @@ $summary  = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($e['description'
 
   <main>
     <section class="p-hero">
-      <div class="p-crumbs"><a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('business-profiles') ?>">Business Profiles</a></div>
+      <div class="p-crumbs"><a href="<?= base_url() ?>">Home</a> &nbsp;/&nbsp; <a href="<?= base_url('unique-profiles') ?>">Unique Profiles</a></div>
       <div class="p-grid">
         <div class="p-portrait">
           <?php if ($e['photo']): ?>

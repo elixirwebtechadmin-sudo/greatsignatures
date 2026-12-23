@@ -9,7 +9,7 @@ $active = $sent ? (bool) old('sig_banner_active') : (bool) $s['sig_banner_active
 ?>
 
 <h5 class="mb-1">Site Settings</h5>
-<div class="text-muted small mb-3">Logo, website name, contact details in the top bar, and the banner above business profiles.</div>
+<div class="text-muted small mb-3">Logo, website name, contact details in the top bar, and the banner above unique profiles.</div>
 
 <?php if (!$ready): ?>
   <div class="alert alert-warning">The database needs an update before these settings can be saved. Go to the <a href="<?= base_url('admin') ?>">Dashboard</a> and click <b>Update database</b>.</div>
@@ -53,7 +53,7 @@ $active = $sent ? (bool) old('sig_banner_active') : (bool) $s['sig_banner_active
   </div>
 
   <div class="card-box mb-4">
-    <h6 class="mb-3">Banner above business profiles</h6>
+    <h6 class="mb-3">Banner above unique profiles</h6>
     <div class="row g-3">
       <div class="col-12">
         <label class="form-label" for="sigText">Banner text</label>

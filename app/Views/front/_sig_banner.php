@@ -1,5 +1,5 @@
 <?php
-// Short banner above business profiles, set in Admin > Site Settings
+// Short banner above unique profiles, set in Admin > Site Settings
 $site = \App\Libraries\SiteInfo::get();
 if (!$site['sig_banner_active'] || trim((string) $site['sig_banner_text']) === '') {
     return;

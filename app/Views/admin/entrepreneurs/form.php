@@ -10,7 +10,7 @@ $sigUrl = !empty($E['signature_image']) ? base_url($E['signature_image']) : null
 $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 'http') === 0 ? $entrepreneur['photo'] : base_url($entrepreneur['photo'])) : null;
 ?>
 
-<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Business Profile</h5>
+<h5 class="mb-3"><?= $isEdit ? 'Edit' : 'Add' ?> Unique Profile</h5>
 
 <form action="<?= base_url($action) ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>

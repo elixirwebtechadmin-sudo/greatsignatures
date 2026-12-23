@@ -2,7 +2,7 @@
 
 namespace App\Libraries;
 
-/** The parts of a business profile, in the order shown, each of which can be hidden */
+/** The parts of a unique profile, in the order shown, each of which can be hidden */
 class ProfileSections
 {
     public const ALL = [

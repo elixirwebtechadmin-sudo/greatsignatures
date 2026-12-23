@@ -5,7 +5,7 @@ namespace App\Controllers\Admin;
 use App\Libraries\AdminUpload;
 use App\Libraries\SiteInfo;
 
-/** Logo, site name, top bar contact details and the banner above business profiles */
+/** Logo, site name, top bar contact details and the banner above unique profiles */
 class SiteSettingsController extends AdminBaseController
 {
     protected string $activeMenu = 'site';
