@@ -15,11 +15,13 @@
   .head-contact span { color:var(--red-dark); }
   .head-right { display:flex; align-items:center; gap:14px; }
   .head-date { font-weight:700; color:#111; }
-  .head-translate { min-height:22px; font-size:12px; }
-  .head-translate .goog-te-gadget-simple { border:1px solid #ccc !important; border-radius:4px; padding:2px 6px !important; font-size:12px !important; white-space:nowrap; }
-  /* Google Translate adds a bar at the top of the page: hide it so the layout stays put */
-  .goog-te-banner-frame, iframe.skiptranslate { display:none !important; }
-  body { top:0 !important; }
+  .head-translate { min-height:30px; display:flex; align-items:center; gap:6px; }
+  .head-translate::before { content:""; width:22px; height:22px; flex-shrink:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a73e8' d='M12.9 15.1l-2.5-2.5v-.1c1.7-1.9 3-4.2 3.7-6.5H17V4h-7V2H8v2H1v2h11.2c-.7 2-1.7 3.8-3.2 5.4-1-1.1-1.8-2.3-2.4-3.5h-2c.7 1.6 1.7 3.2 3 4.6l-5.1 5 1.4 1.4 5-5 3.1 3.1.9-2.3zm5.6-5.1h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7l1.6-4.3 1.6 4.3h-3.2z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .head-translate .goog-te-gadget { font-size:10px !important; color:#777 !important; line-height:1.2; }
+  .head-translate .goog-te-gadget .goog-te-combo { margin:0 0 2px !important; font:500 13px/1.2 'Roboto', Arial, sans-serif; color:#111; padding:5px 8px; border:1px solid #bbb; border-radius:4px; background:#fff; max-width:170px; cursor:pointer; }
+  /* Google Translate adds a bar at the top of the page once a language is picked: hide only that bar */
+  .goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-ORHb-OEVmcd { display:none !important; }
+  body { top:0 !important; position:static !important; }
   .goog-tooltip, .goog-tooltip:hover, .goog-text-highlight { display:none !important; background:none !important; box-shadow:none !important; }
   .logo-link.has-logo { height:auto; }
   .logo-link.has-logo img { height:64px; width:auto; max-width:min(330px, 70vw); object-fit:contain; }

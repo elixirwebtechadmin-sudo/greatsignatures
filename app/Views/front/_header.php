@@ -55,12 +55,8 @@ $phone = preg_replace('/[^\d+]/', '', (string) $site['top_phone']);
 <script>
   // Language menu (Google Translate), like onlinenewsmedia.in
   function gsTranslateInit() {
-    new google.translate.TranslateElement({
-      pageLanguage: 'en',
-      includedLanguages: 'en,hi,bn,ta,te,mr,gu,kn,ml,pa,ur,or,as,ar,fr,de,es,pt,ru,zh-CN,ja',
-      layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-      autoDisplay: false
-    }, 'google_translate_element');
+    // Every language Google offers, as a plain "Select Language" list
+    new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
   }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=gsTranslateInit" defer></script>
