@@ -26,6 +26,19 @@ abstract class BaseHandler implements SessionHandlerInterface
     use LoggerAwareTrait;
 
     /**
+     * Makes a new session id. PHP 8.6 expects every session handler to have this
+     * method (it becomes required in PHP 9). The id matches what Session expects:
+     * 32 hexadecimal characters (see Session::configureSidLength()).
+     *
+     * Patched for this site; keep it when updating CodeIgniter's system folder
+     * until CodeIgniter adds it itself.
+     */
+    public function create_sid(): string
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    /**
      * The Data fingerprint.
      *
      * @var string
