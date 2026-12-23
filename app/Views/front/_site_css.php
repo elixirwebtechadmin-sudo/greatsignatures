@@ -32,7 +32,9 @@
   .logo-text { background:#e8232a; color:#fff; display:flex; align-items:center; padding:0 14px 0 11px; font:500 21px/1 'Montserrat', Arial, sans-serif; letter-spacing:-.4px; white-space:nowrap; }
 
   .region-row { display:flex; align-items:center; gap:15px; padding-bottom:17px; }
-  .home-link { flex-shrink:0; display:block; width:30px; height:30px; }
+  .home-link { flex-shrink:0; display:flex; align-items:center; justify-content:center; width:38px; height:38px; color:#1546c8; }
+  .home-link:hover { color:#0f39a6; }
+  .home-link svg { display:block; width:38px; height:38px; }
   .region-tabs { display:flex; overflow-x:auto; scrollbar-width:none; }
   .region-tabs::-webkit-scrollbar { display:none; }
   .region-tab { position:relative; flex:1 1 0; min-width:132px; max-width:176px; height:42px; display:flex; align-items:center; background:linear-gradient(to bottom, color-mix(in srgb, var(--tab) 80%, #000) 0 3px, var(--tab) 3px); border-radius:0 13px 13px 0; box-shadow:0 2px 2px rgba(0,0,0,.22); font:400 14.6px/1.1 'Montserrat', Arial, sans-serif; letter-spacing:-.3px; }
