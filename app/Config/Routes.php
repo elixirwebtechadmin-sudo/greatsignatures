@@ -48,6 +48,11 @@ $routes->group('admin', ['filter' => ['adminauth', 'imageuploads']], static func
     $routes->post('my-news/(:num)/update', 'Admin\OwnNewsController::update/$1');
     $routes->post('my-news/(:num)/delete', 'Admin\OwnNewsController::delete/$1');
 
+    // Messages from the profile forms
+    $routes->get('enquiries', 'Admin\EnquiryAdminController::index');
+    $routes->post('enquiries/(:num)/read', 'Admin\EnquiryAdminController::read/$1');
+    $routes->post('enquiries/(:num)/delete', 'Admin\EnquiryAdminController::delete/$1');
+
     // International days calendar
     $routes->get('world-days', 'Admin\WorldDayController::index');
     $routes->post('world-days/store', 'Admin\WorldDayController::store');
@@ -167,6 +172,7 @@ $routes->get('news/read/(:num)/([a-z0-9-]+)', 'News::read/$1');
 $routes->get('news/([a-zA-Z0-9_-]+)', 'News::index/$1');
 
 $routes->get('world-days', 'WorldDaysPage::index');
+$routes->post('enquiry', 'EnquiryController::send', ['filter' => 'csrf']);
 
 // ---------- Business profiles and text pages: greatsignatures.com/sumit, /privacy-policy ----------
 // KEEP THIS LAST. It matches any single word, so every other page must be defined above it.

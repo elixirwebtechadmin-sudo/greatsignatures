@@ -13,6 +13,8 @@ class EntrepreneurModel extends Model
         'slug', 'name', 'designation', 'company_name', 'photo', 'address', 'phone',
         'email', 'motto', 'education', 'description', 'company_industry',
         'company_founded', 'company_hq', 'company_website', 'is_active', 'sort_order',
+        'dob', 'personal_website', 'facebook', 'instagram', 'threads', 'x_url', 'youtube',
+        'signature_image', 'great_signature', 'message', 'family_shape', 'family_note', 'hidden_sections',
     ];
     protected $validationRules = [
         'name' => 'required|min_length[2]|max_length[191]',
@@ -26,7 +28,7 @@ class EntrepreneurModel extends Model
     public const SYSTEM_SLUGS = [
         'admin', 'news', 'entrepreneur', 'entrepreneurs', 'business-profiles', 'index', 'home',
         'app', 'public', 'system', 'tests', 'uploads', 'vendor', 'writable',
-        'assets', 'spark', 'login', 'logout', 'world-days',
+        'assets', 'spark', 'login', 'logout', 'world-days', 'enquiry',
     ];
 
     /** Kept free for pages made in Admin > Pages */

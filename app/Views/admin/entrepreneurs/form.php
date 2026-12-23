@@ -4,6 +4,9 @@
 <?php
 $isEdit = !empty($entrepreneur);
 $action = $isEdit ? '/admin/entrepreneurs/' . $entrepreneur['id'] . '/update' : '/admin/entrepreneurs/store';
+$E = $entrepreneur ?? [];
+$hiddenSections = \App\Libraries\ProfileSections::hidden($E);
+$sigUrl = !empty($E['signature_image']) ? base_url($E['signature_image']) : null;
 $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 'http') === 0 ? $entrepreneur['photo'] : base_url($entrepreneur['photo'])) : null;
 ?>
 
@@ -18,6 +21,21 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
       <label class="form-check-label fw-bold ms-2" for="isActive" style="font-size:17px;">Visible on site</label>
     </div>
     <span class="text-muted small">Untick to hide this profile from visitors without deleting it.</span>
+  </div>
+
+  <div class="card-box mb-3">
+    <h6 class="mb-1">Sections on the profile</h6>
+    <div class="text-muted small mb-3">Switch a section off to hide it. Sections with nothing filled in are hidden anyway. They appear in this order.</div>
+    <div class="row g-2">
+      <?php foreach (\App\Libraries\ProfileSections::ALL as $key => $label): ?>
+      <div class="col-sm-6 col-lg-4">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" name="sections[]" value="<?= $key ?>" id="sec_<?= $key ?>" <?= in_array($key, $hiddenSections, true) ? '' : 'checked' ?>>
+          <label class="form-check-label fw-semibold" for="sec_<?= $key ?>"><?= esc($label) ?></label>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
   </div>
 
   <div class="card-box mb-3">
@@ -44,6 +62,24 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
         <label class="form-label">Profile Photo</label>
         <input type="file" name="photo" class="form-control" accept="image/*">
         <?php if ($photoUrl): ?><img src="<?= esc($photoUrl) ?>" class="mt-2" style="width:80px;height:80px;border-radius:50%;object-fit:cover;"><?php endif; ?>
+        <?= view('admin/_image_picker', ['field' => 'photo', 'folder' => 'entrepreneurs', 'current' => $E['photo'] ?? '']) ?>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Signature photo (optional)</label>
+        <input type="file" name="signature_image" class="form-control" accept="image/*">
+        <div class="form-text">A photo of the real signature, best on a white or clear background. Without one, the name is written in a signature style.</div>
+        <?php if ($sigUrl): ?>
+          <img src="<?= esc($sigUrl) ?>" class="mt-2 border rounded p-1" style="max-height:60px;max-width:220px;background:#fff;" alt="Signature">
+          <div class="form-check small mt-1"><input class="form-check-input" type="checkbox" name="signature_remove" value="1" id="sigRemove"><label class="form-check-label" for="sigRemove">Remove signature photo</label></div>
+        <?php endif; ?>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="dob">Date of Birth</label>
+        <input type="date" name="dob" id="dob" class="form-control" min="1800-01-01" value="<?= esc($E['dob'] ?? '') ?>">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="personalWebsite">Personal Website</label>
+        <input type="text" name="personal_website" id="personalWebsite" class="form-control" placeholder="www.yourname.com" value="<?= esc($E['personal_website'] ?? '') ?>">
       </div>
       <div class="col-md-6">
         <label class="form-label">Education</label>
@@ -66,7 +102,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
         <textarea name="motto" class="form-control" rows="2"><?= esc($entrepreneur['motto'] ?? '') ?></textarea>
       </div>
       <div class="col-12">
-        <label class="form-label">Profile Description / Biography</label>
+        <label class="form-label">Bio</label>
         <textarea name="description" class="form-control" rows="4"><?= esc($entrepreneur['description'] ?? '') ?></textarea>
       </div>
       <div class="col-md-3">
@@ -127,7 +163,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
   <!-- AWARDS -->
   <div class="card-box mb-3">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h6 class="m-0">Awards Received</h6>
+      <h6 class="m-0">Awards and Recognitions</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" onclick="addRow('awards')">+ Add</button>
     </div>
     <div id="awards-rows">
@@ -150,9 +186,36 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
     </template>
   </div>
 
+  <!-- GREAT SIGNATURE, MESSAGE -->
+  <div class="card-box mb-3">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="greatSignature">Great Signature for the World</label>
+        <textarea name="great_signature" id="greatSignature" class="form-control" rows="4" placeholder="What this person has given the world"><?= esc($E['great_signature'] ?? '') ?></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="message">Message</label>
+        <textarea name="message" id="message" class="form-control" rows="4" placeholder="A message from this person to readers"><?= esc($E['message'] ?? '') ?></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="card-box mb-3">
+    <h6 class="mb-3">Social Media Pages</h6>
+    <div class="row g-3">
+      <?php foreach (\App\Libraries\ProfileSections::SOCIAL as $field => $label): ?>
+      <div class="col-md-4">
+        <label class="form-label" for="s_<?= $field ?>"><?= $label ?></label>
+        <input type="text" name="<?= $field ?>" id="s_<?= $field ?>" class="form-control" placeholder="Link to the <?= $label ?> page" value="<?= esc($E[$field] ?? '') ?>">
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
   <!-- GALLERY -->
   <div class="card-box mb-3">
-    <h6 class="mb-3">Photo Gallery</h6>
+    <h6 class="mb-3">Gallery</h6>
     <div class="row g-2 mb-2">
       <?php foreach ($gallery as $g): ?>
       <div class="col-auto text-center">
@@ -174,6 +237,21 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h6 class="m-0">Family</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" onclick="addRow('family')">+ Add</button>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <div class="form-label">Photo shape (shown in a frame)</div>
+        <?php foreach (['round' => 'Round', 'square' => 'Square'] as $v => $l): ?>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="family_shape" value="<?= $v ?>" id="fs_<?= $v ?>" <?= ($E['family_shape'] ?? 'round') === $v ? 'checked' : '' ?>>
+          <label class="form-check-label" for="fs_<?= $v ?>"><?= $l ?></label>
+        </div>
+        <?php endforeach; ?>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="familyNote">Write-up about the family</label>
+        <textarea name="family_note" id="familyNote" class="form-control" rows="3"><?= esc($E['family_note'] ?? '') ?></textarea>
+      </div>
     </div>
     <div id="family-rows">
       <?php foreach ($family as $f): ?>
@@ -205,7 +283,7 @@ $photoUrl = $isEdit && $entrepreneur['photo'] ? (strpos($entrepreneur['photo'], 
   <!-- SPECIAL MOMENTS -->
   <div class="card-box mb-3">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h6 class="m-0">Special Moments</h6>
+      <h6 class="m-0">Moments of Life</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" onclick="addRow('moments')">+ Add</button>
     </div>
     <div id="moments-rows">

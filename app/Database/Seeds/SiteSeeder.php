@@ -88,29 +88,10 @@ class SiteSeeder extends Seeder
             'call_widget' => [
                 ['id' => 1, 'icon' => '📞', 'title' => 'Call Now for Enquiries', 'phone' => '+91 22 6984 9300', 'timing' => 'Timings: 8 am - 11 pm', 'is_active' => 0],
             ],
-            'entrepreneurs' => [
-                ['id' => 1, 'slug' => 'sunny-roy', 'name' => 'Sunny Roy', 'designation' => 'Managing Director, Company Name', 'company_name' => 'Company Pvt. Ltd.', 'photo' => 'uploads/entrepreneurs/1787249208_9b4d03516d5f6ad01945.jpg', 'address' => 'Address, City, Country', 'phone' => '+91-XXXXXXXXXX', 'email' => 'email@example.com', 'motto' => 'Your motto or guiding quote goes here — the philosophy that drives everything you do.', 'education' => 'MBA, University Name', 'description' => 'Write a short biography here — background, career journey, vision, and what defines this person as a leader.', 'company_industry' => 'Sector / Industry Name', 'company_founded' => 'Year', 'company_hq' => 'City, Country', 'company_website' => 'www.company.com', 'is_active' => 1, 'sort_order' => 1],
-            ],
-            'entrepreneur_achievements' => [
-                ['id' => 4, 'entrepreneur_id' => 1, 'badge_label' => '01', 'title' => 'Achievement Title', 'description' => 'Short description of the achievement.', 'sort_order' => 0],
-                ['id' => 5, 'entrepreneur_id' => 1, 'badge_label' => '02', 'title' => 'Achievement Title', 'description' => 'Short description of the achievement.', 'sort_order' => 1],
-                ['id' => 6, 'entrepreneur_id' => 1, 'badge_label' => '03', 'title' => 'Achievement Title', 'description' => 'Short description of the achievement.', 'sort_order' => 2],
-            ],
-            'entrepreneur_awards' => [
-                ['id' => 3, 'entrepreneur_id' => 1, 'icon' => '🏆', 'name' => 'Award Name — Year', 'organization' => 'Awarding organization', 'sort_order' => 0],
-                ['id' => 4, 'entrepreneur_id' => 1, 'icon' => '🏆', 'name' => 'Award Name — Year', 'organization' => 'Awarding organization', 'sort_order' => 1],
-            ],
-            'entrepreneur_family' => [
-                ['id' => 3, 'entrepreneur_id' => 1, 'photo' => 'https://placehold.co/100x100?text=Photo', 'name' => 'Name', 'relation' => 'Spouse', 'sort_order' => 0],
-                ['id' => 4, 'entrepreneur_id' => 1, 'photo' => 'https://placehold.co/100x100?text=Photo', 'name' => 'Name', 'relation' => 'Son', 'sort_order' => 1],
-            ],
-            'entrepreneur_gallery' => [
-                ['id' => 3, 'entrepreneur_id' => 1, 'image' => 'https://placehold.co/300x160?text=Gallery+1', 'sort_order' => 0],
-                ['id' => 4, 'entrepreneur_id' => 1, 'image' => 'https://placehold.co/300x160?text=Gallery+2', 'sort_order' => 1],
-            ],
-            'entrepreneur_moments' => [
-                ['id' => 2, 'entrepreneur_id' => 1, 'image' => 'https://placehold.co/400x180?text=Moment+1', 'caption' => 'Caption for this special moment.', 'sort_order' => 0],
-            ],
+            // Starting profile, kept in its own file (also used by the database update)
+            'entrepreneurs'             => [['id' => 1] + $this->gandhi()['profile']],
+            'entrepreneur_achievements' => $this->gandhiRows('achievements'),
+            'entrepreneur_awards'       => $this->gandhiRows('awards'),
             'feed_sources' => [
                 ['id' => 1, 'category' => 'National', 'rss_url' => 'https://www.thehindu.com/news/national/feeder/default.rss', 'source_name' => 'The Hindu', 'is_active' => 1, 'sort_order' => 1],
                 ['id' => 2, 'category' => 'World', 'rss_url' => 'https://www.thehindu.com/news/international/feeder/default.rss', 'source_name' => 'The Hindu', 'is_active' => 1, 'sort_order' => 2],
@@ -195,5 +176,19 @@ class SiteSeeder extends Seeder
                 ['id' => 1, 'icon' => '📢', 'text' => 'Breaking: Markets react as UK inflation figures ease for the third straight month — full coverage inside.', 'button_text' => 'KNOW MORE', 'button_link' => '#', 'is_active' => 1],
             ],
         ];
+    }
+
+    private function gandhi(): array
+    {
+        return require APPPATH . 'Database/gandhi_profile.php';
+    }
+
+    private function gandhiRows(string $part): array
+    {
+        $rows = [];
+        foreach ($this->gandhi()[$part] as $i => $row) {
+            $rows[] = $row + ['entrepreneur_id' => 1, 'sort_order' => $i];
+        }
+        return $rows;
     }
 }

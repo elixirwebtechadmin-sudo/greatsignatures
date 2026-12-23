@@ -9,6 +9,7 @@ use App\Models\EntrepreneurGalleryModel;
 use App\Models\EntrepreneurFamilyModel;
 use App\Models\EntrepreneurMomentModel;
 use App\Libraries\AdminUpload;
+use App\Libraries\ProfileSections;
 
 class EntrepreneurController extends AdminBaseController
 {
@@ -75,7 +76,18 @@ class EntrepreneurController extends AdminBaseController
         $slugInput = trim((string) $this->request->getPost('slug'));
         $slug = $model->makeUniqueSlug($slugInput !== '' ? $slugInput : $name, $id);
 
-        $photo = AdminUpload::handle($this->request->getFile('photo'), 'entrepreneurs', $existing['photo'] ?? null);
+        $photo = AdminUpload::handle($this->request->getFile('photo'), 'entrepreneurs',
+            AdminUpload::chosen($this->request->getPost('photo_existing'), 'entrepreneurs') ?? ($existing['photo'] ?? null));
+
+        $signature = $this->request->getPost('signature_remove') ? null : ($existing['signature_image'] ?? null);
+        $signature = AdminUpload::handle($this->request->getFile('signature_image'), 'signatures', $signature);
+
+        $dob = trim((string) $this->request->getPost('dob'));
+        $dob = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $dob, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? $dob : null;
+
+        // Sections ticked "visible"; the rest are hidden
+        $shown = (array) ($this->request->getPost('sections') ?? []);
+        $hidden = ProfileSections::clean(array_diff(array_keys(ProfileSections::ALL), $shown));
 
         $data = [
             'slug'             => $slug,
@@ -95,7 +107,25 @@ class EntrepreneurController extends AdminBaseController
             'company_website'  => $this->request->getPost('company_website'),
             'is_active'        => $this->request->getPost('is_active') ? 1 : 0,
             'sort_order'       => (int) $this->request->getPost('sort_order'),
+            'dob'              => $dob,
+            'personal_website' => $this->link('personal_website'),
+            'facebook'         => $this->link('facebook'),
+            'instagram'        => $this->link('instagram'),
+            'threads'          => $this->link('threads'),
+            'x_url'            => $this->link('x_url'),
+            'youtube'          => $this->link('youtube'),
+            'signature_image'  => $signature,
+            'great_signature'  => trim((string) $this->request->getPost('great_signature')),
+            'message'          => trim((string) $this->request->getPost('message')),
+            'family_shape'     => $this->request->getPost('family_shape') === 'square' ? 'square' : 'round',
+            'family_note'      => trim((string) $this->request->getPost('family_note')),
+            'hidden_sections'  => $hidden,
         ];
+        // Before "Update database" has been run, save only the columns that exist
+        $data = array_intersect_key($data, array_flip($model->db->getFieldNames('entrepreneurs')));
+
+        $badLinks = array_filter(['personal_website', 'facebook', 'instagram', 'threads', 'x_url', 'youtube'],
+            fn ($f) => trim((string) $this->request->getPost($f)) !== '' && ($data[$f] ?? '') === '');
 
         if ($id) {
             $model->update($id, $data);
@@ -109,7 +139,16 @@ class EntrepreneurController extends AdminBaseController
         $this->syncFamily($id);
         $this->syncMoments($id);
 
+        if ($badLinks) {
+            return redirect()->to('/admin/entrepreneurs/' . $id . '/edit')->with('error', 'Profile saved, but some web addresses were not valid and were left empty. Use addresses like www.yourname.com.');
+        }
         return redirect()->to('/admin/entrepreneurs')->with('success', 'Profile saved successfully.');
+    }
+
+    /** A web address from the form, or '' when it is not one */
+    private function link(string $field): string
+    {
+        return mb_substr(ProfileSections::url($this->request->getPost($field)) ?? '', 0, 255);
     }
 
     public function delete(int $id)
