@@ -57,16 +57,29 @@ class AdminUpload
             return $existing;
         }
 
-        $targetDir = FCPATH . 'uploads/' . $folder;
-        if (!is_dir($targetDir)) {
-            mkdir($targetDir, 0755, true);
+        // uploads/{folder}; if that folder is missing and cannot be made (no write
+        // permission on the server), the file goes straight into uploads/ instead
+        $relative = 'uploads/' . $folder;
+        if (!is_dir(FCPATH . $relative) && !@mkdir(FCPATH . $relative, 0755, true)) {
+            $relative = 'uploads';
+            if (!is_dir(FCPATH . $relative)) {
+                @mkdir(FCPATH . $relative, 0755, true);
+            }
+        }
+        $targetDir = FCPATH . $relative;
+        if (!is_dir($targetDir) || !is_writable($targetDir)) {
+            throw new \RuntimeException(
+                'The photo cannot be saved: the website has no permission to write to the folder '
+                . realpath(FCPATH) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, 'uploads/' . $folder)
+                . '. In Plesk, open File Manager, go to the "uploads" folder, choose Change Permissions and give the IIS user (IUSR / IIS_IUSRS) "Modify" permission, including sub-folders.'
+            );
         }
 
         $newName = time() . '_' . bin2hex(random_bytes(10)) . '.' . self::extension($file);
         $file->move($targetDir, $newName);
 
         // The previous photo is kept, so it can be chosen again later (see library())
-        return 'uploads/' . $folder . '/' . $newName;
+        return $relative . '/' . $newName;
     }
 
     /**

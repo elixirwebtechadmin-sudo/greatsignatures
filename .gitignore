@@ -27,6 +27,10 @@ writable/uploads/*
 # Student / staff ki uploaded files
 /uploads/*
 !/uploads/index.html
+# Keep the empty upload folders, so they exist on the server
+!/uploads/*/
+/uploads/*/*
+!/uploads/*/index.html
 /public/uploads/*
 !/public/uploads/index.html
 
